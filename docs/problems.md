@@ -3,9 +3,9 @@
 | ID | Severity | Finding | Resolution / evidence | Re-audit |
 |---|---|---|---|---|
 | KFC-001 | P2 | Repo slug differs from brief | Work remains in accessible repo kfc-uganda-website; brief-named kfc-uganda-web was not accessible | Open — confirm/rename repository |
-| KFC-002 | P2 | Licensed KFC fonts unavailable | DM Serif Display + Inter remain placeholders | Open — approved font files |
+| KFC-002 | P2 | Licensed KFC fonts unavailable | Barlow Condensed + Source Sans 3 now replace generic placeholders; licensed Kentucky Fried faces remain unavailable | Open — approved font files |
 | KFC-003 | P2 | Approved hero footage unavailable | Poster-first hero; optional video requires approved URL | Open — supply footage |
-| KFC-004 | P2 | Menu data and modifiers are not live | Public-reference prices disclosed; no product modifiers are offered until the verified branch-specific menu feed is connected | Open — franchise POS menu and modifiers |
+| KFC-004 | P2 | Menu data and modifiers are not live | 18 curated sample records use clearly labelled UGX references; no product modifiers are offered until the verified branch-specific menu feed is connected | Open — franchise POS menu and modifiers |
 | KFC-005 | P2 | Product photography incomplete | Food-first product layout uses matching public photos where known; missing product photos remain explicitly pending | Open — full approved SKU image set |
 | KFC-006 | P2 | Media reuse rights not confirmed | KFC/Tictuk photo references are documented as temporary | Open — written KFC/Yum permission |
 | KFC-007 | P2 | Nutrition/allergen matrix absent | Product detail and dedicated legal notice disclose missing verified data | Open — approved ingredients/allergen/nutrition matrix |
@@ -22,11 +22,15 @@
 | KFC-018 | P1 | Legal pages were incomplete and unknown paths fell through to Privacy | Added legal hub and eight draft policies; explicit routes and 404 page | Franchise/legal counsel review and browser verification pending |
 | KFC-019 | P2 | Product photography coverage is too thin for the full catalogue | Improved product hierarchy and card treatment; no fake food imagery created; menu page explicitly identifies itself as a curated sample | Open — approved exact-match product shots for every SKU |
 | KFC-020 | P2 | Branch selection can include entries without routing coordinates | Directory can still select these branches for the demo; a visible notice now explains that reliable route calculation is unavailable until the exact pin is confirmed | Static check complete; browser test pending |
-| KFC-021 | P2 | Preview SEO could create duplicate indexing/canonicals | Vite injects environment-specific canonical/social metadata; build generates sitemap/robots and supports noindex previews | Runtime Pages preview validation pending |
+| KFC-021 | P2 | Preview SEO could create duplicate indexing/canonicals | Vite injects environment-specific canonical/social metadata; build generates sitemap/robots and supports noindex previews | Runtime Netlify preview validation pending |
 | KFC-022 | P2 | Cloudflare Pages deploy command mismatch | Cloudflare's Worker deploy command was incompatible with the Pages project; a subsequent Pages command reached the API but was blocked by token authorization. Hosting has since moved to Netlify. | Closed — Cloudflare is no longer the deployment target |
 | KFC-023 | P2 | Dependency lockfile missing | Tool versions are pinned in package.json and Node version files; npm lockfile cannot be generated without registry access in this execution environment | Open — run `npm install` on Node 22.23.4 and commit `package-lock.json` before clean `npm ci` builds |
 | KFC-024 | P2 | Updated Vite 8 toolchain not executed in a real install | Package versions and Vite config migrated; Cloudflare build log now confirms the production Vite build and metadata generation complete successfully, but lint/unit/browser checks remain unverified | Open — execute `npm run check:all` with a committed lockfile |
 | KFC-025 | P1 | Cloudflare Pages API token authorization failed | Wrangler received Cloudflare API error 10000 while accessing the Pages project. The user chose Netlify instead; Netlify Git deployments do not need this Cloudflare token. | Closed — no Cloudflare token required for the selected Netlify deployment flow |
 
-All legal pages remain draft templates, not official KFC Uganda legal policies. No production readiness, WCAG conformance or “100% correct” claim is made before browser tests, franchise data validation, licensing and legal approval.
 | KFC-026 | P2 | Netlify project is not yet connected to GitHub | Created Netlify project `kfc-uganda-web` in the user's connected Netlify team and prepared the repository for Netlify builds; the Git connection is a dashboard authorization step | Open — connect `PerezChris99/kfc-uganda-website`, set `main` production, enable `perez` branch deploy, and verify first deploy |
+| KFC-027 | P2 | Full product image optimisation incomplete | The hero poster has AVIF/WebP srcsets and explicit dimensions; remaining Tictuk and local photo references do not yet have locally hosted, responsive modern-format variants | Open — obtain approved high-resolution SKU photography, generate AVIF/WebP variants and audit image sizes |
+| KFC-028 | P2 | Hero video footage not supplied | Poster-first video logic is implemented and gated for reduced motion, Save-Data, network class, memory and visibility; the environment variable stays empty until KFC-approved footage is supplied | Open — obtain approved MP4/H.264 (and optional WebM) footage, add its origin to `media-src`, and verify mobile autoplay |
+
+All legal pages remain draft templates, not official KFC Uganda legal policies. No production readiness, WCAG conformance or “100% correct” claim is made before browser tests, franchise data validation, licensing and legal approval.
+
