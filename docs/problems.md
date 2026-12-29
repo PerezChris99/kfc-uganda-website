@@ -2,14 +2,18 @@
 
 | ID | Severity | Finding | Root cause | Resolution / evidence | Re-audit |
 |---|---|---|---|---|---|
-| KFC-001 | P2 | Repository slug differs from spec | No connected `kfc-uganda-web` repository found | Use the only matching empty repo; decision recorded | Open — repo rename tool unavailable |
-| KFC-002 | P2 | Licensed KFC fonts unavailable | No brand font files supplied | DM Serif Display + Inter placeholders | Open — replace after approval |
-| KFC-003 | P2 | Approved hero footage unavailable | No KFC video asset supplied | Poster-first hero; video opt-in | Open — add approved footage |
-| KFC-004 | P2 | Branch addresses/hours incomplete | Public directory has partial addresses and inconsistent count | Preserve 14 public names; flag uncertain street details | Open — franchise confirmation |
-| KFC-005 | P2 | Live checkout/rewards API unavailable | No production API contract/credentials | Mock adapter; no payments/orders submitted | Open — approved integration needed |
-| KFC-006 | P2 | Media rights unconfirmed | Public CDN does not grant reuse rights | Reference-only disclosure | Open — written permission |
-| KFC-007 | P2 | Product photography incomplete | Only a limited set of official image URLs could be verified | Missing item photos display an honest pending asset state | Open — supply approved catalogue photography |
-| KFC-008 | P2 | Delivery quote unavailable | No address validation/delivery API | Fee, minimum and ETA clearly marked unavailable | Open — live quote integration |
-| KFC-009 | P2 | Runtime audit pending | No installed dependencies or preview used yet | Vitest/Playwright/lint/build configuration supplied | Open — run checks before merge |
+| KFC-001 | P2 | Repo slug differs from brief | kfc-uganda-web was not found in connected account | Use only matching empty repo, kfc-uganda-website; documented | Open — repo rename action unavailable |
+| KFC-002 | P2 | Licensed KFC fonts unavailable | No licensed font files supplied | DM Serif Display + Inter used as documented placeholders | Open — replace after approval |
+| KFC-003 | P2 | Approved hero footage unavailable | No real KFC footage URL supplied | Poster-first hero; video opt-in by environment variable | Open — supply footage |
+| KFC-004 | P2 | Branch address/hour/phone data incomplete | Public listing provides partial location details and conflicting count | 14 names retained with uncertain addresses flagged | Open — franchise directory required |
+| KFC-005 | P2 | Product photography incomplete | Only selected official KFC image URLs could be verified | Missing product photos are explicitly marked pending | Open — complete approved catalogue |
+| KFC-006 | P2 | Media reuse rights not confirmed | Public CDN access is not a commercial licence | Assets treated as references pending written approval | Open — obtain written permission |
+| KFC-007 | P2 | Menu data and modifiers are not live | Public menu snapshot is not POS source of truth | Prices marked reference-only; modifier deltas are demo values | Open — confirm POS/menu feed |
+| KFC-008 | P2 | Nutrition/allergen matrix absent | No verified dataset supplied | Disclosure states verified values are unavailable | Open — franchise-approved matrix |
+| KFC-009 | P2 | Delivery quoting and mapped branch pins absent | No delivery, geocoding or branch API | No false fee/ETA; links use public map search | Open — approved API and coordinates |
+| KFC-010 | P2 | Live order/payment/rewards/auth not integrated | No API contracts or sandbox credentials | Mock adapter only; no payment data stored and no order sent | Open — integrate with security review |
+| KFC-011 | P2 | Luganda content not fully translated | Locale scaffold contains only navigation terms | Switch and translation resources exist; coverage is marked partial | Open — professional translation |
+| KFC-012 | P2 | Local build/browser audit not executed | Shell could not resolve GitHub for clone/dependency installation | Check scripts, Vitest and Playwright configuration committed | Open — run checks in connected environment |
+| KFC-013 | P2 | Deployment not configured | Host/domain not selected and no deployment account details | Static Vite build and security headers included | Open — select host and connect domain |
 
-No P0/P1 findings are knowingly introduced by demo behaviour. External and runtime quality certification remains pending.
+No P0/P1 findings are knowingly introduced by the mock implementation. Runtime correctness, Lighthouse budgets and WCAG conformance are not certified.
