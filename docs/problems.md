@@ -32,8 +32,13 @@
 | KFC-028 | P2 | Netlify deploy preview is not the production release | The current redesign is being validated on `perez`; `main` and production are intentionally unchanged until current gates pass. | Approve the PR only after all release gates pass, then merge and verify production. |
 | KFC-029 | P1 | Package manager lockfile is not committed | Versions and Node version are constrained; Netlify build successfully installed dependencies through Bun in the current build environment. | Agree on npm or Bun; commit exactly one lockfile and verify reproducible clean install. |
 | KFC-030 | P1 | Performance and accessibility metrics are unmeasured | Slideshow is pauseable, reduced-motion/data-saving-aware; no WebGL is used. | Run Lighthouse/CrUX where applicable, axe, keyboard, screen-reader, mobile network and real-device tests. |
-| KFC-031 | P1 | Latest validation run is in progress; earlier runs failed at ESLint before subsequent gates could run. | Correct the current branch findings, then rerun all workflow steps and review preview. |
+| KFC-031 | P1 | Validation evidence must be tied to the exact merged revision. | PR #17 revision passed ESLint, Stylelint, Vitest, production build, static catalogue verification and the full Chromium suite in Actions run #121. | Re-run the full suite for each subsequent UI refinement before merging. |
 
+| KFC-032 | P1 | Product photography appeared blackened in Dark theme | Root cause: `src/styles/product-experience.css` applied `mix-blend-mode:multiply` to `.product-image`, blending the source image against the dark product surface. There was no dark-mode overlay on the catalogue images; the blend mode created the darkened appearance. | Use normal image compositing, remove image filters/opacity treatment, and use a neutral white image stage in catalogue and item detail views. Verify loaded images and computed media styles in Dark and Light themes. |
+| KFC-033 | P1 | Menu and Offers toolbar overlapped scrolling product images | Root cause: `.menu-toolbar` was `position:sticky` with `z-index:90`, a translucent surface and backdrop blur. Product media continued scrolling beneath the toolbar and showed through it. | Keep the toolbar in normal document flow at every breakpoint, with a solid raised surface, rounded corners and restrained shadow. |
+| KFC-034 | P1 | Offers page drifted from the Menu catalogue experience | Offers had a bespoke card component and a search-only toolbar; markup and controls diverged from the menu cards. | Reuse `MenuCard`, the same catalogue grid, search field, category filters and price ordering. Preserve the source-backed offer badge and menu-reference disclaimer. Keep the static no-JavaScript Offers markup visually aligned. |
+| KFC-035 | P2 | Locations page repeated introductory content and promoted an unrelated fulfilment panel | The page repeated its location proposition in two separate blocks and inserted a Delivery / Pickup card before the map. A second fulfilment selector duplicated that choice in directory tools. | Keep the centred page title and intro at the top, place one centred “Find your nearest KFC” heading directly beneath it, then show the map. Remove the delivery/pickup card and location-level selector. |
+| KFC-036 | P2 | Catalogue controls and section dividers looked inconsistent | Search used a full pill shape; toolbar and section headings added horizontal rules that visually broke the catalogue into bands. | Use one restrained search treatment, consistent small-radius controls, continuous section spacing, soft card corners and subtle shadows; remove redundant horizontal rules. |
 
 ## Current design implementation — 29 December 2026
 
@@ -42,16 +47,16 @@ This section supersedes earlier release rows that refer to the pre-redesign layo
 | Area | Current implementation | Remaining acceptance evidence |
 |---|---|---|
 | Menu pagination | 12 products per page; 95 records produce eight pages (seven pages of 12, final page of 11); price order is preserved across pages. | Full Playwright run and static no-JavaScript verifier on the latest commit. |
-| Static catalogue | Generated English and partial Luganda page routes include working numbered links, metadata and every product exactly once. | Build and generated-output verification. |
+| Static catalogue | Generated English and partial Luganda page routes include working numbered links, metadata and every product exactly once. Offers uses the same generated menu card/grid structure. | Build and generated-output verification. |
 | Interior page layout | Page titles and short intros are centred; home page retains its editorial composition. | Review all routes and localized routes at 320–1440px. |
 | Mobile header | KFC lockup and Uganda label retain their hierarchy; language and theme controls compact at narrow widths. | Playwright box-overlap checks and real Safari/Chrome review. |
-| Mobile menu filters | Filter toolbar is non-sticky and remains in document flow. | Verify scrolling and filter operation on real devices. |
+| Menu and Offers controls | Shared search/category panel is static at every breakpoint; product images cannot scroll underneath it. | Playwright scroll/overlap checks at 320–1440px. |
 | Mobile navigation | Five-item row is placed in normal page flow below the header; More dialog only opens on explicit activation. | Verify focus, escape, scroll and safe-area behavior on real devices. |
 | Rewards page | Compact, centred introductory panel with a one-line title; no fixed mobile join overlay. | Visual review and responsive tests. |
-| Story page | Reduced top whitespace and shorter original Corbin opening copy. | Historical fact/asset rights review remains separate. |
+| Story page | Reduced top whitespace and shorter original Corbin opening copy. | Historical fact/asset rights review remains separate. |\n| Dark-mode catalogue photos | Product imagery uses normal compositing on a neutral image stage; no dark overlay is applied to catalogue photos. | Browser image-load and computed-style assertions in Light/Dark. |\n| Locations page | One centred location intro above the map; no fulfilment card or delivery/pickup selector. | Browser order, centring and responsive checks. |
 
 The 95-record menu has 68 image URLs and 27 photo-pending entries. Image provenance and reuse rights remain a separate blocker; technical image availability is not a licence.
 
 ## Release decision
 
-The redesign is being prepared on the existing perez branch. Do not merge to main until the latest branch's lint, unit, build, static-catalogue and Playwright checks pass and the Netlify preview is reviewed. The project remains an independent concept and not an authorised KFC Uganda ordering service.
+The second UI refinement is being prepared on the existing perez branch. Do not merge it to main until the latest revision passes lint, unit, production build, static-catalogue and Playwright checks and the Netlify preview is reviewed. The project remains an independent concept and not an authorised KFC Uganda ordering service.
