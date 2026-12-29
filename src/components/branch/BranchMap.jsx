@@ -150,6 +150,7 @@ export default function BranchMap({branches, selectedBranchId, onSelectBranch, d
       resizeObserver?.disconnect();
       if (resizeFrame) window.cancelAnimationFrame(resizeFrame);
       requestRef.current?.abort();
+      selectedMarkerRef.current = null;
       map.remove();
       mapState.current = {map: null, markers: new Map(), routeLayers: [], userLayers: []};
     };
