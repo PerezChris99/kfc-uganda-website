@@ -141,32 +141,55 @@ export default function BranchMap({branches, selectedBranchId, onSelectBranch, d
   useEffect(() => {
     const map = mapState.current.map;
     if (!map) return;
-    mapState.current.markers.forEach(marker => marker.remove());
+    const existing = mapState.current.markers;
     const markers = new Map();
     branches.forEach(branch => {
-      const marker = L.marker([branch.lat, branch.lon], {icon: branchIcon(branch.id === selectedBranchId), title: branch.name, keyboard: true}).addTo(map);
-      marker.bindPopup(popupContent(branch), {autoPan: true, closeButton: true});
-      marker.on('click', () => onSelectRef.current?.(branch.id));
-      marker.on('popupopen', () => {
-        const popup = marker.getPopup()?.getElement();
-        popup?.classList.add('kfc-map-popup-wrap');
-      });
+      let marker = existing.get(branch.id);
+      if (marker) {
+        marker.setLatLng([branch.lat, branch.lon]);
+      } else {
+        marker = L.marker([branch.lat, branch.lon], {icon: branchIcon(false), title: branch.name, keyboard: true}).addTo(map);
+        marker.bindPopup(popupContent(branch), {autoPan: false, closeButton: true});
+        marker.on('click', () => onSelectRef.current?.(branch.id));
+        marker.on('popupopen', () => {
+          const popup = marker.getPopup()?.getElement();
+          popup?.classList.add('kfc-map-popup-wrap');
+        });
+      }
       markers.set(branch.id, marker);
     });
+    existing.forEach((marker, id) => {
+      if (!markers.has(id)) marker.remove();
+    });
     mapState.current.markers = markers;
-  }, [branches, selectedBranchId]);
+  }, [branches]);
 
   useEffect(() => {
     const map = mapState.current.map;
     if (!map) return;
+    map.stop();
+    mapState.current.markers.forEach((marker, id) => {
+      marker.setIcon(branchIcon(id === selectedBranchId));
+    });
     if (selectedBranch) {
-      map.flyTo([selectedBranch.lat, selectedBranch.lon], 16, {duration: 0.8});
-      mapState.current.markers.get(selectedBranch.id)?.openPopup();
+      const marker = mapState.current.markers.get(selectedBranch.id);
+      const point = marker?.getLatLng();
+      if (point) {
+        const bounds = map.getBounds();
+        if (bounds.contains(point)) {
+          map.setZoomAround(point, 16, {animate: false});
+        } else {
+          map.setView(point, 16, {animate: false});
+        }
+        marker.openPopup();
+      }
       return;
     }
-    const bounds = L.latLngBounds(branches.map(branch => [branch.lat, branch.lon]));
-    map.fitBounds(bounds, {padding: [34, 34], maxZoom: 12});
-  }, [branches, selectedBranch, origin]);
+    if (!origin) {
+      const bounds = L.latLngBounds(branches.map(branch => [branch.lat, branch.lon]));
+      map.fitBounds(bounds, {padding: [34, 34], maxZoom: 12, animate: false});
+    }
+  }, [branches, origin, selectedBranch, selectedBranchId]);
 
   useEffect(() => {
     if (!selectedBranch || origin || isLocatingRef.current) return;
@@ -437,6 +460,6 @@ export default function BranchMap({branches, selectedBranchId, onSelectBranch, d
       <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noreferrer">Report a map issue ↗</a>
     </div>
     {accuracyWarning && <p className="map-accuracy-note">Coverage is incomplete. Some pins are host-premises or area approximations, and {unpinnedCount} directory entries have no verified coordinates. Nearest-branch results compare only the mapped pins shown here, not every KFC in Uganda. Confirm exact storefront entrance coordinates with the franchise before relying on navigation.</p>}
-    <p className="map-provider-note">Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap contributors</a>. Road times are estimates and do not include live traffic. Device coordinates are requested only after you choose “Use my location”; nearest-branch and route calculations send those coordinates to the configured routing service. Address search is separate and manually submitted. The accuracy of your device fix does not certify the accuracy of the branch pins.</p>
+    <p className="map-provider-note">Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap contributors</a>. Road routes are estimates and exclude live traffic.</p>
   </section>;
 }
