@@ -99,3 +99,226 @@
 .static-fallback-footer .footer-credit{margin:0}
 @media(max-width:640px){.static-fallback-header{align-items:flex-start;flex-direction:column}.static-fallback-header nav{gap:12px}.static-fallback-footer{align-items:flex-start;flex-direction:column}}
 .map-accuracy-note{padding:10px 12px;border:1px solid var(--border-subtle);border-left:3px solid var(--action);border-radius:8px;background:var(--surface-raised);color:var(--text-muted);font-size:.82rem;line-height:1.5}
+
+
+/* Dense catalogue rhythm: heading, controls, notice, then products without a spacer band. */
+.catalogue-page>.section-heading{margin:0 0 10px;text-align:center}
+.catalogue-page>.section-heading>.stack{align-items:center;gap:4px}
+.catalogue-page>.section-heading .eyebrow{margin:0;font-size:.72rem}
+.catalogue-page>.section-heading h1{max-width:none;margin:0;font-size:clamp(1.35rem,3.15vw,2.55rem);line-height:1.05;letter-spacing:-.035em;white-space:nowrap}
+.catalogue-page>.section-heading .muted{max-width:70ch;margin:2px 0 0;font-size:.88rem;line-height:1.35}
+.menu-toolbar{align-items:start;gap:10px;padding-block:8px}
+.menu-filters{align-content:start;gap:6px}
+.menu-filters .filter-pill{min-height:36px;height:36px;padding-inline:13px;font-size:.78rem}
+.menu-search>label{margin-bottom:3px}
+.menu-search-control,.menu-search-control input{min-height:42px}
+.menu-search-control input{padding-block:8px}
+.catalogue-price-note{margin:7px 0 4px;font-size:.76rem;line-height:1.3}
+.catalogue-result-bar{margin:4px 0 5px;font-size:.78rem}
+.catalogue-source-note{margin:4px 0 8px;padding:7px 10px;font-size:.76rem;line-height:1.35}
+.menu-section{margin-top:0}
+.menu-section-heading{margin-bottom:8px;padding-bottom:7px}
+.menu-grid{gap:12px}
+.menu-card{border-radius:11px}
+.menu-card-content{gap:6px;padding:10px}
+.menu-card-meta{font-size:.64rem}
+.menu-card h3{font-size:.94rem}
+.menu-card-description{-webkit-line-clamp:2;font-size:.76rem;line-height:1.32}
+.menu-card-prices{gap:5px;margin-top:1px}
+.price-chip{flex-basis:100px;padding:5px 7px}
+.price-chip small{font-size:.64rem}
+.price-chip strong{font-size:.82rem}
+.menu-card-cta{min-height:38px;padding:7px 10px;font-size:.78rem}
+.catalogue-missing-photos{margin-top:10px;padding:9px 12px}
+.catalogue-pagination{margin:12px 0 6px}
+.offers-page>.section-heading h1,.menu-catalogue-page>.section-heading h1{white-space:nowrap}
+.item-detail-page>.section-heading{margin-bottom:8px}
+.item-detail-page>.section-heading h1{font-size:clamp(1.5rem,3.2vw,2.6rem)}
+.item-detail-page .item-detail-grid{grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr);gap:18px;align-items:start}
+.item-detail-page .item-hero-image{width:100%;max-height:460px;aspect-ratio:4/3;object-fit:contain;border-radius:12px;background:var(--surface-sunken)}
+.item-detail-page .item-purchase-panel{gap:8px;padding:14px;border:1px solid var(--border-subtle);border-radius:12px;background:var(--surface-raised)}
+.item-detail-page .item-purchase-panel>*{margin-block:0}
+.item-detail-page .item-total{font-size:clamp(1.5rem,3vw,2.25rem);line-height:1.05}
+.item-detail-page .product-customisation-note{padding:9px 11px;font-size:.8rem;line-height:1.4}
+.item-detail-page .nutrition-panel{padding-top:6px}
+@media(max-width:900px){
+ .catalogue-page>.section-heading h1{font-size:clamp(1.25rem,4vw,2rem)}
+ .menu-toolbar{gap:7px;padding-block:7px}
+ .item-detail-page .item-detail-grid{grid-template-columns:minmax(0,1fr) minmax(230px,.9fr);gap:12px}
+}
+@media(max-width:639px){
+ .catalogue-page>.section-heading h1{font-size:clamp(1.08rem,5vw,1.5rem);letter-spacing:-.04em}
+ .catalogue-page>.section-heading .muted{font-size:.8rem}
+ .menu-toolbar{gap:6px}
+ .menu-grid{gap:9px}
+ .menu-card-content{padding:9px}
+ .item-detail-page .item-detail-grid{grid-template-columns:1fr;gap:10px}
+ .item-detail-page .item-hero-image{max-height:320px}
+}
+@media(max-width:360px){.catalogue-page>.section-heading h1{font-size:1rem;letter-spacing:-.045em}}
+
+.static-menu-page>.section-heading{margin-bottom:8px}
+.static-menu-page>.section-heading .eyebrow{margin:0}
+.static-menu-page>.section-heading h1{max-width:none;font-size:clamp(1.35rem,3.15vw,2.55rem);line-height:1.05;letter-spacing:-.035em;white-space:nowrap;text-align:center}
+.static-menu-page>.section-heading p:last-child{margin:2px 0 0;text-align:center;font-size:.86rem}
+.static-menu-page .catalogue-price-note{margin:6px 0}
+.static-menu-page .catalogue-source-note{margin:4px 0 8px;padding:7px 10px}
+.static-menu-page .menu-section{margin-top:0}
+.static-menu-page .menu-grid{gap:12px}
+.static-item-page .item-detail-grid{grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr);gap:18px;align-items:start}
+.static-item-page .item-detail-grid>img{width:100%;max-height:460px;aspect-ratio:4/3;object-fit:contain;border-radius:12px;background:var(--surface-sunken)}
+.static-item-page .item-purchase-panel{gap:8px;padding:14px;border:1px solid var(--border-subtle);border-radius:12px;background:var(--surface-raised)}
+.static-item-page .item-purchase-panel>*{margin-block:0}
+@media(max-width:639px){.static-menu-page>.section-heading h1{font-size:clamp(1.05rem,5vw,1.5rem)}.static-item-page .item-detail-grid{grid-template-columns:1fr;gap:10px}.static-item-page .item-detail-grid>img{max-height:320px}}
+
+.catalogue-page .catalogue-source-note{margin-bottom:0}
+.catalogue-page .catalogue-source-note+.menu-section{margin-top:0;padding-top:0}
+
+
+/* Final compact page rhythm: cancel the legacy catalogue hero height and section padding. */
+.catalogue-page.section{padding-block:8px 24px}
+.catalogue-page.section>.section-heading{
+ min-height:0;
+ margin:0 auto 4px;
+ padding:0;
+ display:grid;
+ align-content:center;
+ justify-items:center;
+ text-align:center;
+}
+.catalogue-page>.section-heading>.stack{
+ display:grid;
+ justify-items:center;
+ align-items:center;
+ gap:2px;
+ width:100%;
+ max-width:100%;
+ text-align:center;
+}
+.catalogue-page>.section-heading .eyebrow{margin:0;line-height:1.1}
+.catalogue-page>.section-heading h1{
+ width:100%;
+ max-width:none;
+ margin:0;
+ font-size:clamp(1.1rem,3.2vw,2.3rem);
+ line-height:1.04;
+ letter-spacing:-.035em;
+ text-align:center;
+ white-space:nowrap;
+}
+.catalogue-page>.section-heading .muted{
+ display:block;
+ width:100%;
+ max-width:none;
+ margin:0;
+ font-size:clamp(.58rem,.92vw,.78rem);
+ line-height:1.25;
+ text-align:center;
+ white-space:nowrap;
+}
+.catalogue-page .menu-toolbar{margin-block:0;padding-block:5px;gap:8px}
+.catalogue-page .menu-filters{gap:5px}
+.catalogue-page .menu-filters .filter-pill{min-height:34px;height:34px;padding-inline:11px;font-size:.75rem}
+.catalogue-page .menu-search>label{margin-bottom:2px}
+.catalogue-page .menu-search-control,.catalogue-page .menu-search-control input{min-height:38px}
+.catalogue-page .menu-search-control input{padding-block:6px}
+.catalogue-page .catalogue-price-note{margin:5px 0 2px;text-align:center}
+.catalogue-page .catalogue-result-bar{justify-content:center;margin:2px 0 4px;text-align:center}
+.catalogue-page .catalogue-source-note{margin:4px 0 0;padding:5px 8px;text-align:center}
+.catalogue-page .menu-section{
+ margin:0;
+ padding:0;
+ border:0;
+}
+.catalogue-page .menu-section-heading{margin:0 0 5px;padding:0;border:0}
+.catalogue-page .menu-grid{
+ grid-auto-rows:auto;
+ align-content:start;
+ row-gap:7px;
+ column-gap:10px;
+}
+.catalogue-page .menu-grid-category{display:contents;margin:0;padding:0}
+.catalogue-page .menu-category-heading{margin:0;padding:5px 0 3px}
+.catalogue-page .menu-grid--inner{margin:0}
+.catalogue-page .catalogue-missing-photos{margin-top:6px;padding:7px 10px}
+.catalogue-page .catalogue-pagination{margin:8px 0 4px}
+
+/* Static fallbacks use the same tight rhythm as the interactive pages. */
+.static-menu-page{padding-block:8px 24px}
+.static-menu-page>.section-heading{
+ min-height:0;
+ display:grid;
+ align-content:center;
+ justify-items:center;
+ gap:2px;
+ margin:0 auto 4px;
+ padding:0;
+ text-align:center;
+}
+.static-menu-page>.section-heading .eyebrow{margin:0}
+.static-menu-page>.section-heading h1{
+ width:100%;
+ max-width:none;
+ margin:0;
+ font-size:clamp(1.1rem,3.2vw,2.3rem);
+ line-height:1.04;
+ letter-spacing:-.035em;
+ text-align:center;
+ white-space:nowrap;
+}
+.static-menu-page>.section-heading p:last-child{
+ width:100%;
+ max-width:none;
+ margin:0;
+ font-size:clamp(.58rem,.92vw,.78rem);
+ line-height:1.25;
+ text-align:center;
+ white-space:nowrap;
+}
+.static-menu-page .catalogue-price-note{margin:5px 0 2px;text-align:center}
+.static-menu-page .catalogue-result-bar{justify-content:center;margin:2px 0 4px;text-align:center}
+.static-menu-page .catalogue-source-note{margin:4px 0 0;padding:5px 8px;text-align:center}
+.static-menu-page .menu-section{margin:0;padding:0;border:0}
+.static-menu-page .menu-grid{grid-auto-rows:auto;row-gap:7px;column-gap:10px}
+
+/* "Follow your appetite" shows every category without a horizontal scrolling rail. */
+.appetite-section.section{padding-block:24px 30px}
+.appetite-section .section-heading{align-items:center;margin-bottom:10px}
+.appetite-section .category-rail{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr));
+ gap:8px;
+ width:100%;
+ max-width:100%;
+ margin:0;
+ padding:0;
+ overflow:visible;
+ scroll-snap-type:none;
+ overscroll-behavior:initial;
+}
+.appetite-section .category-rail a{
+ display:flex;
+ min-width:0;
+ min-height:38px;
+ align-items:center;
+ justify-content:center;
+ padding:8px 10px;
+ border-radius:999px;
+ font-size:.8rem;
+ line-height:1.15;
+ text-align:center;
+ white-space:nowrap;
+ scroll-snap-align:none;
+}
+@media(max-width:639px){
+ .catalogue-page.section{padding-block:6px 20px}
+ .catalogue-page>.section-heading{margin-bottom:3px}
+ .catalogue-page>.section-heading h1,.static-menu-page>.section-heading h1{font-size:clamp(1rem,4.9vw,1.35rem);letter-spacing:-.04em}
+ .catalogue-page>.section-heading .muted,.static-menu-page>.section-heading p:last-child{font-size:clamp(.56rem,2.45vw,.68rem)}
+ .catalogue-page .menu-toolbar{gap:5px;padding-block:4px}
+ .catalogue-page .menu-grid,.static-menu-page .menu-grid{row-gap:6px;column-gap:8px}
+ .appetite-section.section{padding-block:18px 22px}
+ .appetite-section .section-heading{gap:6px;margin-bottom:8px}
+ .appetite-section .category-rail{grid-template-columns:repeat(auto-fit,minmax(min(100%,112px),1fr));gap:6px}
+ .appetite-section .category-rail a{min-height:36px;padding:7px 8px;font-size:.76rem}
+}

@@ -3,21 +3,93 @@ import {test,expect} from '@playwright/test';
 test('menu renders the complete catalogue page with cards that survive missing photography',async({page})=>{
  await page.goto('/menu/');
  await expect(page.locator('.menu-section > .menu-grid')).toHaveCount(1);
- await expect(page.locator('.menu-grid--inner .menu-card')).toHaveCount(12);
- const cards=page.locator('.menu-grid--inner .menu-card');
+ await expect(page.locator('.menu-grid > .menu-card')).toHaveCount(95);
+ const cards=page.locator('.menu-grid > .menu-card');
  await expect(cards.first().locator('h3 a')).toBeVisible();
  await expect(cards.first().locator('.price-chip strong').first()).toBeVisible();
  await expect(cards.first().getByRole('link',{name:/View item/i})).toBeVisible();
 });
 
+test('full menu is price sorted from lowest to highest',async({page})=>{
+ await page.goto('/menu/');
+ const menuCards=page.locator('.menu-grid > .menu-card');
+ await expect(menuCards).toHaveCount(95);
+ const prices=await menuCards.evaluateAll(cards=>cards.map(card=>Number(card.querySelector('.price-chip strong')?.textContent.split('–')[0].replace(/\D/g,'')||0)));
+ expect(prices).toHaveLength(95);
+ expect(prices).toEqual([...prices].sort((a,b)=>a-b));
+ await page.getByRole('button',{name:/Buckets/}).click();
+ const filteredCards=page.locator('.menu-grid > .menu-card');
+ await expect.poll(()=>filteredCards.count()).toBeGreaterThan(0);
+ const filtered=await filteredCards.evaluateAll(cards=>cards.map(card=>Number(card.querySelector('.price-chip strong')?.textContent.split('–')[0].replace(/\D/g,'')||0)));
+ expect(filtered.length).toBeGreaterThan(0);
+ expect(filtered).toEqual([...filtered].sort((a,b)=>a-b));
+});
+
+test('menu and offers use compact single-line page headings',async({page})=>{
+ for(const route of ['/menu/','/offers/']){
+  await page.setViewportSize({width:1440,height:900});
+  await page.goto(route);
+  const heading=page.locator('.catalogue-page>.section-heading h1');
+  await expect(heading).toBeVisible();
+  const dimensions=await heading.evaluate(node=>({height:node.getBoundingClientRect().height,lineHeight:parseFloat(getComputedStyle(node).lineHeight)}));
+  expect(dimensions.height).toBeLessThanOrEqual(dimensions.lineHeight*1.25);
+  const firstCard=page.locator('.menu-grid > .menu-card').first();
+  await expect(firstCard).toBeVisible();
+  const gap=await page.locator('.catalogue-source-note').evaluate((note,card)=>card.getBoundingClientRect().top-note.getBoundingClientRect().bottom,await firstCard.elementHandle());
+  expect(gap).toBeLessThanOrEqual(24);
+ }
+});
+
+test('menu and offers headings, subheadings and catalogue spacing stay compact',async({page})=>{
+ for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
+  await page.setViewportSize(viewport);
+  for(const route of ['/menu/','/offers/']){
+   await page.goto(route);
+   const header=page.locator('.catalogue-page>.section-heading');
+   const title=header.locator('h1');
+   const subtitle=header.locator('.muted');
+   await expect(title).toBeVisible();
+   await expect(subtitle).toBeVisible();
+   const metrics=await header.evaluate(node=>{
+    const title=node.querySelector('h1'),sub=node.querySelector('.muted');
+    const lineHeight=element=>parseFloat(getComputedStyle(element).lineHeight);
+    return {
+     height:node.getBoundingClientRect().height,
+     minHeight:getComputedStyle(node).minHeight,
+     titleHeight:title.getBoundingClientRect().height,
+     titleLine:lineHeight(title),
+     subtitleHeight:sub.getBoundingClientRect().height,
+     subtitleLine:lineHeight(sub),
+     titleWhiteSpace:getComputedStyle(title).whiteSpace,
+     subtitleWhiteSpace:getComputedStyle(sub).whiteSpace
+    };
+   });
+   expect(metrics.minHeight).toBe('0px');
+   expect(metrics.height).toBeLessThan(100);
+   expect(metrics.titleHeight).toBeLessThanOrEqual(metrics.titleLine*1.3);
+   expect(metrics.subtitleHeight).toBeLessThanOrEqual(metrics.subtitleLine*1.3);
+   expect(metrics.titleWhiteSpace).toBe('nowrap');
+   expect(metrics.subtitleWhiteSpace).toBe('nowrap');
+   const grid=page.locator('.menu-grid').first();
+   await expect(grid.locator('>.menu-card').first()).toBeVisible();
+   const spacing=await grid.evaluate(node=>({
+    rowGap:parseFloat(getComputedStyle(node).rowGap),
+    sectionPadding:getComputedStyle(node.parentElement).paddingBlockStart
+   }));
+   expect(spacing.rowGap).toBeLessThanOrEqual(7);
+   expect(spacing.sectionPadding).toBe('0px');
+  }
+ }
+});
+
 test('menu category and search state do not produce an accidental blank result',async({page})=>{
  await page.goto('/menu/?category=not-a-real-category');
- await expect(page.locator('.menu-grid--inner .menu-card')).toHaveCount(12);
+ await expect(page.locator('.menu-grid > .menu-card')).toHaveCount(95);
  await page.getByRole('search').getByRole('searchbox').fill('a query with no matching menu item');
  await expect(page.getByRole('heading',{name:/Nothing matches/i})).toBeVisible();
  await expect(page.locator('.menu-section > .menu-grid')).toHaveCount(1);
  await page.getByRole('button',{name:/Reset filters/i}).click();
- await expect(page.locator('.menu-grid--inner .menu-card')).toHaveCount(12);
+ await expect(page.locator('.menu-grid > .menu-card')).toHaveCount(95);
 });
 
 test('offers shows all image-backed, sourced menu references',async({page})=>{

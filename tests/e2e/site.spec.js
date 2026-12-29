@@ -35,9 +35,31 @@ test('home page puts food discovery and ordering first',async({page})=>{
  await expect(page.getByRole('button',{name:/Choose a branch first/i})).toBeVisible();
 });
 
+test('Follow your appetite shows every category without horizontal scrolling',async({page})=>{
+ await page.setViewportSize({width:390,height:844});
+ await page.goto('/');
+ const rail=page.getByRole('navigation',{name:'Menu categories'});
+ await expect(rail).toBeVisible();
+ await expect(rail.getByRole('link')).toHaveCount(15);
+ const layout=await rail.evaluate(node=>({
+  overflowX:getComputedStyle(node).overflowX,
+  scrollWidth:node.scrollWidth,
+  clientWidth:node.clientWidth,
+  display:getComputedStyle(node).display,
+  links:Array.from(node.querySelectorAll('a')).map(link=>({
+   visible:link.getBoundingClientRect().width>0,
+   right:link.getBoundingClientRect().right
+  }))
+ }));
+ expect(layout.display).toBe('grid');
+ expect(layout.overflowX).toBe('visible');
+ expect(layout.scrollWidth).toBeLessThanOrEqual(layout.clientWidth);
+ expect(layout.links.every(link=>link.visible&&link.right<=390)).toBe(true);
+});
+
 test('menu is searchable and renders product actions',async({page})=>{
  await page.goto('/menu');
- await expect(page.getByRole('heading',{name:/The menu, category by category/i})).toBeVisible();
+ await expect(page.getByRole('heading',{name:/Explore the KFC Uganda menu/i})).toBeVisible();
  await page.getByLabel('Search the menu').fill('Kyamusa Bucket');
  await expect(page.locator('.menu-card h3 a',{hasText:'Kyamusa Bucket'})).toBeVisible();
  const kyamusaCard=page.locator('.menu-card').filter({has:page.getByRole('heading',{name:'Kyamusa Bucket'})});

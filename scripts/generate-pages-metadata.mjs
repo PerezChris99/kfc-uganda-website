@@ -31,9 +31,8 @@ const activeOffers=offers.filter(offer=>{
  const end=offer.endsAt?Date.parse(offer.endsAt):null;
  return(!Number.isFinite(start)||start<=buildTime)&&(!Number.isFinite(end)||end>=buildTime);
 });
-const pageCount=n=>{if(!n)return 1;const pages=Math.ceil(n/12),remainder=n%12;return pages>1&&remainder>0&&remainder<3?pages-1:pages;};
-const total=pageCount(catalogueItems.length);
-const slicePage=(rows,page)=>{if(rows.length<=12)return rows;const remainder=rows.length%12,lastSize=page===total&&total<Math.ceil(rows.length/12)?12+remainder:12;return rows.slice((page-1)*12,(page-1)*12+lastSize);};
+const total=1;
+const slicePage=rows=>[...rows].sort((a,b)=>(a.priceRange?.[0]??a.price)-(b.priceRange?.[0]??b.price)||a.name.localeCompare(b.name));
 const esc=value=>String(value??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;");
 const escapeXml=esc;
 const money=value=>'USh '+Number(value).toLocaleString('en-UG');
@@ -86,16 +85,10 @@ function pageLinks(page,localized=false){
 
 function menuPage(page,localized=false){
  const rows=slicePage(catalogueItems,page);
- const categories=menu.categoryOrder.filter(name=>rows.some(item=>item.category===name));
- const groups=categories.map(name=>{
-  const matches=rows.filter(item=>item.category===name);
-  const count=menu.items.filter(item=>item.category===name).length;
-  const description=menu.categoryDescriptions?.[name]||'';
-  return '<section class="menu-grid-category"><header class="menu-category-heading"><div><h3>'+esc(name)+'</h3>'+(description?'<p>'+esc(description)+'</p>':'')+'</div><span>'+count+' items</span></header><div class="menu-grid menu-grid--inner">'+matches.map(item=>card(item,rows.indexOf(item),localized)).join('')+'</div></section>';
- }).join('');
+ const groups=rows.map((item,index)=>card(item,index,localized)).join('');
  const missing=menu.items.filter(item=>!item.imageUrl);
  const missingList=missing.length?'<details class="catalogue-missing-photos"><summary>'+missing.length+' listed products awaiting distinct verified photography</summary><ul>'+missing.map(item=>'<li><span>'+esc(item.name)+'</span><span>'+range(item.priceRange,item.price)+'</span></li>').join('')+'</ul></details>':'';
- const body=header(localized)+'<main class="page-shell catalogue-page static-menu-page"><header class="section-heading"><p class="eyebrow">The KFC Uganda menu</p><h1>Good things, made to share.</h1><p>Explore a composite KFC Uganda menu reference. Branch availability and prices may change.</p></header><p class="catalogue-price-note">'+esc(menu.priceNotice)+'</p><p class="catalogue-source-note">JavaScript is disabled: category filters and search are unavailable. Numbered pagination and item links below work without JavaScript.</p><div class="catalogue-result-bar"><p>Showing '+rows.length+' of '+catalogueItems.length+' catalogue items</p></div><section class="menu-section" aria-labelledby="static-menu-heading"><div class="menu-section-heading"><div><p class="eyebrow">Browse the menu</p><h2 id="static-menu-heading">The menu, category by category.</h2></div><span>'+catalogueItems.length+' catalogue items</span></div><div class="menu-grid">'+groups+'</div></section>'+missingList+pageLinks(page,localized)+'</main>'+footer;
+ const body=header(localized)+'<main class="page-shell catalogue-page static-menu-page"><header class="section-heading"><p class="eyebrow">The KFC Uganda menu</p><h1>Explore the KFC Uganda menu</h1><p>95 products, price-sorted. Search or filter.</p></header><p class="catalogue-price-note">'+esc(menu.priceNotice)+'</p><p class="catalogue-source-note">JavaScript is disabled: search and category filters are unavailable. The complete price-sorted catalogue and every item link remain available.</p><section class="menu-section" aria-label="Complete KFC Uganda menu"><div class="catalogue-result-bar"><p>'+catalogueItems.length+' products · lowest to highest price</p></div><div class="menu-grid">'+groups+'</div></section>'+missingList+pageLinks(page,localized)+'</main>'+footer;
  const path=localized?(page===1?'/lg/menu/':'/lg/menu/page/'+page+'/'):(page===1?'/menu/':'/menu/page/'+page+'/');
  const prev=page>1?(localized?(page===2?'/lg/menu/':'/lg/menu/page/'+(page-1)+'/'):(page===2?'/menu/':'/menu/page/'+(page-1)+'/')):null;
  const next=page<total?(localized?'/lg/menu/page/'+(page+1)+'/':'/menu/page/'+(page+1)+'/'):null;
@@ -106,7 +99,7 @@ function offerPage(localized=false){
   const price=item.priceRange?range(item.priceRange,item.price):money(item.price);
   return '<article class="card menu-card offer-card"><div class="menu-card-image"><img src="'+esc(item.imageUrl)+'" alt="KFC '+esc(item.title)+' product photograph" width="320" height="320" loading="'+(index<4?'eager':'lazy')+'" decoding="async" /></div><div class="menu-card-content"><div class="menu-card-meta"><span>'+esc(item.badge)+'</span></div><h3>'+esc(item.title)+'</h3><p class="menu-card-description">'+esc(item.description)+'</p><div class="menu-card-prices"><span class="price-chip"><small>Reference</small><strong>'+price+'</strong></span></div><a class="menu-card-cta" href="'+(localized?'/lg/menu/':'/menu/')+encodeURIComponent(item.id)+'/">View menu item <span aria-hidden="true">↗</span></a><small class="offer-source">'+esc(item.sourceNote)+'</small></div></article>';
  }).join('');
- const body=header+'<main class="page-shell catalogue-page static-menu-page"><header class="section-heading"><p class="eyebrow">Menu inspiration</p><h1>Favourites worth gathering for.</h1><p>A small selection of KFC Uganda menu favourites from a Kampala marketplace reference.</p></header><p class="catalogue-price-note">'+esc(menu.priceNotice)+'</p><p class="catalogue-source-note">JavaScript is disabled: search is unavailable. These are sourced menu references, not live discounts or redeemable promotions.</p><div class="catalogue-result-bar"><p>Showing '+activeOffers.length+' menu references</p></div><section class="menu-section"><div class="menu-section-heading"><div><p class="eyebrow">KFC favourites</p><h2>Discover a favourite.</h2></div></div><div class="menu-grid">'+cards+'</div></section></main>'+footer;
+ const body=header+'<main class="page-shell catalogue-page static-menu-page"><header class="section-heading"><p class="eyebrow">Menu inspiration</p><h1>Explore KFC Uganda favourites</h1><p>Selected favourites with reference prices.</p></header><p class="catalogue-price-note">'+esc(menu.priceNotice)+'</p><p class="catalogue-source-note">JavaScript is disabled: search is unavailable. These are sourced menu references, not live discounts or redeemable promotions.</p><div class="catalogue-result-bar"><p>Showing '+activeOffers.length+' menu references</p></div><section class="menu-section" aria-label="KFC Uganda favourites"><div class="menu-grid">'+cards+'</div></section></main>'+footer;
  const path=localized?'/lg/offers/':'/offers/';
  return {path,html:documentPage(path,'KFC Uganda Favourites','Discover KFC Uganda menu favourites and reference pricing.',body)};
 }
