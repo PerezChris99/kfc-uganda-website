@@ -103,3 +103,9 @@ All changes are made on the existing `perez` branch, validated there, and merged
 - The shared footer now has a stable three-column desktop layout: brand lockup and concept disclosure, Explore navigation, and Legal/customer care links. Tablet and phone breakpoints reflow it without horizontal overflow, and the copyright/legal/credit row has separate layout rules.
 - A shared `RouteScrollManager` resets PUSH/REPLACE route navigation to the new page top, navigates hash links to their target, and leaves browser POP/back-forward history restoration untouched.
 - Playwright checks footer geometry at 320, 390, 768, 1024 and 1440 CSS pixels and verifies footer-link navigation from the Story page to Locations on desktop and mobile.
+
+## Responsive footer and route navigation
+
+- The shared footer uses a stable brand/navigation/legal grid on desktop and a compact stacked layout on mobile, with a separate responsive copyright/legal/credit row.
+- `RouteScrollManager` resets PUSH and REPLACE route transitions to the top, preserves hash-anchor navigation, and leaves POP history restoration to the browser.
+- The footer is browser-tested at 320, 390, 768, 1024 and 1440 CSS pixels. Footer-link navigation from Story to Locations is checked at desktop and mobile sizes.
