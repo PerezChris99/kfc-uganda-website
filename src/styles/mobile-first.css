@@ -586,3 +586,36 @@
  .locations-page .locator-map-column .branch-map-search .button,.locations-page .locator-map-column .map-location-button { width:100%; }
  .locations-page .locator-map-column .branch-map-frame,.locations-page .locator-map-column .branch-map-canvas { min-height:400px; }
 }
+
+
+/* Touch-sized map/list selector; desktop keeps both columns visible. */
+.locator-view-switch { display:none; }
+@media(max-width:820px) {
+ .locations-page .locator-view-switch {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  width:100%;
+  gap:4px;
+  padding:4px;
+  border:1px solid var(--border-subtle);
+  border-radius:10px;
+  background:var(--surface-sunken);
+ }
+ .locations-page .locator-view-switch button {
+  min-height:42px;
+  border:0;
+  border-radius:7px;
+  background:transparent;
+  color:var(--text-muted);
+  font:inherit;
+  font-size:.84rem;
+  font-weight:650;
+ }
+ .locations-page .locator-view-switch button[aria-pressed="true"] {
+  background:var(--surface-raised);
+  color:var(--text);
+  box-shadow:0 1px 4px rgb(0 0 0 / 10%);
+ }
+ .locations-page .locator-workspace[data-mobile-view="map"] .locator-directory { display:none; }
+ .locations-page .locator-workspace[data-mobile-view="branches"] .locator-map-column { display:none; }
+}
