@@ -2,9 +2,10 @@
 
 | Decision | Reason | Status |
 |---|---|---|
-| Use `PerezChris99/kfc-uganda-website` | The brief names `kfc-uganda-web`, but no such connected repo exists; this is the only matching empty repo. | Recorded |
-| Bootstrap empty `main`, then work on `perez` | Git requires an initial commit before a branch can be created. Feature work stays on `perez`. | Recorded |
-| DM Serif Display + Inter | Licensed KFC font files were not supplied. | Temporary |
-| Poster-first hero video | No approved real KFC footage URL supplied. | Temporary |
-| Mock ordering adapter | No approved production ordering API contract/credentials. | Demo |
-| Public reference pricing and branch seed data | Public listings are not a live POS or authoritative branch feed. | Demo |
+| Use `PerezChris99/kfc-uganda-website` | Only matching connected empty repo; spec's `kfc-uganda-web` was not found. | Recorded |
+| Bootstrap root commit in main, feature work on `perez` | Git requires a commit before a branch can be created. | Recorded |
+| DM Serif Display + Inter placeholders | Licensed KFC fonts were not supplied. | Temporary |
+| Poster-first optional hero video | No approved KFC footage was supplied. | Temporary |
+| Public KFC CDN food photography references | Only actual product imagery available for initial pitch; rights not confirmed. | Temporary |
+| Public menu/branch seed data | No authoritative live menu or branch feed. | Demo |
+| Mock API adapter | No production API contract or credentials. | Demo |
