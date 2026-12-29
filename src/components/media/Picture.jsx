@@ -22,7 +22,8 @@ export default function Picture({
    image.parentElement?.querySelectorAll('source').forEach(source=>source.remove());
    image.removeAttribute('srcset');
    image.removeAttribute('sizes');
-   if(src&&image.src!==src){
+   const currentSource=image.currentSrc||image.src;
+   if(src&&currentSource!==image.src){
     image.src=src;
     return;
    }
