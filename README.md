@@ -14,7 +14,7 @@ A proprietary franchise-pitch website concept for KFC Uganda. React 18 + JSX, Vi
 | /menu | Searchable menu with categories, filters and product cards |
 | /menu/:slug | Product presentation, illustrative customisation and nutrition/allergen disclosure |
 | /offers | Featured meal choices and public reference prices |
-| /locations | Official 19-store list, OpenStreetMap map, opt-in location and nearest-branch route |
+| /locations | Public working branch directory, OpenStreetMap map, opt-in location and nearest-mapped-branch route |
 | /story | Brand story concept |
 | /checkout | Branch-first delivery/pickup and demo payment steps |
 | /account | Mock rewards/account surface |
@@ -67,7 +67,7 @@ Copy .env.example only for approved media or integrations. Never put secrets in 
 
 ## Data, rights and integration status
 
-- Public store source: https://kfcuganda.ug/en/store-locator. The 19 directory entries are transcribed from the KFC Uganda locator; several coordinates are explicitly marked approximate and require exact entrance GPS confirmation.
+- Branch directory: a working compilation from an older KFC Uganda locator snapshot, later KFC Uganda branch announcements and public business/host-premises records. It contains 28 publicly identified records; 22 have mappable coordinates and six remain unpinned. KFC Uganda announced Jinja as its 28th store in October 2026, Monitor reported 28 branches on November 6, and KFC Uganda then announced Mbarara at Shell Buffalo in December. The present total and complete franchise directory need confirmation. Approximate pins are not exact storefront entrances.
 - Menu prices and product descriptions are public-reference snapshots, not a live POS feed; confirm before launch.
 - Selected KFC Uganda/Tictuk food-photo references are used. Public CDN access is not a commercial reuse licence. Products without a verified matching approved image show a designed photo-pending state rather than an unrelated meal.
 - Licensed KFC fonts and approved kitchen footage were not supplied; temporary type placeholders are used and video remains disabled unless an approved URL is configured.

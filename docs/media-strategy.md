@@ -4,14 +4,14 @@
 The prototype uses selected real KFC Uganda/Tictuk CDN food photographs as visual references. Public CDN access is not a commercial reuse licence. Secure written KFC/Yum/franchise approval before presenting this work publicly or in a commercial pitch. Do not use AI-generated food or unrelated stock food. Missing catalogue photos remain visibly marked as pending approved assets. Licensed Kentucky Fried Serif/Sans and approved kitchen footage were not supplied.
 
 ## Interactive store locator
-- Branch directory source of truth: https://kfcuganda.ug/en/store-locator (19 official store entries; names, public addresses and phones recorded in src/data/branches.json).
+- Branch directory sources: an older KFC Uganda store-locator snapshot, KFC Uganda public announcements, public business listings and host-premises references. The old locator URL now redirects to kfc.ug and no longer exposes a static comprehensive list. The current exact total and full branch list require franchise confirmation.
 - Map library: Leaflet.
 - Map data and standard raster tiles: OpenStreetMap, using https://tile.openstreetmap.org/{z}/{x}/{y}.png.
 - Visible attribution: © OpenStreetMap contributors, linked to the OSM copyright/licence page.
 - Device location is requested only after a person presses “Use my location”. No location is read on page load.
 - Address/neighbourhood search is submitted by the user to Nominatim; there is no continuous autocomplete.
-- Driving-time comparison and road geometry in the pitch preview use the public OSRM demo endpoint.
-- Map pins based on Plus Codes, mapped POIs, roads and area centres are tagged with coordinate quality; several need exact franchise entrance GPS confirmation.
+- Driving-time comparison selects only among branches with usable map coordinates; unpinned directory entries are excluded. Road geometry in the pitch preview uses the public OSRM demo endpoint.
+- The working directory currently contains 28 publicly identified records, with 22 mapped pins and six entries awaiting verified coordinates. Pins based on Plus Codes, mapped POIs, roads, host premises and area centres are tagged with coordinate quality. They require exact franchise entrance GPS confirmation before production.
 
 ## Production restrictions
 OpenStreetMap data is available under ODbL with attribution, but the standard community tile service is funded by donations, has limited capacity and provides no SLA. Do not rely on it for a high-traffic commercial franchise site. Use a commercial OSM-derived tile provider or host tiles, following that provider's terms.
