@@ -2,6 +2,7 @@ import {useState} from 'react';
 import {Link,NavLink,useLocation,useNavigate} from 'react-router-dom';
 import {useTranslation} from 'react-i18next';
 import {useLocaleStore} from '../../store/useLocaleStore.js';
+import {toLocalePathname} from '../../localeRouting.js';
 import KfcLogo from '../brand/KfcLogo.jsx';
 import ThemeControl from './ThemeControl.jsx';
 
@@ -9,19 +10,20 @@ const links=[['home','/'],['menu','/menu'],['offers','/offers'],['locations','/l
 
 export default function Header(){
  const [open,setOpen]=useState(false);
- const {i18n,t}=useTranslation();
+ const {t}=useTranslation();
  const locale=useLocaleStore(state=>state.locale);
- const setLocale=useLocaleStore(state=>state.setLocale);
  const location=useLocation();
  const navigate=useNavigate();
 
  const changeLocale=next=>{
   if(next===locale)return;
-  setLocale(next);
-  i18n.changeLanguage(next);
-  document.documentElement.lang=next==='lg'?'lg-UG':'en-UG';
-  const englishPath=location.pathname==='/lg'?'/':location.pathname.startsWith('/lg/')?location.pathname.slice(3):location.pathname;
-  navigate(next==='lg'?(englishPath==='/'?'/lg':`/lg${englishPath}`):englishPath);
+  // Change the route only. LocaleSync observes the committed URL and then
+  // updates i18next, the locale store, document language and saved preference.
+  navigate({
+   pathname:toLocalePathname(location.pathname,next),
+   search:location.search,
+   hash:location.hash
+  });
   setOpen(false);
  };
 
