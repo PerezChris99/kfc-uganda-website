@@ -134,7 +134,7 @@ test('locations intro is centred above the map with no delivery/pickup panel',as
  await expect(page.getByRole('application',{name:/22 mapped KFC Uganda locations/i})).toBeVisible();
  await expect(page.getByText(/28 publicly identified branch records/i)).toBeVisible();
  await expect(page.getByText('Pin pending').first()).toBeVisible();
- await expect(page.getByRole('button',{name:/Use precise device location/i})).toBeVisible();
+ await expect(page.getByRole('button',{name:/Use my location/i})).toBeVisible();
 });
 
 
@@ -308,3 +308,22 @@ for(const viewport of [
   await context.close();
  });
 }
+
+test('locations map and branch directory sit side by side on desktop and stack on mobile',async({page})=>{
+ for(const width of [1440,1024,820,390]){
+  await page.setViewportSize({width,height:900});
+  await page.goto('/locations/');
+  const geometry=await page.evaluate(()=>{
+   const map=document.querySelector('.locator-map-column').getBoundingClientRect();
+   const directory=document.querySelector('.locator-directory').getBoundingClientRect();
+   return {map:{left:map.left,right:map.right,top:map.top,bottom:map.bottom},directory:{left:directory.left,right:directory.right,top:directory.top,bottom:directory.bottom},width:innerWidth,scrollWidth:document.documentElement.scrollWidth};
+  });
+  expect(geometry.scrollWidth).toBeLessThanOrEqual(width);
+  if(width>820){
+   expect(geometry.map.right).toBeLessThanOrEqual(geometry.directory.left+2);
+   expect(Math.abs(geometry.map.top-geometry.directory.top)).toBeLessThan(60);
+  }else{
+   expect(geometry.directory.top).toBeGreaterThan(geometry.map.bottom-80);
+  }
+ }
+});
