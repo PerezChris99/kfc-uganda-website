@@ -399,9 +399,15 @@
           "price": 56000
         }
       ],
-      "imageUrl": null,
+      "imageUrl": "https://pbs.twimg.com/amplify_video_thumb/2005557466193391616/img/6cZHnrssCM7EBQLY.jpg",
       "imageStatus": "No distinct verified product image located in the reviewed sources; withheld from the photo grid.",
-      "description": "9 chicken pieces seasoned with the Colonel’s blend of 11 herbs and spices."
+      "description": "9 chicken pieces seasoned with the Colonel’s blend of 11 herbs and spices.",
+      "imageSource": {
+        "name": "KFC Uganda official social media image",
+        "url": "https://pbs.twimg.com/amplify_video_thumb/2005557466193391616/img/6cZHnrssCM7EBQLY.jpg",
+        "retrievedAt": "2026-12-29",
+        "status": "official_brand_bucket_photo"
+      }
     },
     {
       "slug": "12-piece-bucket",
@@ -619,8 +625,14 @@
         }
       ],
       "sourceNotes": "Current Glovo Kampala menu has a similarly priced KFC Mega Feast, not a direct Mega Wing Box match.",
-      "imageUrl": null,
-      "imageStatus": "No distinct verified product image located in the reviewed sources; withheld from the photo grid."
+      "imageUrl": "https://cdn.tictuk.com/96309cfa-802c-f2cd-e79e-71062fea6db5/515510f9-6912-e9a1-01ea-303d0bf3d137.png?a=cbd3ac0b-a202-b522-f843-308d1df74c48",
+      "imageStatus": "No distinct verified product image located in the reviewed sources; withheld from the photo grid.",
+      "imageSource": {
+        "name": "KFC Uganda official menu",
+        "url": "https://cdn.tictuk.com/96309cfa-802c-f2cd-e79e-71062fea6db5/515510f9-6912-e9a1-01ea-303d0bf3d137.png?a=cbd3ac0b-a202-b522-f843-308d1df74c48",
+        "retrievedAt": "2026-12-29",
+        "status": "official_menu_product_photo"
+      }
     },
     {
       "slug": "kfc-mega-feast",
@@ -1024,7 +1036,7 @@
           "mealPrice": 30000
         }
       ],
-      "imageUrl": null,
+      "imageUrl": "https://api.kfc.ro/uploads/meniu_box_Master_1e1702b5ee.png",
       "imageStatus": "No distinct verified product image located in the reviewed sources; withheld from the photo grid.",
       "priceRange": [
         23000,
@@ -1033,7 +1045,13 @@
       "mealPriceRange": [
         30000,
         31500
-      ]
+      ],
+      "imageSource": {
+        "name": "KFC Romania official menu — same BoxMaster product reference",
+        "url": "https://api.kfc.ro/uploads/meniu_box_Master_1e1702b5ee.png",
+        "retrievedAt": "2026-12-29",
+        "status": "official_cross_market_product_reference"
+      }
     },
     {
       "slug": "streetwise-1",
@@ -2018,8 +2036,14 @@
         "retrievedAt": "2026-12-29",
         "status": "third_party_reference"
       },
-      "imageUrl": null,
-      "imageStatus": "No distinct verified product image located in the reviewed sources; withheld from the photo grid."
+      "imageUrl": "https://cdn.tictuk.com/96309cfa-802c-f2cd-e79e-71062fea6db5/e3604f51-9e46-8927-5e57-83fce39b22c4.jpeg?a=49253e22-4e9b-7e9d-25f7-1af0911b747e",
+      "imageStatus": "No distinct verified product image located in the reviewed sources; withheld from the photo grid.",
+      "imageSource": {
+        "name": "KFC Uganda official menu",
+        "url": "https://cdn.tictuk.com/96309cfa-802c-f2cd-e79e-71062fea6db5/e3604f51-9e46-8927-5e57-83fce39b22c4.jpeg?a=49253e22-4e9b-7e9d-25f7-1af0911b747e",
+        "retrievedAt": "2026-12-29",
+        "status": "official_menu_product_photo"
+      }
     },
     {
       "slug": "chicken-bites-16",
