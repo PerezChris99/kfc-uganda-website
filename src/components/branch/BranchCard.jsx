@@ -1,11 +1,11 @@
 import {useBranchStore} from '../../store/useBranchStore.js';
 import Button from '../ui/Button.jsx';
-export default function BranchCard({branch}){
+export default function BranchCard({branch,compact=false}){
  const selected=useBranchStore(state=>state.selectedBranchId===branch.id);
  const setBranch=useBranchStore(state=>state.setBranch);
  const hasPin=Number.isFinite(branch.lat)&&Number.isFinite(branch.lon);
  const isApproximate=branch.coordinateQuality?.includes('approximation');
- return <article className="branch-card" data-selected={selected?'true':'false'} aria-label={branch.name}>
+ return <article className={'branch-card'+(compact?' branch-card--compact':'')} data-selected={selected?'true':'false'} aria-label={branch.name}>
   <div className="cluster"><span className="tag tag--sage">{branch.area}</span>{selected&&<span className="tag">Selected</span>}{isApproximate&&<span className="tag">Approx. pin</span>}{!hasPin&&<span className="tag">Pin pending</span>}</div>
   <h3>{branch.name}</h3><p>{branch.address}</p>
   <small className="muted">{!hasPin?'Exact map pin pending':isApproximate?'Approximate map point':'Mapped KFC location'}</small>
