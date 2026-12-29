@@ -54,15 +54,25 @@ export default function HeroSlideshow({slides,interval=5000}){
 
  useEffect(()=>{
   if(!canAdvance)return undefined;
-  const timer=window.setInterval(()=>{
-   const current=activeIndex.current;
-   const nextIndex=(current+1)%slides.length;
-   activeIndex.current=nextIndex;
-   setPrevious(current);
-   setActive(nextIndex);
-  },interval);
-  return()=>window.clearInterval(timer);
- },[canAdvance,interval,slides.length]);
+  let cancelled=false;
+  let timer;
+  const advance=()=>{
+   timer=window.setTimeout(async()=>{
+    const current=activeIndex.current;
+    const nextIndex=(current+1)%slides.length;
+    // Decode the incoming source before changing layers; never fade to the
+    // empty container while a remote image is still being fetched.
+    await decode(candidate(slides[nextIndex]));
+    if(cancelled)return;
+    activeIndex.current=nextIndex;
+    setPrevious(current);
+    setActive(nextIndex);
+    advance();
+   },interval);
+  };
+  advance();
+  return()=>{cancelled=true;window.clearTimeout(timer);};
+ },[canAdvance,interval,slides]);
 
  useEffect(()=>{
   if(previous===null)return undefined;
