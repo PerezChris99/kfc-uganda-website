@@ -2,28 +2,28 @@
   {
     "id": "colonel-burger",
     "title": "Colonel Burger",
-    "description": "Original Recipe fillet, fresh lettuce, tomato and Colonel dressing in a burger bun.",
+    "description": "A standalone Original Recipe burger. The meal is listed separately.",
+    "price": 20000,
+    "badge": "Standalone burger",
+    "imageKey": "offerZinger",
+    "sourceNote": "USh20,000 public reference supplied for this concept. Confirm current branch pricing."
+  },
+  {
+    "id": "colonel-burger-meal",
+    "title": "Colonel Burger Meal",
+    "description": "The burger as a meal, priced separately from the standalone burger.",
     "price": 27000,
-    "badge": "A KFC classic",
-    "imageKey": "burger",
-    "sourceNote": "Price reported for a KFC Kiwatule visit on 6 November 2026; confirm with the selected branch."
+    "badge": "Burger meal",
+    "imageKey": "offerBurger",
+    "sourceNote": "USh27,000 price reported for a KFC Kiwatule visit on 6 November 2026. Confirm with the selected branch."
   },
   {
-    "id": "lunchbox-2pc",
-    "title": "Chicken Lunch Box",
-    "description": "Chicken Lunch Box reference price. Confirm exact contents and availability with the branch.",
-    "price": 37000,
-    "badge": "Lunch, sorted",
-    "imageKey": "lunchbox",
-    "sourceNote": "Reference price supplied in the project brief; confirm current price and availability with the selected branch."
-  },
-  {
-    "id": "twelve-piece-bucket",
-    "title": "12 Piece Chicken Bucket",
-    "description": "Twelve pieces of KFC chicken. Check the current sides and customisation options with your branch.",
-    "price": 71000,
+    "id": "bucket-for-everyone",
+    "title": "Bucket for Everyone",
+    "description": "12 pieces, 4 buns, family chips and a 2L drink.",
+    "price": 89000,
     "badge": "Made to share",
-    "imageKey": "bucket",
-    "sourceNote": "Curated menu reference; confirm current price and availability."
+    "imageKey": "offerBucket",
+    "sourceNote": "USh89,000 public menu reference supplied for this concept. Confirm current branch pricing."
   }
 ]
