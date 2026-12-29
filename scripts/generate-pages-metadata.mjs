@@ -160,10 +160,14 @@ const jsonStart=html.indexOf('<script type="application/ld+json">');
 const jsonEnd=html.indexOf('</script>',jsonStart);
 if(jsonStart<0||jsonEnd<0)throw new Error('Cannot generate site CSP hash: JSON-LD script missing.');
 const jsonHash=createHash('sha256').update(html.slice(jsonStart+'<script type="application/ld+json">'.length,jsonEnd)).digest('base64');
+const bootstrapStart=html.indexOf('<script>');
+const bootstrapEnd=html.indexOf('</script>',bootstrapStart);
+if(bootstrapStart<0||bootstrapEnd<0||bootstrapStart>jsonStart)throw new Error('Cannot generate site CSP hash: theme/locale bootstrap script missing.');
+const bootstrapHash=createHash('sha256').update(html.slice(bootstrapStart+'<script>'.length,bootstrapEnd)).digest('base64');
 const headersPath=resolve(out,'_headers');
 let headers=await readFile(headersPath,'utf8');
-if(!headers.includes('__KFC_JSONLD_HASH__'))throw new Error('public/_headers is missing the JSON-LD CSP hash placeholder.');
-headers=headers.replace('__KFC_JSONLD_HASH__',jsonHash);
+if(!headers.includes('__KFC_JSONLD_HASH__')||!headers.includes('__KFC_BOOTSTRAP_HASH__'))throw new Error('public/_headers is missing an inline script CSP hash placeholder.');
+headers=headers.replace('__KFC_JSONLD_HASH__',jsonHash).replace('__KFC_BOOTSTRAP_HASH__',bootstrapHash);
 await Promise.all([
  writeFile(resolve(out,'sitemap.xml'),sitemap,'utf8'),
  writeFile(resolve(out,'robots.txt'),robots,'utf8'),
