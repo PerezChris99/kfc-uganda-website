@@ -1,6 +1,7 @@
 import {existsSync,readdirSync,readFileSync,statSync} from 'node:fs';
 import {isAbsolute,join,relative,resolve} from 'node:path';
 import {gzipSync} from 'node:zlib';
+import process from 'node:process';
 
 const dist=resolve('dist');
 const entryPath=join(dist,'index.html');
