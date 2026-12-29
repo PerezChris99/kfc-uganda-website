@@ -22,7 +22,7 @@ This project explores how a modern, mobile-first KFC Uganda web experience could
 | Content | Local structured JSON for menu, offers and branch reference data |
 | Mapping | Leaflet with OpenStreetMap tiles, Nominatim place search and OSRM route estimates |
 | Ordering | Local mock adapter only; no order or payment is transmitted |
-| Catalogue | 95 reference records; 61 have a distinct product image; 34 are withheld from the photo grid pending matching photography |
+| Catalogue | 95 reference records; 68 have a product-matched image URL; 27 use an explicit photo-pending treatment; 12 products per page across 8 pages |
 | Hero media | Seven distinct high-resolution slides; the ten-image target remains three images short |
 | Branch reference data | 28 records; 22 have map coordinates; seven mapped pins are marked approximate |
 | Localisation | English experience with a partial Luganda route and navigation scaffold |
@@ -111,7 +111,7 @@ The location gate is deliberately strict, but it is not a certified GPS-only mea
 
 ## Menu catalogue and pricing
 
-The catalogue is stored in **src/data/menu.json** and currently contains 95 product and promotion reference records across 14 categories. The visual product grid includes 61 records with distinct product-specific photo URLs. The remaining 34 records stay in the underlying catalogue but are not given unrelated or duplicated photographs.
+The catalogue is stored in **src/data/menu.json** and contains 95 product and promotion reference records across 14 categories. The menu is price-sorted and paginated at 12 products per page (eight pages, with 11 products on the last page). Sixty-eight records have distinct product-matched image URLs; the remaining 27 use an explicit photo-pending treatment rather than unrelated or duplicated photographs.
 
 Publicly available price sources do not always agree. Where the source ledger records a difference, the presentation retains a price range instead of silently choosing one figure. An absent price remains unknown rather than being invented. The menu is a composite Kampala-market reference, not a national KFC point-of-sale feed.
 
@@ -159,7 +159,7 @@ The current map integrations are demonstrators. A real customer service would ne
 
 ## JavaScript-disabled experience
 
-The build creates static HTML for the menu listing and numbered menu pages, photo-backed product detail pages, and the editorial offers page, including the available localized route variants. Ordinary links and numbered pagination remain usable without JavaScript.
+The build creates static HTML for the menu listing and numbered menu pages (12 products per page), photo-backed product detail pages, and the editorial offers page, including the available localized route variants. Ordinary links and numbered pagination remain usable without JavaScript; all 95 product links appear exactly once across the eight menu pages.
 
 The following remain JavaScript-dependent: live search, category filtering, map interaction, device geolocation, theme switching, language switching, basket controls, and the demonstration checkout. The static pages identify functions that are unavailable in the no-JavaScript view; they do not pretend to provide a live ordering service.
 
@@ -186,7 +186,7 @@ The Luganda route structure and a small navigation dictionary exist, but body co
 
 ## Design and accessibility approach
 
-The interface uses a restrained KFC-inspired palette, responsive typography, custom CSS, and three appearance modes: System, Light, and Dark. The component set includes semantic page landmarks, a skip link, labelled fields, visible keyboard focus, status announcements, keyboard-operable links and buttons, reduced-motion styling, and an independent branch directory alongside the interactive map.
+Interior page headings are centred and concise; the home page retains its editorial alignment. Mobile navigation is a compact row in normal document flow, and menu filters do not cover products while scrolling. The interface uses a restrained KFC-inspired palette, responsive typography, custom CSS, and three appearance modes: System, Light, and Dark. The component set includes semantic page landmarks, a skip link, labelled fields, visible keyboard focus, status announcements, keyboard-operable links and buttons, reduced-motion styling, and an independent branch directory alongside the interactive map.
 
 The accessibility target is **WCAG 2.2 AA**. That is a design target only. No certification or complete conformance claim is made. Manual keyboard and assistive-technology testing, contrast measurement, reflow/zoom checks, and map/dialog review remain necessary. See [Accessibility statement and review checklist](ACCESSIBILITY.md).
 
@@ -208,7 +208,7 @@ This concept is not production-ready as a KFC customer service. At minimum, a fr
 1. Written franchise, brand, trademark, logo, photography, and content permissions.
 2. A verified national branch directory, confirmed operating details, and surveyed entrance coordinates.
 3. An approved product/SKU catalogue, ingredients and allergen matrix, current branch pricing, stock and availability rules.
-4. Matching, licensed high-resolution photography for the 34 catalogue records currently excluded from the photo grid, plus three approved hero images.
+4. Matching, licensed high-resolution photography for the 27 catalogue records still awaiting a product-specific image, plus three approved hero images.
 5. Real ordering, POS, inventory, delivery, identity, rewards, and payment integrations, with server-side validation and transaction controls.
 6. An identified data controller, approved privacy notices, retention schedule, customer support channels, and applicable legal review.
 7. A contracted mapping/geocoding/routing service and a clear location-data governance model.
