@@ -1,0 +1,44 @@
+import {readFile,access} from 'node:fs/promises';
+import {join,resolve} from 'node:path';
+
+const root=process.cwd();
+const dist=resolve(root,'dist');
+const menu=JSON.parse(await readFile(join(root,'src/data/menu.json'),'utf8'));
+const offers=JSON.parse(await readFile(join(root,'src/data/offers.json'),'utf8'));
+const items=menu.items||[];
+const photographed=items.filter(item=>item.imageUrl).length;
+const missing=items.length-photographed;
+const pages=Math.ceil(items.length/12);
+const routeFor=(page)=>page===1?join(dist,'menu','index.html'):join(dist,'menu','page',String(page),'index.html');
+let totalCards=0,totalImages=0,totalFallbacks=0;
+for(let page=1;page<=pages;page++){
+ const html=await readFile(routeFor(page),'utf8');
+ const cards=(html.match(/<article class="card menu-card">/g)||[]).length;
+ const images=(html.match(/<img src=/g)||[]).length;
+ const fallbacks=(html.match(/class="menu-card-image-fallback"/g)||[]).length;
+ if(!html.includes('JavaScript is disabled'))throw new Error('Static menu page '+page+' is missing its no-JavaScript notice.');
+ if(!html.includes('rel="canonical"'))throw new Error('Static menu page '+page+' is missing canonical metadata.');
+ totalCards+=cards;totalImages+=images;totalFallbacks+=fallbacks;
+}
+if(totalCards!==items.length)throw new Error('Static menu cards mismatch: expected '+items.length+', found '+totalCards+'.');
+if(totalImages!==photographed)throw new Error('Static menu image count mismatch: expected '+photographed+', found '+totalImages+'.');
+if(totalFallbacks!==missing)throw new Error('Static menu fallback count mismatch: expected '+missing+', found '+totalFallbacks+'.');
+for(const item of items){
+ const detail=join(dist,'menu',encodeURIComponent(item.slug),'index.html');
+ try{await access(detail);}catch{throw new Error('Static product detail is missing for '+item.slug+'.');}
+}
+const offersHtml=await readFile(join(dist,'offers','index.html'),'utf8');
+const offerCards=(offersHtml.match(/class="card menu-card offer-card"/g)||[]).length;
+const offerImages=(offersHtml.match(/<article class="card menu-card offer-card">[\s\S]*?<img src=/g)||[]).length;
+if(offerCards!==offers.length)throw new Error('Static offers card mismatch: expected '+offers.length+', found '+offerCards+'.');
+if(offerImages!==offers.length)throw new Error('Static offers image-card mismatch: expected '+offers.length+', found '+offerImages+'.');
+if(!offersHtml.includes('not live discounts or redeemable promotions'))throw new Error('Static offers page is missing the menu-reference disclaimer.');
+const sitemap=await readFile(join(dist,'sitemap.xml'),'utf8');
+for(const item of items){
+ const route='/menu/'+encodeURIComponent(item.slug)+'/';
+ if(!sitemap.includes(route))throw new Error('Sitemap is missing product route '+route+'.');
+}
+for(let page=2;page<=pages;page++){
+ if(!sitemap.includes('/menu/page/'+page+'/'))throw new Error('Sitemap is missing menu page '+page+'.');
+}
+process.stdout.write('Static catalogue verification passed: '+items.length+' menu cards across '+pages+' pages; '+totalImages+' product images; '+totalFallbacks+' explicit photo fallbacks; '+items.length+' product detail documents; '+offerCards+' image-backed offer cards; sitemap route coverage verified.');
