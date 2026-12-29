@@ -17,7 +17,12 @@ if(catalogueItems.length<=60)throw new Error('Menu catalogue is incomplete: expe
 if(new Set(catalogueItems.map(item=>item.slug)).size!==catalogueItems.length)throw new Error('Menu catalogue contains duplicate slugs.');
 if(!Array.isArray(offers)||offers.length<5)throw new Error('Offers reference data is missing or incomplete.');
 if(new Set(offers.map(offer=>offer.id)).size!==offers.length)throw new Error('Offers data contains duplicate ids.');
-for(const offer of offers){if(!offer.imageUrl||!offer.source?.url||!offer.retrievedAt||!offer.status)throw new Error('Offer '+(offer.id||'(unknown)')+' is missing its image or source provenance.');}
+if(new Set(offers.map(offer=>offer.imageUrl)).size!==offers.length)throw new Error('Offers data reuses a product image; each highlight must have its own image.');
+for(const offer of offers){
+ if(!offer.imageUrl||!offer.source?.url||!offer.retrievedAt||!offer.status||!Object.hasOwn(offer,'startsAt')||!Object.hasOwn(offer,'endsAt'))throw new Error('Offer '+(offer.id||'(unknown)')+' is missing its image or source/date provenance.');
+ const sourceItem=catalogueItems.find(item=>item.slug===offer.id);
+ if(!sourceItem||sourceItem.imageUrl!==offer.imageUrl)throw new Error('Offer '+offer.id+' does not match its catalogue item's photo source.');
+}
 const buildTime=Date.now();
 const activeOffers=offers.filter(offer=>{
  if(!offer.imageUrl||offer.status==='expired')return false;
