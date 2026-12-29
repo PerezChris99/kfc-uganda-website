@@ -12,15 +12,12 @@ function readMode(){
 
 function applyMode(mode){
  const root=document.documentElement;
- const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
- if(!reduced)root.classList.add('theme-transitioning');
  root.dataset.theme=mode;
  const themeMeta=document.querySelectorAll('meta[name="theme-color"]');
  const lightMeta=themeMeta[0];
  const darkMeta=themeMeta[1];
  if(lightMeta)lightMeta.media=mode==='light'?'all':'not all';
  if(darkMeta)darkMeta.media=mode==='dark'?'all':'not all';
- if(!reduced)window.setTimeout(()=>root.classList.remove('theme-transitioning'),300);
 }
 
 export default function ThemeControl(){
