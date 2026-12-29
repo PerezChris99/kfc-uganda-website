@@ -156,9 +156,8 @@ export default function BranchMap({branches, selectedBranchId, onSelectBranch, d
   useEffect(() => {
     const map = mapState.current.map;
     if (!map) return;
-    if (origin) return;
     if (selectedBranch) {
-      map.flyTo([selectedBranch.lat, selectedBranch.lon], 15, {duration: 0.65});
+      map.flyTo([selectedBranch.lat, selectedBranch.lon], 16, {duration: 0.8});
       mapState.current.markers.get(selectedBranch.id)?.openPopup();
       return;
     }
@@ -293,92 +292,60 @@ export default function BranchMap({branches, selectedBranchId, onSelectBranch, d
 
   const locateMe = () => {
     if (!window.isSecureContext || !navigator.geolocation) {
-      setError("A fresh device location requires HTTPS and device location permission. Search for a place separately, or try again on a supported device.");
+      setError("Device location requires HTTPS and browser location permission. You can also search for a neighbourhood or landmark.");
       return;
     }
     if (gpsWatchRef.current !== null) navigator.geolocation.clearWatch(gpsWatchRef.current);
     if (gpsTimeoutRef.current !== null) window.clearTimeout(gpsTimeoutRef.current);
     requestRef.current?.abort();
     routedBranchRef.current = null;
-    setOrigin(null);
-    setOriginLabel("");
-    setLocationAccuracy(null);
-    setOriginSource("");
-    setNearest(null);
-    setError("");
-    setBusy(true);
-    setLocationMessage("Requesting a fresh high-accuracy device fix. Only reported horizontal accuracy of 2 metres or better will be accepted…");
-
+    setOrigin(null); setOriginLabel(""); setLocationAccuracy(null); setOriginSource("");
+    setNearest(null); setError(""); setBusy(true);
+    setLocationMessage("Requesting a fresh device location. Waiting for a usable position (normally within ±100 m)…");
+    let bestPosition = null;
     let bestAccuracy = Number.POSITIVE_INFINITY;
     const stopWatch = () => {
-      if (gpsWatchRef.current !== null) {
-        navigator.geolocation.clearWatch(gpsWatchRef.current);
-        gpsWatchRef.current = null;
-      }
-      if (gpsTimeoutRef.current !== null) {
-        window.clearTimeout(gpsTimeoutRef.current);
-        gpsTimeoutRef.current = null;
-      }
+      if (gpsWatchRef.current !== null) { navigator.geolocation.clearWatch(gpsWatchRef.current); gpsWatchRef.current = null; }
+      if (gpsTimeoutRef.current !== null) { window.clearTimeout(gpsTimeoutRef.current); gpsTimeoutRef.current = null; }
+    };
+    const acceptPosition = position => {
+      stopWatch();
+      const accuracy = Number(position.coords.accuracy);
+      const point = {lat:position.coords.latitude,lon:position.coords.longitude,accuracy,timestamp:position.timestamp,source:"device-geolocation",label:"Your current location"};
+      setLocationMessage("Fresh device location accepted (±" + accuracy.toFixed(1) + " m). Finding the closest mapped KFC…");
+      locateFrom(point,"Your current location");
     };
     const fail = message => {
-      stopWatch();
-      setBusy(false);
-      setOrigin(null);
-      setOriginLabel("");
-      setNearest(null);
-      setLocationAccuracy(null);
-      setOriginSource("");
-      setError(message);
-      setLocationMessage("No qualifying fresh device fix was accepted. No lower-accuracy or IP-location fallback was used by this page.");
+      stopWatch(); setBusy(false); setOrigin(null); setOriginLabel(""); setNearest(null);
+      setLocationAccuracy(null); setOriginSource(""); setError(message);
+      setLocationMessage("Location could not be established. Search for a place or check device permissions and try again.");
     };
     try {
-      gpsWatchRef.current = navigator.geolocation.watchPosition(
-        position => {
-          const accuracy = Number(position.coords.accuracy);
-          const fixAge = Date.now() - Number(position.timestamp);
-          if (!Number.isFinite(accuracy) || accuracy <= 0 || !Number.isFinite(fixAge) || fixAge < 0 || fixAge > 10000) {
-            setLocationMessage("Ignoring an invalid or stale position update; waiting for a fresh device fix…");
-            return;
-          }
-          bestAccuracy = Math.min(bestAccuracy, accuracy);
-          setLocationAccuracy(accuracy);
-          if (accuracy > 2) {
-            setLocationMessage("Fresh device fix reports ±" + accuracy.toFixed(1) + " m. The threshold is ≤2.0 m; waiting for a more accurate fix. Keep the device outdoors with a clear view of the sky.");
-            return;
-          }
-          stopWatch();
-          const point = {
-            lat: position.coords.latitude,
-            lon: position.coords.longitude,
-            accuracy,
-            timestamp: position.timestamp,
-            source: "device-geolocation",
-            label: "Your current location"
-          };
-          setLocationMessage("Accepted a fresh device fix reporting ±" + accuracy.toFixed(1) + " m horizontal accuracy. Comparing mapped KFC branches…");
-          locateFrom(point, "Your current location");
-        },
-        locationError => {
-          const messages = {
-            1: "Device location permission was denied. Allow location access in your device settings and try again.",
-            2: "The device could not determine a fresh location. Check device location services and try again outdoors.",
-            3: bestAccuracy < Number.POSITIVE_INFINITY
-              ? "The device did not reach the required ≤2.0 m threshold. Best reported accuracy was ±" + bestAccuracy.toFixed(1) + " m. No lower-accuracy fallback was accepted."
-              : "The fresh device-location request timed out. No cached or network-derived fallback was requested by this page."
-          };
-          fail(messages[locationError.code] || "Fresh device location is unavailable. No fallback location was accepted.");
-        },
-        {enableHighAccuracy: true, maximumAge: 0, timeout: 90000}
-      );
+      gpsWatchRef.current = navigator.geolocation.watchPosition(position => {
+        const accuracy = Number(position.coords.accuracy);
+        const age = Date.now() - Number(position.timestamp);
+        if (!Number.isFinite(accuracy) || accuracy <= 0 || !Number.isFinite(age) || age < 0 || age > 15000) {
+          setLocationMessage("Ignoring an invalid or stale position update; waiting for a fresh device location…"); return;
+        }
+        if (accuracy < bestAccuracy) { bestAccuracy = accuracy; bestPosition = position; setLocationAccuracy(accuracy); }
+        if (accuracy <= 100) { acceptPosition(position); return; }
+        setLocationMessage("Device reports ±" + accuracy.toFixed(0) + " m accuracy. Improving the fix; will use the best fresh result if it is within ±250 m…");
+      }, locationError => {
+        if (locationError.code === 3 && bestPosition && bestAccuracy <= 250) { acceptPosition(bestPosition); return; }
+        const messages = {
+          1:"Location permission was denied. Allow location access in your browser and device settings, then try again.",
+          2:"The device could not determine its location. Check location services or search for a place instead.",
+          3:"The device location request timed out. Search for a neighbourhood or landmark, or retry outdoors."
+        };
+        fail(messages[locationError.code] || "Device location is unavailable. Search for a place instead.");
+      }, {enableHighAccuracy:true,maximumAge:10000,timeout:25000});
       gpsTimeoutRef.current = window.setTimeout(() => {
-        if (bestAccuracy <= 2) return;
-        fail(bestAccuracy < Number.POSITIVE_INFINITY
-          ? "The device did not provide a fresh fix within ±2.0 m. Best reported accuracy was ±" + bestAccuracy.toFixed(1) + " m. No less accurate position was used."
-          : "No fresh device fix was obtained within 90 seconds. No cached, IP, Wi-Fi or cell-location fallback was requested by this page.");
-      }, 90000);
-    } catch {
-      fail("The device geolocation service could not start. Check permissions and location services, then try again.");
-    }
+        if (bestPosition && bestAccuracy <= 250) { acceptPosition(bestPosition); return; }
+        fail(bestPosition
+          ? "The best fresh device fix was ±" + bestAccuracy.toFixed(0) + " m, which is too imprecise for a reliable nearby-branch result. Try outdoors or search for your area."
+          : "No device location was received within 25 seconds. Check browser permission and device location services, or search for a place.");
+      },25000);
+    } catch { fail("The device geolocation service could not start. Check browser permissions and device location services, then try again."); }
   };
 
   const searchAddress = async event => {
@@ -425,7 +392,7 @@ export default function BranchMap({branches, selectedBranchId, onSelectBranch, d
         <button type="submit" className="button button--secondary" disabled={geocodeBusy || busy}>{geocodeBusy ? 'Searching…' : 'Search map'}</button>
       </form>
       <button className="button map-location-button" type="button" onClick={locateMe} disabled={busy}>
-        <span aria-hidden="true">◎</span> {busy ? 'Waiting for ≤2 m fix…' : 'Use precise device location'}
+        <span aria-hidden="true">◎</span> {busy ? 'Finding your location…' : 'Use my location'}
       </button>
     </div>
     <div className="branch-map-status" aria-live="polite" role="status">
@@ -433,7 +400,7 @@ export default function BranchMap({branches, selectedBranchId, onSelectBranch, d
       <span>{originLabel ? `From ${originLabel}: ` : ''}{locationMessage}</span>
     </div>
     {error && <p className="notice map-error" role="alert">{error}</p>}
-    {originSource === "device-geolocation" && Number.isFinite(locationAccuracy) && <p className="map-accuracy-note" role="note">Fresh device position accepted with reported horizontal accuracy ±{locationAccuracy.toFixed(1)} m. This page rejects fixes above 2 m and requests no cached Geolocation API position or IP-location fallback. Browsers do not disclose whether the operating system used GNSS alone or fused other device signals, so this is not a certified GPS-only fix.</p>}
+    {originSource === "device-geolocation" && Number.isFinite(locationAccuracy) && <p className="map-accuracy-note" role="note">Fresh device position accepted with reported horizontal accuracy ±{locationAccuracy.toFixed(1)} m. A practical accuracy threshold is used for nearby-branch discovery; this is not a certified GPS-only fix. Browsers do not disclose whether the operating system used GNSS alone or fused other device signals, so this is not a certified GPS-only fix.</p>}
     {nearest?.branch && <div className="nearest-branch-card">
       <div className="nearest-branch-copy">
         <p className="eyebrow">{nearest.selectionMethod === 'selected-branch' ? 'Selected KFC branch' : 'Closest mapped KFC'}</p>
