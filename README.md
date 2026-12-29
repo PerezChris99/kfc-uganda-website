@@ -49,9 +49,11 @@ flowchart LR
 
 React 18 + JSX, Vite, React Router 6, Leaflet/OpenStreetMap, hand-written CSS, Zustand, i18next, Vitest, React Testing Library, Playwright, ESLint and Stylelint. No TypeScript, Tailwind, Redux, UI framework, CSS-in-JS or CI workflows.
 
-## Cloudflare Pages deployment
+## Netlify deployment
 
-Cloudflare Pages configuration is included. Use Git integration with `main` as production and `perez` as preview. Build command: `npm run build`; output directory: `dist`; Node.js: `22.23.4` (kept consistent in `.node-version`, `.nvmrc` and `package.json`). Vite 8 and current test/lint tools are pinned in `package.json`. Follow [Cloudflare Pages deployment](docs/cloudflare-pages.md) for dashboard values, environment variables, preview indexing and custom-domain setup.
+The Netlify project [kfc-uganda-web](https://app.netlify.com/projects/kfc-uganda-web) has been created. Connect it to this repository using Netlify Git continuous deployment. Use `main` as the production branch and enable `perez` as a branch deploy for previews. The committed [`netlify.toml`](netlify.toml) defines Node.js `22.23.4`, `npm run build`, the `dist` publish directory, preview noindex settings, and the React Router single-page-app fallback. The existing `public/_headers` file carries the static security headers and CSP.
+
+The first Netlify deployment is pending until the repository is connected in the Netlify dashboard. Keep indexing disabled and use the `netlify.app` hostname until an authorised production domain and franchise approvals are available. Follow [Netlify deployment](docs/netlify-deployment.md) for the one-time Git connection and branch setup.
 
 ## Local development
 
@@ -59,7 +61,6 @@ Cloudflare Pages configuration is included. Use Git integration with `main` as p
 npm install
 npm run dev
 npm run check:all
-npm run pages:dev
 ```
 
 Copy .env.example only for approved media or integrations. Never put secrets in VITE_* variables.
