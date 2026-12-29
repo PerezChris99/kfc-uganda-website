@@ -162,7 +162,7 @@ export default function BranchMap({branches, selectedBranchId, onSelectBranch, d
       if (marker) {
         marker.setLatLng([branch.lat, branch.lon]);
       } else {
-        marker = L.marker([branch.lat, branch.lon], {icon: branchIcon(false), title: branch.name, keyboard: true}).addTo(map);
+        marker = L.marker([branch.lat, branch.lon], {icon: branchIcons.normal, title: branch.name, keyboard: true}).addTo(map);
         marker.bindPopup(popupContent(branch), {autoPan: false, closeButton: true});
         marker.on('click', () => onSelectRef.current?.(branch.id));
         marker.on('popupopen', () => {
