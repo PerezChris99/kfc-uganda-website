@@ -52,13 +52,15 @@ export default function Picture({
   onError?.(event);
  };
 
- const responsiveSet = srcSet || responsiveGlovoSrcSet(src);\n\n return <picture>
+ const responsiveSet = srcSet || responsiveGlovoSrcSet(src);
+
+ return <picture>
   {avifSrcSet&&<source type="image/avif" srcSet={avifSrcSet} sizes={sizes}/>}
   {webpSrcSet&&<source type="image/webp" srcSet={webpSrcSet} sizes={sizes}/>}
   <img
    src={src}
-   srcSet={srcSet||undefined}
-   sizes={srcSet?sizes:undefined}
+   srcSet={responsiveSet||undefined}
+   sizes={responsiveSet?sizes:undefined}
    alt={alt}
    width={width}
    height={height}
