@@ -42,7 +42,7 @@ test('legal hub links to the complete customer policy set',async({page})=>{
 
 test('unknown routes do not fall through to the privacy notice',async({page})=>{
  await page.goto('/this-is-not-a-page');
- await expect(page.getByRole('heading',{name:/That page isn’t on the menu/i})).toBeVisible();
+ await expect(page.getByRole('heading',{name:/That page isn['’]t on the menu/i})).toBeVisible();
 });
 
 for(const width of [320,375,390,430,768,1024,1440]){
