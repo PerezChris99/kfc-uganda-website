@@ -386,7 +386,7 @@ test('selected branch details render below a full-size map without compressing i
 test('shared content surfaces use restrained square corners and no decorative elevation',async({page})=>{
  await page.goto('/menu/');
  const metrics=await page.evaluate(()=>{
-  const selectors=['.menu-card','.menu-card-cta','.field input[type="search"]'];
+  const selectors=['.menu-card','.menu-card-cta','.menu-search-control'];
   return selectors.map(selector=>{
    const node=document.querySelector(selector);
    const style=getComputedStyle(node);
