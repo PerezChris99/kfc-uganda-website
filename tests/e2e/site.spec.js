@@ -58,6 +58,14 @@ test('locator distinguishes mapped pins from unpinned directory records',async({
  await expect(page.getByRole('button',{name:/Use my location/i})).toBeVisible();
 });
 
+
+test('selecting a directory branch without a verified pin explains the routing limit',async({page})=>{
+ await page.goto('/locations');
+ const mbarara=page.getByRole('article',{name:'KFC Mbarara'});
+ await mbarara.getByRole('button',{name:'Choose branch'}).click();
+ await expect(page.getByText(/KFC Mbarara is selected.*exact map pin is still being confirmed/i)).toBeVisible();
+});
+
 test('legal hub links to the complete customer policy set',async({page})=>{
  await page.goto('/legal');
  await expect(page.getByRole('heading',{name:/Legal & policies/i})).toBeVisible();

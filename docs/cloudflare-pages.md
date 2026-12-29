@@ -49,7 +49,7 @@ The build generates `sitemap.xml` and `robots.txt` using `VITE_SITE_URL`. Previe
 ## SPA routing, headers and caching
 
 - Cloudflare Pages serves the root `index.html` for missing paths on a static SPA, provided there is no top-level `404.html`. This project intentionally does not ship a root `404.html`; React Router handles unknown routes and shows the designed 404 page.
-- `public/_headers` is copied into `dist`. It defines the security policy, HSTS, referrer policy, permissions policy and cache rules. Fingerprinted Vite assets under `/assets/*` receive a one-year immutable cache; HTML is revalidated.
+- `public/_headers` is copied into `dist`. It defines the security policy, HSTS, referrer policy, permissions policy and cache rules. Fingerprinted Vite assets under `/assets/*` receive a one-year immutable cache; HTML is revalidated. The build script recalculates the CSP SHA-256 hash for the domain-expanded JSON-LD block so changing `VITE_SITE_URL` does not leave a stale policy hash.
 - No Pages Functions, Worker runtime, server-side API or database binding is currently required.
 
 ## Local Cloudflare preview
