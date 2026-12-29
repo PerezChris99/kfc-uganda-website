@@ -24,7 +24,7 @@ test('home page puts food discovery and ordering first',async({page})=>{
  await page.goto('/');
  await expect(page.getByRole('heading',{name:/Original Recipe\.\s*Uganda’s table\./i})).toBeVisible();
  await expect(page.getByRole('heading',{name:/What are you craving/i})).toBeVisible();
- for(const product of ['Colonel Burger','Lunchbox — 2pc Original Recipe','12 Piece Chicken Bucket']){
+ for(const product of ['Colonel Burger','Chicken Lunch Box','12 Piece Chicken Bucket']){
   const card=page.locator('.offer-tile').filter({has:page.getByRole('heading',{name:product})});
   await expect(card).toHaveCount(1);
   await expect(card.getByRole('link',{name:/Explore this meal/i})).toBeVisible();
