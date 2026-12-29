@@ -432,7 +432,7 @@ export default function BranchMap({branches, selectedBranchId, onSelectBranch, d
       <span>{originLabel ? `From ${originLabel}: ` : ''}{locationMessage}</span>
     </div>
     {error && <p className="notice map-error" role="alert">{error}</p>}
-    {originSource === "device-geolocation" && Number.isFinite(locationAccuracy) && <p className="map-accuracy-note" role="note">Fresh device position accepted with reported horizontal accuracy ±{locationAccuracy.toFixed(1)} m. Browsers do not disclose whether the operating system used GNSS alone or fused other device signals.</p>}
+    {originSource === "device-geolocation" && Number.isFinite(locationAccuracy) && <p className="map-accuracy-note" role="note">Location accuracy: ±{locationAccuracy.toFixed(1)} m (device-reported).</p>}
     <div className="branch-map-frame">
       <div ref={mapElement} className="branch-map-canvas" role="application" aria-label={`Map showing ${branches.length} mapped KFC Uganda locations. Some directory entries do not yet have verified pins. Use the plus and minus controls to zoom, drag to pan, and select a KFC pin for its address.`} />
       <div className="branch-map-legend" aria-label="Map legend">
@@ -459,7 +459,7 @@ export default function BranchMap({branches, selectedBranchId, onSelectBranch, d
       <span><strong>{branches.length} mapped locations</strong>{unpinnedCount > 0 ? ` · ${unpinnedCount} additional directory entries awaiting a pin` : ''}</span>
       <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noreferrer">Report a map issue ↗</a>
     </div>
-    {accuracyWarning && <p className="map-accuracy-note">Coverage is incomplete. Some pins are host-premises or area approximations, and {unpinnedCount} directory entries have no verified coordinates. Nearest-branch results compare only the mapped pins shown here, not every KFC in Uganda. Confirm exact storefront entrance coordinates with the franchise before relying on navigation.</p>}
+    {accuracyWarning && <p className="map-accuracy-note">Some branch pins are approximate or awaiting confirmation. Nearby-branch and route calculations use mapped pins only.</p>}
     <p className="map-provider-note">Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap contributors</a>. Road routes are estimates and exclude live traffic.</p>
   </section>;
 }
