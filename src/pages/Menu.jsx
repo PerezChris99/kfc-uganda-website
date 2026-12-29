@@ -16,7 +16,6 @@ export default function Menu(){
  const location=useLocation();
  const navigate=useNavigate();
  const [searchParams]=useSearchParams();
- const heading=useRef(null);
  const searchInputRef=useRef(null);
  const localized=location.pathname.startsWith('/lg/');
  const basePath=localized?'/lg/menu/':'/menu/';
@@ -43,7 +42,7 @@ export default function Menu(){
    const next=new URLSearchParams(queryString);
    next.delete('category');
    next.delete('page');
-   navigate(pageUrl(basePath,next,1),{replace:true});
+   navigate(basePath+(next.toString()?'?'+next.toString():''),{replace:true});
   }
  },[active,basePath,navigate,queryString,rawCategory]);
 
