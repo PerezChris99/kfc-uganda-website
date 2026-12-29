@@ -73,7 +73,7 @@ export default function HeroSlideshow({slides,interval=7000}){
   let idleId;
   let fallbackTimer;
   const loadNext=async()=>{
-   await decodeImage(next.avifSrcSet?next.avifSrcSet.split(',')[0].trim().split(/\s+/)[0]:next.src);
+   await decodeImage(next.avifSrcSet?next.avifSrcSet.split(',').slice(-1)[0].trim().split(/\s+/)[0]:next.src);
    if(!cancelled&&next.webpSrcSet) {
     /* WebP is the decode fallback when the browser does not support AVIF. */
    }
