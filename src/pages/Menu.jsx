@@ -28,7 +28,7 @@ export default function Menu(){
    <div className="catalogue-controls">
     <MenuNav categories={['All',...categories]} active={active} onSelect={setActive}/>
     <div className="catalogue-tag-filters" role="group" aria-label="Filter menu items">
-     {tags.map(tag=><button type="button" key={tag} className="filter-pill" aria-current={filter===tag?'true':undefined} aria-pressed={filter===tag} onClick={()=>setFilter(tag)}>{tag==='All'?'All items':tag}</button>)}
+     {tags.map(tag=><button type="button" key={tag} className="filter-pill" aria-current={filter===tag?'page':undefined} aria-pressed={filter===tag} onClick={()=>setFilter(tag)}>{tag==='All'?'All items':tag}</button>)}
     </div>
    </div>
    <div className="catalogue-search field"><label htmlFor="menu-search">Search the menu</label><input id="menu-search" type="search" value={query} onChange={event=>setQuery(event.target.value)} placeholder="Search chicken, burgers, buckets…"/></div>
