@@ -3,19 +3,19 @@
     "id": "colonel-burger",
     "title": "Colonel Burger",
     "description": "Original Recipe fillet, fresh lettuce, tomato and Colonel dressing in a burger bun.",
-    "price": 20000,
+    "price": 27000,
     "badge": "A KFC classic",
     "imageKey": "burger",
-    "sourceNote": "Curated menu reference; confirm current price and availability."
+    "sourceNote": "Price reported for a KFC Kiwatule visit on 6 November 2026; confirm with the selected branch."
   },
   {
     "id": "lunchbox-2pc",
-    "title": "Lunchbox — 2pc Original Recipe",
-    "description": "Two pieces of chicken, regular chips, coleslaw and a 330ml soda in one satisfying meal.",
-    "price": 26000,
+    "title": "Chicken Lunch Box",
+    "description": "Chicken Lunch Box reference price. Confirm exact contents and availability with the branch.",
+    "price": 37000,
     "badge": "Lunch, sorted",
     "imageKey": "lunchbox",
-    "sourceNote": "Curated menu reference; confirm current price and availability."
+    "sourceNote": "Reference price supplied in the project brief; confirm current price and availability with the selected branch."
   },
   {
     "id": "twelve-piece-bucket",

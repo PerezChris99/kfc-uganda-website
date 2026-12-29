@@ -7,11 +7,22 @@ import BranchPrompt from '../components/branch/BranchPrompt.jsx';
 import AppHandoff from '../components/home/AppHandoff.jsx';
 import {kfcMedia} from '../assets/mediaManifest.js';
 import {usePageMeta} from '../hooks/usePageMeta.js';
+
 export default function Home(){
- usePageMeta('Finger Lickin’ Good','KFC Uganda — chicken, buckets, burgers and Streetwise favourites. Explore the menu and find a KFC near you.');
+ usePageMeta('KFC Uganda — Original Recipe, Uganda’s table','KFC Uganda concept site. Explore chicken, Streetwise favourites, local branches and the story behind the Colonel’s Original Recipe.');
  return <>
-  <section className="hero" aria-labelledby="home-title"><HeroVideo poster={kfcMedia.hero} alt="KFC chicken meal served with fries and a drink"/><div className="hero-content"><p className="eyebrow hero-eyebrow">The Colonel’s kitchen · Uganda</p><h1 className="hero-title" id="home-title">Finger Lickin’ Good.</h1><p className="hero-copy mt-2">Crispy chicken. Golden sides. A reason to bring everyone to the table.</p><div className="hero-actions"><Button to="/menu">Explore the menu</Button><Button to="/locations" variant="secondary">Find your KFC</Button></div><p className="hero-note mt-2">A franchise pitch experience · ordering is a demonstration only</p></div></section>
-  <div className="container cluster trust-strip"><strong>Chicken · Buckets · Streetwise</strong><span>Choose your branch before you order</span><span>Mobile money and card journeys shown in demo checkout</span></div>
+  <section className="hero hero--editorial" aria-labelledby="home-title">
+   <HeroVideo poster={kfcMedia.hero} posterAvifSrcSet={kfcMedia.heroAvifSrcSet} posterWebpSrcSet={kfcMedia.heroWebpSrcSet} alt="KFC Original Recipe chicken prepared for sharing"/>
+   <div className="hero-content">
+    <p className="hero-edition-label">KFC UGANDA <span aria-hidden="true">/</span> SINCE 2013</p>
+    <h1 className="hero-title" id="home-title">Original Recipe.<br/><em>Uganda’s table.</em></h1>
+    <p className="hero-copy">From Bugolobi to the places we meet today, there is room at the table for one more piece.</p>
+    <div className="hero-actions"><Button to="/menu">Explore the menu</Button><Button to="/locations" variant="secondary">Find your KFC</Button></div>
+    <p className="hero-note">Concept experience · live ordering and branch pricing are not connected.</p>
+   </div>
+   <div className="hero-side-note" aria-hidden="true"><span>THE COLONEL’S RECIPE</span><span>MADE FOR SHARING</span></div>
+  </section>
+  <div className="container trust-strip"><strong>First opened at Village Mall, Bugolobi · 2013</strong><span>Choose a branch before exploring the demo basket.</span></div>
   <OfferCarousel/><MenuRail/><StoryStrip/><BranchPrompt/><AppHandoff/>
  </>;
 }
