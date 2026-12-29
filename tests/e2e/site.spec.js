@@ -125,6 +125,13 @@ for(const viewport of [
    await page.goto(route);
    await expect(page.locator('main h1').first()).toBeVisible();
    const width=await page.evaluate(()=>({scrollWidth:document.documentElement.scrollWidth,innerWidth:window.innerWidth}));
+   if(width.scrollWidth>width.innerWidth){
+    const offenders=await page.evaluate(()=>Array.from(document.querySelectorAll('body *')).map(element=>{
+     const rect=element.getBoundingClientRect(),style=getComputedStyle(element);
+     return {tag:element.tagName,cls:typeof element.className==='string'?element.className:'',id:element.id,left:Math.round(rect.left),right:Math.round(rect.right),width:Math.round(rect.width),scrollWidth:element.scrollWidth,clientWidth:element.clientWidth,overflowX:style.overflowX,minWidth:style.minWidth,position:style.position,whiteSpace:style.whiteSpace};
+    }).filter(item=>item.right>innerWidth+1||item.left< -1&&item.width>innerWidth).sort((a,b)=>b.right-a.right).slice(0,35));
+    console.log('ROUTE OVERFLOW',route,viewport.width,JSON.stringify(offenders));
+   }
    expect(width.scrollWidth, `${route} overflows at ${viewport.width}px`).toBeLessThanOrEqual(width.innerWidth);
   }
   await context.close();
