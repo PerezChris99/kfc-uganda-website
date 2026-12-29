@@ -18,7 +18,7 @@ export default function Locations(){
  const selectedBranchNeedsPin=Boolean(selectedBranch)&&(!Number.isFinite(selectedBranch.lat)||!Number.isFinite(selectedBranch.lon));
  usePageMeta('A good thing is never far.','Explore KFC locations across Uganda, search the branch directory and get directions to a mapped restaurant.');
 
- return <main className="container section rewards-page locations-page">
+ return <div className="container section rewards-page locations-page">
   <header className="locator-overview" aria-labelledby="locator-title">
    <div className="locator-overview-copy">
     <p className="story-year">KFC UGANDA · BRANCH LOCATOR</p>
@@ -58,5 +58,5 @@ export default function Locations(){
     {!branches.length&&<p className="notice" role="status">No branch matches that search. Try a nearby road or area.</p>}
    </section>
   </section>
- </main>;
+ </div>;
 }
