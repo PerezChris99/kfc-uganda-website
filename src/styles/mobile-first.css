@@ -225,7 +225,7 @@
  .pagination-pages>a:focus-visible { outline:2px solid var(--focus); outline-offset:2px; }
 
  .hero-slideshow {
-  background-color:var(--surface-sunken);
+  background-color:transparent;
   background-repeat:no-repeat;
   background-position:center;
   background-size:cover;

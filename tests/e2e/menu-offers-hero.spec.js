@@ -288,9 +288,10 @@ test('homepage hero begins with its poster and does not fade through a grey blan
   const hero=document.querySelector('.hero-slideshow');
   const activeSlide=hero?.querySelector('.hero-slideshow__slide--active');
   const style=getComputedStyle(activeSlide);
-  return {background:getComputedStyle(hero).backgroundImage,animation:style.animationName,opacity:style.opacity,transitioning:hero.classList.contains('is-transitioning')};
+  return {background:getComputedStyle(hero).backgroundImage,backgroundColor:getComputedStyle(hero).backgroundColor,animation:style.animationName,opacity:style.opacity,transitioning:hero.classList.contains('is-transitioning')};
  });
  expect(state.background).not.toBe('none');
+ expect(state.backgroundColor).toBe('rgba(0, 0, 0, 0)');
  expect(state.animation).toBe('none');
  expect(state.opacity).toBe('1');
  expect(state.transitioning).toBe(false);
