@@ -165,6 +165,12 @@ export default function BranchMap({branches, selectedBranchId, onSelectBranch, d
     map.fitBounds(bounds, {padding: [34, 34], maxZoom: 12});
   }, [branches, selectedBranch, origin]);
 
+  useEffect(() => {
+    if (!selectedBranch || origin || isLocatingRef.current) return;
+    setNearest({branch: selectedBranch, selectionMethod: 'selected-branch'});
+    setLocationMessage(`Showing ${selectedBranch.name}. The map is centred on its selected pin.`);
+  }, [selectedBranch, origin]);
+
   const clearRouteLayers = useCallback(() => {
     const map = mapState.current.map;
     if (!map) return;
@@ -400,7 +406,7 @@ export default function BranchMap({branches, selectedBranchId, onSelectBranch, d
       <span>{originLabel ? `From ${originLabel}: ` : ''}{locationMessage}</span>
     </div>
     {error && <p className="notice map-error" role="alert">{error}</p>}
-    {originSource === "device-geolocation" && Number.isFinite(locationAccuracy) && <p className="map-accuracy-note" role="note">Fresh device position accepted with reported horizontal accuracy ±{locationAccuracy.toFixed(1)} m. A practical accuracy threshold is used for nearby-branch discovery; this is not a certified GPS-only fix. Browsers do not disclose whether the operating system used GNSS alone or fused other device signals, so this is not a certified GPS-only fix.</p>}
+    {originSource === "device-geolocation" && Number.isFinite(locationAccuracy) && <p className="map-accuracy-note" role="note">Fresh device position accepted with reported horizontal accuracy ±{locationAccuracy.toFixed(1)} m. Browsers do not disclose whether the operating system used GNSS alone or fused other device signals.</p>}
     {nearest?.branch && <div className="nearest-branch-card">
       <div className="nearest-branch-copy">
         <p className="eyebrow">{nearest.selectionMethod === 'selected-branch' ? 'Selected KFC branch' : 'Closest mapped KFC'}</p>
@@ -428,6 +434,6 @@ export default function BranchMap({branches, selectedBranchId, onSelectBranch, d
       <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noreferrer">Report a map issue ↗</a>
     </div>
     {accuracyWarning && <p className="map-accuracy-note">Coverage is incomplete. Some pins are host-premises or area approximations, and {unpinnedCount} directory entries have no verified coordinates. Nearest-branch results compare only the mapped pins shown here, not every KFC in Uganda. Confirm exact storefront entrance coordinates with the franchise before relying on navigation.</p>}
-    <p className="map-provider-note">Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap contributors</a>. Road times are estimates and do not include live traffic. Device coordinates are requested only after you choose “Use precise device location”; nearest-branch and route calculations send those coordinates to the configured routing service. Address search is separate and manually submitted. The accuracy of your device fix does not certify the accuracy of the branch pins.</p>
+    <p className="map-provider-note">Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap contributors</a>. Road times are estimates and do not include live traffic. Device coordinates are requested only after you choose “Use my location”; nearest-branch and route calculations send those coordinates to the configured routing service. Address search is separate and manually submitted. The accuracy of your device fix does not certify the accuracy of the branch pins.</p>
   </section>;
 }
