@@ -23,7 +23,7 @@ export default function Offers(){
    const image=images[offer.imageKey];
    return <article className="card offer-tile" key={offer.id}>
     {image?<div className="offer-visual"><Picture src={image} alt={`KFC ${offer.title} reference meal photography`} width={900} height={650} className="offer-photo"/><span className="offer-visual-badge">{offer.badge}</span></div>:<div className="photo-pending-visual product-photo-pending"><span className="product-photo-title">{offer.title}</span><span className="product-photo-caption">Approved meal photography to be supplied</span></div>}
-    <div className="card-body"><span className="tag">{offer.badge}</span><h2>{offer.title}</h2><p>{offer.description}</p><p className="price">{formatUGX(offer.price)}</p><small className="muted">{offer.sourceNote}</small><Link className="offer-card-link" to={product?`/menu/${product.slug}`:'/menu'}>{product?'Explore this meal':'Explore the menu'} <span aria-hidden="true">↗</span></Link></div>
+    <div className="card-body"><h2>{offer.title}</h2><p>{offer.description}</p><p className="price">{formatUGX(offer.price)}</p><small className="muted">{offer.sourceNote}</small><Link className="offer-card-link" to={product?`/menu/${product.slug}`:'/menu'}>{product?'Explore this meal':'Explore the menu'} <span aria-hidden="true">↗</span></Link></div>
    </article>;
   })}</div>
  </PageShell>;
