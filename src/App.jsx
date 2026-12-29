@@ -8,6 +8,7 @@ import Footer from './components/layout/Footer.jsx';
 import MobileNav from './components/layout/MobileNav.jsx';
 import SkipLink from './components/layout/SkipLink.jsx';
 import BackToTop from './components/layout/BackToTop.jsx';
+import RouteScrollManager from './components/layout/RouteScrollManager.jsx';
 const Home=lazy(()=>import('./pages/Home.jsx'));
 const Menu=lazy(()=>import('./pages/Menu.jsx'));
 const Item=lazy(()=>import('./pages/Item.jsx'));
@@ -71,7 +72,7 @@ function LocaleSync(){
 
 export default function App(){
  return <>
-  <LocaleSync/>
+  <LocaleSync/><RouteScrollManager/>
   <SkipLink/><Header/><MobileNav/><div id="back-to-top-threshold" className="back-to-top-threshold" aria-hidden="true"/>
   <main id="main-content" tabIndex="-1">
    <Suspense fallback={<div className="route-fallback" role="status">Opening the Colonel’s kitchen…</div>}>

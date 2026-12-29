@@ -415,3 +415,50 @@ test('map pin popup selection does not auto-pan the map or scroll the document',
  await expect(page.locator('.kfc-map-pin.is-selected')).toBeVisible();
  await expect.poll(()=>page.evaluate(()=>window.scrollY)).toBe(before);
 });
+
+
+test('homepage has one story feature and exactly one order-tracking handoff',async({page})=>{
+ await page.goto('/');
+ await expect(page.locator('.home-story-section')).toHaveCount(1);
+ await expect(page.getByRole('heading',{name:/11 herbs and spices\\. Still kept secret in Kentucky/i})).toBeVisible();
+ await expect(page.locator('.home-app-section')).toHaveCount(1);
+ await expect(page.getByRole('heading',{name:'Track your order in the KFC Uganda app.'})).toHaveCount(1);
+});
+
+test('locations footer keeps its logo, navigation and legal copy aligned',async({page})=>{
+ await page.setViewportSize({width:1440,height:1000});
+ await page.goto('/locations/');
+ const footer=page.locator('.site-footer');
+ await expect(footer).toBeVisible();
+ const desktop=await footer.evaluate(node=>{
+  const rect=selector=>{const box=node.querySelector(selector).getBoundingClientRect();return {left:box.left,right:box.right};};
+  const logo=rect('.footer-brand-lockup .kfc-lockup');
+  const label=rect('.footer-brand-location');
+  const columns=Array.from(node.querySelectorAll('.footer-grid > *')).map(el=>{const r=el.getBoundingClientRect();return {left:r.left,right:r.right};});
+  return {logo,label,columns,scrollWidth:node.scrollWidth,clientWidth:node.clientWidth};
+ });
+ expect(desktop.logo.right).toBeLessThanOrEqual(desktop.label.left+1);
+ expect(desktop.columns).toHaveLength(3);
+ expect(desktop.columns[0].right).toBeLessThanOrEqual(desktop.columns[1].left+1);
+ expect(desktop.columns[1].right).toBeLessThanOrEqual(desktop.columns[2].left+1);
+ expect(desktop.scrollWidth).toBeLessThanOrEqual(desktop.clientWidth+1);
+ await page.setViewportSize({width:390,height:844});
+ await page.reload();
+ const mobile=await footer.evaluate(node=>({scrollWidth:node.scrollWidth,clientWidth:node.clientWidth}));
+ expect(mobile.scrollWidth).toBeLessThanOrEqual(mobile.clientWidth+1);
+ await expect(footer.locator('.footer-brand-lockup')).toBeVisible();
+ await expect(footer.getByRole('navigation',{name:'Explore KFC'})).toBeVisible();
+ await expect(footer.getByRole('navigation',{name:'Legal and customer policies'})).toBeVisible();
+});
+
+test('internal page links reset scroll to the top on desktop and mobile',async({page})=>{
+ for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
+  await page.setViewportSize(viewport);
+  await page.goto('/story/');
+  await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
+  await expect.poll(()=>page.evaluate(()=>window.scrollY)).toBeGreaterThan(0);
+  await page.locator('.site-footer').getByRole('link',{name:'Find a KFC'}).click();
+  await expect(page.getByRole('heading',{name:'Find a KFC in Uganda.'})).toBeVisible();
+  await expect.poll(()=>page.evaluate(()=>window.scrollY)).toBe(0);
+ }
+});
