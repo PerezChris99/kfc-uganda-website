@@ -464,7 +464,8 @@ test('internal page links reset scroll to the top on desktop and mobile',async({
 });
 
 
-test('footer uses the whitesmoke and cream palette in light mode and black in dark mode',async({page})=>{
+test('footer follows the actual theme control: whitesmoke and cream in light mode, black in dark mode',async({page})=>{
+ await page.emulateMedia({colorScheme:'light'});
  await page.goto('/locations/');
  const footer=page.locator('.site-footer');
  const readColors=()=>footer.evaluate(node=>{
@@ -476,25 +477,26 @@ test('footer uses the whitesmoke and cream palette in light mode and black in da
    brandBackground:brandStyle.backgroundColor
   };
  });
+ await expect(page.getByRole('button',{name:'Switch to dark theme'})).toBeVisible();
+ await expect.poll(async()=>readColors()).toMatchObject({
+  background:'rgb(245, 245, 245)',
+  brandBackground:'rgb(251, 247, 242)',
+  text:'rgb(32, 33, 36)'
+ });
 
- await page.evaluate(()=>{document.documentElement.dataset.theme='light';});
- let colors=await readColors();
- expect(colors.background).toBe('rgb(245, 245, 245)');
- expect(colors.brandBackground).toBe('rgb(251, 247, 242)');
- expect(colors.text).toBe('rgb(32, 33, 36)');
+ await page.getByRole('button',{name:'Switch to dark theme'}).click();
+ await expect(page.getByRole('button',{name:'Switch to light theme'})).toBeVisible();
+ await expect.poll(async()=>readColors()).toMatchObject({
+  background:'rgb(8, 8, 8)',
+  brandBackground:'rgb(17, 17, 17)',
+  text:'rgb(250, 250, 250)'
+ });
 
- await page.evaluate(()=>{document.documentElement.dataset.theme='dark';});
- colors=await readColors();
- expect(colors.background).toBe('rgb(8, 8, 8)');
- expect(colors.brandBackground).toBe('rgb(17, 17, 17)');
- expect(colors.text).toBe('rgb(250, 250, 250)');
-
- await page.evaluate(()=>{delete document.documentElement.dataset.theme;});
- await page.emulateMedia({colorScheme:'dark'});
- colors=await readColors();
- expect(colors.background).toBe('rgb(8, 8, 8)');
-
- await page.emulateMedia({colorScheme:'light'});
- colors=await readColors();
- expect(colors.background).toBe('rgb(245, 245, 245)');
+ await page.getByRole('button',{name:'Switch to light theme'}).click();
+ await expect(page.getByRole('button',{name:'Switch to dark theme'})).toBeVisible();
+ await expect.poll(async()=>readColors()).toMatchObject({
+  background:'rgb(245, 245, 245)',
+  brandBackground:'rgb(251, 247, 242)',
+  text:'rgb(32, 33, 36)'
+ });
 });
