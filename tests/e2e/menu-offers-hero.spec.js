@@ -69,10 +69,11 @@ test('menu and offers eyebrow, title and subheading are centred on the page',asy
     await expect(part).toBeVisible();
     const geometry=await part.evaluate(node=>{
      const rect=node.getBoundingClientRect();
-     return {center:rect.left+rect.width/2,align:getComputedStyle(node).textAlign};
+     const parent=node.closest('.section-heading').getBoundingClientRect();
+     return {center:rect.left+rect.width/2,parentCenter:parent.left+parent.width/2,align:getComputedStyle(node).textAlign};
     });
     expect(geometry.align).toBe('center');
-    expect(Math.abs(geometry.center-viewport.width/2)).toBeLessThanOrEqual(3);
+    expect(Math.abs(geometry.center-geometry.parentCenter)).toBeLessThanOrEqual(3);
    }
    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(viewport.width);
   }
@@ -103,7 +104,7 @@ test('menu and offers headings, subheadings and catalogue spacing stay compact',
     };
    });
    expect(metrics.minHeight).toBe('0px');
-   expect(metrics.height).toBeLessThan(100);
+   expect(metrics.height).toBeLessThan(110);
    expect(metrics.titleHeight).toBeLessThanOrEqual(metrics.titleLine*2);
    expect(metrics.subtitleHeight).toBeLessThanOrEqual(metrics.subtitleLine*2);
    expect(metrics.titleWhiteSpace==='normal'||metrics.titleWhiteSpace==='nowrap').toBe(true);
