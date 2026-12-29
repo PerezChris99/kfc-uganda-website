@@ -4,7 +4,8 @@ import {dirname,resolve} from 'node:path';
 import {loadEnv} from 'vite';
 
 const env=loadEnv('production',process.cwd(),'VITE_');
-const siteUrl=(env.VITE_SITE_URL||'https://kfc-uganda-web.netlify.app').replace(/\\/+$/,'');
+const rawSiteUrl=env.VITE_SITE_URL||'https://kfc-uganda-web.netlify.app';
+const siteUrl=rawSiteUrl.endsWith('/')?rawSiteUrl.slice(0,-1):rawSiteUrl;
 const indexable=env.VITE_SITE_INDEXABLE==='true';
 const out=resolve(process.cwd(),'dist');
 const indexPath=resolve(out,'index.html');
@@ -16,6 +17,7 @@ const pageCount=n=>{if(!n)return 1;const pages=Math.ceil(n/12),remainder=n%12;re
 const total=pageCount(photoItems.length);
 const slicePage=(rows,page)=>{if(rows.length<=12)return rows;const remainder=rows.length%12,lastSize=page===total&&total<Math.ceil(rows.length/12)?12+remainder:12;return rows.slice((page-1)*12,(page-1)*12+lastSize);};
 const esc=value=>String(value??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;");
+const escapeXml=esc;
 const money=value=>'USh '+Number(value).toLocaleString('en-UG');
 const range=(values,value)=>values&&values[0]!==values[1]?money(values[0])+'–'+money(values[1]):money(value);
 const shell=await readFile(indexPath,'utf8');
@@ -95,9 +97,9 @@ const productPages=photoItems.map(item=>'/menu/'+encodeURIComponent(item.slug)+'
 const localizedProductPages=productPages.map(route=>'/lg'+route);
 const extraRoutes=['/lg/','/lg/offers/','/lg/locations/','/lg/story/'];
 const sitemapRoutes=[...new Set([...fixed,...menuPages,...localizedMenuPages,...productPages,...localizedProductPages,...extraRoutes])];
-const sitemapEntries=sitemapRoutes.map(route=>'  <url><loc>'+escapeXml(siteUrl+route)+'</loc></url>').join('\\n');
-const sitemap='<?xml version="1.0" encoding="UTF-8"?>\\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\\n'+sitemapEntries+'\\n</urlset>\\n';
-const robots=indexable?'User-agent: *\\nAllow: /\\nSitemap: '+siteUrl+'/sitemap.xml\\n':'User-agent: *\\nDisallow: /\\n';
+const sitemapEntries=sitemapRoutes.map(route=>'  <url><loc>'+escapeXml(siteUrl+route)+'</loc></url>').join(String.fromCharCode(10));
+const sitemap=['<?xml version="1.0" encoding="UTF-8"?>','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',sitemapEntries,'</urlset>',''].join(String.fromCharCode(10));
+const robots=indexable?['User-agent: *','Allow: /','Sitemap: '+siteUrl+'/sitemap.xml',''].join(String.fromCharCode(10)):['User-agent: *','Disallow: /',''].join(String.fromCharCode(10));
 const html=await readFile(indexPath,'utf8');
 const jsonStart=html.indexOf('<script type="application/ld+json">');
 const jsonEnd=html.indexOf('</script>',jsonStart);
@@ -112,4 +114,4 @@ await Promise.all([
  writeFile(resolve(out,'robots.txt'),robots,'utf8'),
  writeFile(headersPath,headers,'utf8')
 ]);
-process.stdout.write('Generated '+generated.length+' static menu, offers and product pages; sitemap covers '+sitemapRoutes.length+' routes; indexing '+(indexable?'enabled':'disabled')+'; refreshed the JSON-LD CSP hash.\\n');
+process.stdout.write('Generated '+generated.length+' static menu, offers and product pages; sitemap covers '+sitemapRoutes.length+' routes; indexing '+(indexable?'enabled':'disabled')+'; refreshed the JSON-LD CSP hash.');
