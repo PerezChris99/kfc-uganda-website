@@ -18,7 +18,9 @@ test('full menu is price sorted from lowest to highest',async({page})=>{
  expect(prices).toHaveLength(95);
  expect(prices).toEqual([...prices].sort((a,b)=>a-b));
  await page.getByRole('button',{name:/Buckets/}).click();
- const filtered=await page.locator('.menu-grid > .menu-card').evaluateAll(cards=>cards.map(card=>Number(card.querySelector('.price-chip strong')?.textContent.split('–')[0].replace(/\D/g,'')||0)));
+ const filteredCards=page.locator('.menu-grid > .menu-card');
+ await expect.poll(()=>filteredCards.count()).toBeGreaterThan(0);
+ const filtered=await filteredCards.evaluateAll(cards=>cards.map(card=>Number(card.querySelector('.price-chip strong')?.textContent.split('–')[0].replace(/\D/g,'')||0)));
  expect(filtered.length).toBeGreaterThan(0);
  expect(filtered).toEqual([...filtered].sort((a,b)=>a-b));
 });
