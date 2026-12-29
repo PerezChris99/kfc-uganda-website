@@ -18,13 +18,13 @@ describe('menu and offers source data',()=>{
 
  it('keeps product photography distinct and records provenance for newly matched images',()=>{
   const photographed=menu.items.filter(item=>item.imageUrl);
-  expect(photographed).toHaveLength(65);
+  expect(photographed).toHaveLength(68);
   expect(new Set(photographed.map(item=>item.imageUrl)).size).toBe(photographed.length);
-  expect(menu.items.filter(item=>!item.imageUrl)).toHaveLength(30);
+  expect(menu.items.filter(item=>!item.imageUrl)).toHaveLength(27);
  });
 
  it('records the official source for newly matched menu photography',()=>{
-  for(const slug of ['9-piece-chicken-bucket','mega-wing-box','chicken-bites-8','boxmaster']){
+  for(const slug of ['9-piece-chicken-bucket','mega-wing-box','chicken-bites-8','boxmaster','3-crispy-strips','4-sticky-wings','mango-krusher']){
    const item=menu.items.find(record=>record.slug===slug);
    expect(item.imageUrl).toMatch(/^https:\/\//);
    expect(item.imageSource?.url).toBe(item.imageUrl);
