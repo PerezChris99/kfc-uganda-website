@@ -41,6 +41,9 @@ test('home page presents a premium menu-led experience below the hero',async({pa
  await page.goto('/');
  await expect(page.getByRole('heading',{name:/Original Recipe\.\s*Uganda’s table\./i})).toBeVisible();
  await expect(page.getByRole('heading',{name:/Good things are worth gathering for/i})).toBeVisible();
+ await expect(page.getByRole('heading',{name:'Track your order in the KFC Uganda app.'})).toHaveCount(1);
+ await expect(page.locator('.home-story-section .story-band')).toHaveCount(1);
+ await expect(page.getByRole('heading',{name:/11 herbs and spices/i})).toBeVisible();
  const features=page.locator('.home-feature-card');
  await expect(features).toHaveCount(3);
  for(const product of ['Kentucky Bucket','Colonel Burger','Zinger Burger']) await expect(features.filter({hasText:product})).toHaveCount(1);

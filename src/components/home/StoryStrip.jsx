@@ -1,5 +1,7 @@
-export default function AppHandoff(){
- const ios=import.meta.env.VITE_KFC_APP_IOS_URL||'https://apps.apple.com/ug/app/kfc-uganda/id6478450315';
- const android=import.meta.env.VITE_KFC_APP_ANDROID_URL;
- return <section className="section container"><div className="rewards-panel stack"><p className="eyebrow">Keep the good stuff close</p><h2>Track your order in the KFC Uganda app.</h2><p>Live tracking and account features belong in the official app. This website concept does not claim to access your app account.</p><div className="cluster"><a className="button button--light" href={ios} target="_blank" rel="noreferrer">App Store</a>{android?<a className="button button--light" href={android} target="_blank" rel="noreferrer">Google Play</a>:<span className="footer-muted">Google Play link to confirm</span>}</div></div></section>;
+import {Link} from 'react-router-dom';
+export default function StoryStrip(){
+ return <section className="section section--cream home-story-section"><div className="container story-band scroll-reveal">
+  <div className="stack"><p className="eyebrow">The Colonel’s kitchen</p><h2>11 herbs and spices. Still kept secret in Kentucky.</h2><p>From Corbin, Kentucky, to Village Mall in Bugolobi. Follow the story behind the bucket.</p><Link className="button" to="/story">Our story</Link></div>
+  <div className="story-strip-mark" aria-hidden="true"><span>11</span><small>HERBS & SPICES</small></div>
+ </div></section>;
 }
