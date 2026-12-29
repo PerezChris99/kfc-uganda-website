@@ -43,6 +43,9 @@ jobs:
       - name: Production build
         run: npm run build
 
+      - name: Verify security headers and inline script policy
+        run: node scripts/verify-security-headers.mjs
+
       - name: Enforce compressed frontend performance budgets
         run: node scripts/verify-performance-budget.mjs
 
