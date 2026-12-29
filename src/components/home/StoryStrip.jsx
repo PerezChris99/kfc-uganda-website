@@ -1,5 +1,15 @@
-export default function AppHandoff(){
- const ios=import.meta.env.VITE_KFC_APP_IOS_URL||'https://apps.apple.com/ug/app/kfc-uganda/id6478450315';
- const android=import.meta.env.VITE_KFC_APP_ANDROID_URL;
- return <section className="section container"><div className="rewards-panel stack"><p className="eyebrow">Keep the good stuff close</p><h2>Track your order in the KFC Uganda app.</h2><p>Live tracking and account features belong in the official app. This website concept does not claim to access your app account.</p><div className="cluster"><a className="button button--light" href={ios} target="_blank" rel="noreferrer">App Store</a>{android?<a className="button button--light" href={android} target="_blank" rel="noreferrer">Google Play</a>:<span className="footer-muted">Google Play link to confirm</span>}</div></div></section>;
+import {Link} from 'react-router-dom';
+
+export default function StoryStrip(){
+ return <section className="section home-story-section" aria-labelledby="home-story-title">
+  <div className="container story-band home-story-band">
+   <div className="stack home-story-copy">
+    <p className="eyebrow">The KFC story</p>
+    <h2 id="home-story-title">Eleven herbs. One unmistakable flavour.</h2>
+    <p>From the Colonel’s kitchen to tables across Uganda, discover the story behind Original Recipe and the people who made it iconic.</p>
+    <Link className="button" to="/story">Discover our story <span aria-hidden="true">↗</span></Link>
+   </div>
+   <div className="story-strip-mark" aria-hidden="true"><span>11</span><small>HERBS & SPICES</small></div>
+  </div>
+ </section>;
 }
