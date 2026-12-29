@@ -108,7 +108,7 @@ test('locations overview is concise and leaves the main workspace to map and dir
  const heading=page.getByRole('heading',{name:'Find a KFC in Uganda.'});
  await expect(heading).toBeVisible();
  await expect(page.locator('.locator-overview-copy > p:last-child')).toContainText('Search the 28-branch directory');
- await expect(page.locator('.locator-overview-facts')).toContainText('22 mapped branches');
+ await expect(page.locator('.locator-overview-facts')).toContainText('26 mapped branches');
  await expect(page.locator('.locator-overview')).toBeVisible();
  await expect(page.locator('.locator-hero,.locator-progress,.locator-intro')).toHaveCount(0);
  const copy=await page.evaluate(()=>{
@@ -127,7 +127,7 @@ test('locations overview is concise and leaves the main workspace to map and dir
  await expect(page.locator('.locator-service-card')).toHaveCount(0);
  await expect(page.getByText(/Delivery or pickup/i)).toHaveCount(0);
  await expect(page.locator('#fulfilment-location')).toHaveCount(0);
- await expect(page.getByRole('application',{name:/22 mapped KFC Uganda locations/i})).toBeVisible();
+ await expect(page.getByRole('application',{name:/26 mapped KFC Uganda locations/i})).toBeVisible();
  await expect(page.getByText('Pin pending').first()).toBeVisible();
  await expect(page.getByRole('button',{name:/Use my location/i})).toBeVisible();
 });
