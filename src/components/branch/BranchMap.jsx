@@ -83,6 +83,8 @@ export default function BranchMap({branches, selectedBranchId, onSelectBranch, d
   const requestRef = useRef(null);
   const routedBranchRef = useRef(null);
   const isLocatingRef = useRef(false);
+  const gpsWatchRef = useRef(null);
+  const gpsTimeoutRef = useRef(null);
   const onSelectRef = useRef(onSelectBranch);
   const [query, setQuery] = useState('');
   const [origin, setOrigin] = useState(null);
@@ -92,9 +94,16 @@ export default function BranchMap({branches, selectedBranchId, onSelectBranch, d
   const [error, setError] = useState('');
   const [locationMessage, setLocationMessage] = useState('Use your location to find the closest KFC and get a road route.');
   const [geocodeBusy, setGeocodeBusy] = useState(false);
+  const [locationAccuracy, setLocationAccuracy] = useState(null);
+  const [originSource, setOriginSource] = useState("");
 
   const selectedBranch = useMemo(() => branches.find(branch => branch.id === selectedBranchId), [branches, selectedBranchId]);
   useEffect(() => { onSelectRef.current = onSelectBranch; }, [onSelectBranch]);
+
+  useEffect(() => () => {
+    if (gpsWatchRef.current !== null && navigator.geolocation) navigator.geolocation.clearWatch(gpsWatchRef.current);
+    if (gpsTimeoutRef.current !== null) window.clearTimeout(gpsTimeoutRef.current);
+  }, []);
 
   useEffect(() => {
     if (!mapElement.current || mapState.current.map) return undefined;
@@ -251,6 +260,8 @@ export default function BranchMap({branches, selectedBranchId, onSelectBranch, d
     requestRef.current = controller;
     setOrigin({...point, label});
     setOriginLabel(label);
+    setLocationAccuracy(Number.isFinite(point.accuracy) ? point.accuracy : null);
+    setOriginSource(point.source || "place-search");
     setNearest(null);
     setError('');
     setBusy(true);
@@ -282,26 +293,92 @@ export default function BranchMap({branches, selectedBranchId, onSelectBranch, d
 
   const locateMe = () => {
     if (!window.isSecureContext || !navigator.geolocation) {
-      setError('Location access requires a secure HTTPS connection and a browser that supports geolocation. Search for a nearby area instead.');
+      setError("A fresh device location requires HTTPS and device location permission. Search for a place separately, or try again on a supported device.");
       return;
     }
-    setError('');
+    if (gpsWatchRef.current !== null) navigator.geolocation.clearWatch(gpsWatchRef.current);
+    if (gpsTimeoutRef.current !== null) window.clearTimeout(gpsTimeoutRef.current);
+    requestRef.current?.abort();
+    routedBranchRef.current = null;
+    setOrigin(null);
+    setOriginLabel("");
+    setLocationAccuracy(null);
+    setOriginSource("");
+    setNearest(null);
+    setError("");
     setBusy(true);
-    setLocationMessage('Requesting permission to use your location…');
-    navigator.geolocation.getCurrentPosition(
-      position => locateFrom({lat: position.coords.latitude, lon: position.coords.longitude, accuracy: position.coords.accuracy, label: 'Your current location'}, 'Your current location'),
-      locationError => {
-        setBusy(false);
-        const messages = {
-          1: 'Location access was denied. Enable location permission in your browser or search for an area instead.',
-          2: 'Your location could not be determined. Try again outdoors or search for an area instead.',
-          3: 'The location request timed out. Try again or search for an area instead.'
-        };
-        setError(messages[locationError.code] || 'Location access is unavailable. Search for an area instead.');
-        setLocationMessage('Location not available.');
-      },
-      {enableHighAccuracy: true, timeout: 15000, maximumAge: 60000}
-    );
+    setLocationMessage("Requesting a fresh high-accuracy device fix. Only reported horizontal accuracy of 2 metres or better will be accepted…");
+
+    let bestAccuracy = Number.POSITIVE_INFINITY;
+    const stopWatch = () => {
+      if (gpsWatchRef.current !== null) {
+        navigator.geolocation.clearWatch(gpsWatchRef.current);
+        gpsWatchRef.current = null;
+      }
+      if (gpsTimeoutRef.current !== null) {
+        window.clearTimeout(gpsTimeoutRef.current);
+        gpsTimeoutRef.current = null;
+      }
+    };
+    const fail = message => {
+      stopWatch();
+      setBusy(false);
+      setOrigin(null);
+      setOriginLabel("");
+      setNearest(null);
+      setLocationAccuracy(null);
+      setOriginSource("");
+      setError(message);
+      setLocationMessage("No qualifying fresh device fix was accepted. No lower-accuracy or IP-location fallback was used by this page.");
+    };
+    try {
+      gpsWatchRef.current = navigator.geolocation.watchPosition(
+        position => {
+          const accuracy = Number(position.coords.accuracy);
+          const fixAge = Date.now() - Number(position.timestamp);
+          if (!Number.isFinite(accuracy) || accuracy <= 0 || !Number.isFinite(fixAge) || fixAge < 0 || fixAge > 10000) {
+            setLocationMessage("Ignoring an invalid or stale position update; waiting for a fresh device fix…");
+            return;
+          }
+          bestAccuracy = Math.min(bestAccuracy, accuracy);
+          setLocationAccuracy(accuracy);
+          if (accuracy > 2) {
+            setLocationMessage("Fresh device fix reports ±" + accuracy.toFixed(1) + " m. The threshold is ≤2.0 m; waiting for a more accurate fix. Keep the device outdoors with a clear view of the sky.");
+            return;
+          }
+          stopWatch();
+          const point = {
+            lat: position.coords.latitude,
+            lon: position.coords.longitude,
+            accuracy,
+            timestamp: position.timestamp,
+            source: "device-geolocation",
+            label: "Your current location"
+          };
+          setLocationMessage("Accepted a fresh device fix reporting ±" + accuracy.toFixed(1) + " m horizontal accuracy. Comparing mapped KFC branches…");
+          locateFrom(point, "Your current location");
+        },
+        locationError => {
+          const messages = {
+            1: "Device location permission was denied. Allow location access in your device settings and try again.",
+            2: "The device could not determine a fresh location. Check device location services and try again outdoors.",
+            3: bestAccuracy < Number.POSITIVE_INFINITY
+              ? "The device did not reach the required ≤2.0 m threshold. Best reported accuracy was ±" + bestAccuracy.toFixed(1) + " m. No lower-accuracy fallback was accepted."
+              : "The fresh device-location request timed out. No cached or network-derived fallback was requested by this page."
+          };
+          fail(messages[locationError.code] || "Fresh device location is unavailable. No fallback location was accepted.");
+        },
+        {enableHighAccuracy: true, maximumAge: 0, timeout: 90000}
+      );
+      gpsTimeoutRef.current = window.setTimeout(() => {
+        if (bestAccuracy <= 2) return;
+        fail(bestAccuracy < Number.POSITIVE_INFINITY
+          ? "The device did not provide a fresh fix within ±2.0 m. Best reported accuracy was ±" + bestAccuracy.toFixed(1) + " m. No less accurate position was used."
+          : "No fresh device fix was obtained within 90 seconds. No cached, IP, Wi-Fi or cell-location fallback was requested by this page.");
+      }, 90000);
+    } catch {
+      fail("The device geolocation service could not start. Check permissions and location services, then try again.");
+    }
   };
 
   const searchAddress = async event => {
@@ -322,7 +399,7 @@ export default function BranchMap({branches, selectedBranchId, onSelectBranch, d
       if (!results.length) throw new Error('No Ugandan place matched that search. Try a neighbourhood, road or landmark.');
       const result = results[0];
       const label = result.display_name.split(',').slice(0, 3).join(', ');
-      await locateFrom({lat: Number(result.lat), lon: Number(result.lon), label}, label);
+      await locateFrom({lat: Number(result.lat), lon: Number(result.lon), label, source: "place-search"}, label)
     } catch (searchError) {
       setError(searchError.message || 'Unable to search for that location.');
       setLocationMessage('Search did not return a location.');
@@ -348,7 +425,7 @@ export default function BranchMap({branches, selectedBranchId, onSelectBranch, d
         <button type="submit" className="button button--secondary" disabled={geocodeBusy || busy}>{geocodeBusy ? 'Searching…' : 'Search map'}</button>
       </form>
       <button className="button map-location-button" type="button" onClick={locateMe} disabled={busy}>
-        <span aria-hidden="true">◎</span> {busy ? 'Finding nearest KFC…' : 'Use my location'}
+        <span aria-hidden="true">◎</span> {busy ? 'Waiting for ≤2 m fix…' : 'Use precise device location'}
       </button>
     </div>
     <div className="branch-map-status" aria-live="polite" role="status">
@@ -356,6 +433,7 @@ export default function BranchMap({branches, selectedBranchId, onSelectBranch, d
       <span>{originLabel ? `From ${originLabel}: ` : ''}{locationMessage}</span>
     </div>
     {error && <p className="notice map-error" role="alert">{error}</p>}
+    {originSource === "device-geolocation" && Number.isFinite(locationAccuracy) && <p className="map-accuracy-note" role="note">Fresh device position accepted with reported horizontal accuracy ±{locationAccuracy.toFixed(1)} m. This page rejects fixes above 2 m and requests no cached Geolocation API position or IP-location fallback. Browsers do not disclose whether the operating system used GNSS alone or fused other device signals, so this is not a certified GPS-only fix.</p>}
     {nearest?.branch && <div className="nearest-branch-card">
       <div className="nearest-branch-copy">
         <p className="eyebrow">{nearest.selectionMethod === 'selected-branch' ? 'Selected KFC branch' : 'Closest mapped KFC'}</p>
@@ -383,6 +461,6 @@ export default function BranchMap({branches, selectedBranchId, onSelectBranch, d
       <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noreferrer">Report a map issue ↗</a>
     </div>
     {accuracyWarning && <p className="map-accuracy-note">Coverage is incomplete. Some pins are host-premises or area approximations, and {unpinnedCount} directory entries have no verified coordinates. Nearest-branch results compare only the mapped pins shown here, not every KFC in Uganda. Confirm exact storefront entrance coordinates with the franchise before relying on navigation.</p>}
-    <p className="map-provider-note">Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap contributors</a>. Road times are estimates and do not include live traffic. Location is used only after you choose “Use my location” or search for a place.</p>
+    <p className="map-provider-note">Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap contributors</a>. Road times are estimates and do not include live traffic. Device coordinates are requested only after you choose “Use precise device location”; nearest-branch and route calculations send those coordinates to the configured routing service. Address search is separate and manually submitted. The accuracy of your device fix does not certify the accuracy of the branch pins.</p>
   </section>;
 }
