@@ -132,7 +132,8 @@ test('locations intro is centred above the map with no delivery/pickup panel',as
  await expect(page.getByText(/Delivery or pickup/i)).toHaveCount(0);
  await expect(page.locator('#fulfilment-location')).toHaveCount(0);
  await expect(page.getByRole('application',{name:/22 mapped KFC Uganda locations/i})).toBeVisible();
- await expect(page.getByText(/28 publicly identified branch records/i)).toBeVisible();
+ await expect(page.locator('.locator-stat')).toHaveCount(3);
+ await expect(page.locator('.locator-data-note,.locator-progress > p')).toHaveCount(0);
  await expect(page.getByText('Pin pending').first()).toBeVisible();
  await expect(page.getByRole('button',{name:/Use my location/i})).toBeVisible();
 });
@@ -320,9 +321,10 @@ test('locations map and branch directory sit side by side on desktop and stack o
    return {map:{left:map.left,right:map.right,top:map.top,bottom:map.bottom},directory:{left:directory.left,right:directory.right,top:directory.top,bottom:directory.bottom},width:innerWidth,scrollWidth:document.documentElement.scrollWidth};
   });
   expect(geometry.scrollWidth).toBeLessThanOrEqual(width);
-  if(width>820){
+  if(width>980){
    expect(geometry.map.right).toBeLessThanOrEqual(geometry.directory.left+2);
-   expect(Math.abs(geometry.map.top-geometry.directory.top)).toBeLessThan(60);
+   expect(Math.abs(geometry.map.top-geometry.directory.top)).toBeLessThanOrEqual(2);
+   expect(Math.abs(geometry.map.bottom-geometry.directory.bottom)).toBeLessThanOrEqual(2);
   }else{
    expect(geometry.directory.top).toBeGreaterThan(geometry.map.bottom-80);
   }
@@ -348,4 +350,29 @@ test('mobile locations keeps map above branches and selecting a branch highlight
  await branch.getByRole('button',{name:'Choose branch'}).click();
  await expect(branch).toHaveAttribute('data-selected','true');
  await expect(page.locator('.kfc-map-pin.is-selected')).toBeVisible();
+});
+
+test('selecting a branch updates its pin without scrolling the page',async({page})=>{
+ await page.setViewportSize({width:390,height:844});
+ await page.goto('/locations/');
+ const branch=page.getByRole('article',{name:'KFC Kitetika'});
+ const choose=branch.getByRole('button',{name:'Choose branch'});
+ await choose.scrollIntoViewIfNeeded();
+ const before=await page.evaluate(()=>window.scrollY);
+ await choose.click();
+ await expect(branch).toHaveAttribute('data-selected','true');
+ await expect(page.locator('.kfc-map-pin.is-selected')).toBeVisible();
+ await expect.poll(()=>page.evaluate(()=>window.scrollY)).toBe(before);
+});
+
+test('map pin popup selection does not auto-pan the map or scroll the document',async({page})=>{
+ await page.setViewportSize({width:1440,height:1400});
+ await page.goto('/locations/');
+ const marker=page.locator('.leaflet-marker-icon[title="KFC Kitetika"]');
+ await expect(marker).toBeVisible();
+ const before=await page.evaluate(()=>window.scrollY);
+ await marker.click();
+ await expect(page.locator('.kfc-map-popup')).toBeVisible();
+ await expect(page.locator('.kfc-map-pin.is-selected')).toBeVisible();
+ await expect.poll(()=>page.evaluate(()=>window.scrollY)).toBe(before);
 });
