@@ -1,4 +1,4 @@
-import {useEffect,useMemo,useState} from 'react';
+import {useMemo,useState} from 'react';
 import {useLocation} from 'react-router-dom';
 import {usePageMeta} from '../hooks/usePageMeta.js';
 import BranchCard from '../components/branch/BranchCard.jsx';
