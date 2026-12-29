@@ -1,20 +1,25 @@
 # Problems and audit register
 
-| ID | Severity | Finding | Root cause | Resolution / evidence | Re-audit |
-|---|---|---|---|---|---|
-| KFC-001 | P2 | Repo slug differs from brief | kfc-uganda-web was not found in connected account | Use only matching empty repo, kfc-uganda-website; documented | Open — repo rename action unavailable |
-| KFC-002 | P2 | Licensed KFC fonts unavailable | No licensed font files supplied | DM Serif Display + Inter used as documented placeholders | Open — replace after approval |
-| KFC-003 | P2 | Approved hero footage unavailable | No real KFC footage URL supplied | Poster-first hero; video opt-in by environment variable | Open — supply footage |
-| KFC-004 | P2 | Branch address/hour/phone data incomplete | Public listing provides partial location details and conflicting count | 14 names retained with uncertain addresses flagged | Open — franchise directory required |
-| KFC-005 | P2 | Product photography incomplete | Only selected official KFC image URLs could be verified | Missing product photos are explicitly marked pending | Open — complete approved catalogue |
-| KFC-006 | P2 | Media reuse rights not confirmed | Public CDN access is not a commercial licence | Assets treated as references pending written approval | Open — obtain written permission |
-| KFC-007 | P2 | Menu data and modifiers are not live | Public menu snapshot is not POS source of truth | Prices marked reference-only; modifier deltas are demo values | Open — confirm POS/menu feed |
-| KFC-008 | P2 | Nutrition/allergen matrix absent | No verified dataset supplied | Disclosure states verified values are unavailable | Open — franchise-approved matrix |
-| KFC-009 | P2 | Delivery quoting and mapped branch pins absent | No delivery, geocoding or branch API | No false fee/ETA; links use public map search | Open — approved API and coordinates |
-| KFC-010 | P2 | Live order/payment/rewards/auth not integrated | No API contracts or sandbox credentials | Mock adapter only; no payment data stored and no order sent | Open — integrate with security review |
-| KFC-011 | P2 | Luganda content not fully translated | Locale scaffold contains only navigation terms | Switch and translation resources exist; coverage is marked partial | Open — professional translation |
-| KFC-012 | P2 | Local build/browser audit not executed | Shell could not resolve GitHub for clone/dependency installation | Check scripts, Vitest and Playwright configuration committed | Open — run checks in connected environment |
-| KFC-013 | P2 | Deployment not configured | Host/domain not selected and no deployment account details | Static Vite build and security headers included | Open — select host and connect domain |
-| KFC-014 | P1 → closed | Core layout stylesheet was not imported by the app entrypoint | Final styling file was created but the src/main.jsx import was omitted | Added ./styles/core-components.css to the entrypoint in commit 2aeb0bfdba7d57d689afe0a648fb65c6f046b642 | Closed by static source re-fetch: entrypoint contains the import; runtime visual verification remains pending |
+| ID | Severity | Finding | Resolution / evidence | Re-audit |
+|---|---|---|---|---|
+| KFC-001 | P2 | Repo slug differs from brief | Work remains in accessible repo kfc-uganda-website; brief-named kfc-uganda-web was not accessible | Open — confirm/rename repository |
+| KFC-002 | P2 | Licensed KFC fonts unavailable | DM Serif Display + Inter remain placeholders | Open — approved font files |
+| KFC-003 | P2 | Approved hero footage unavailable | Poster-first hero; optional video requires approved URL | Open — supply footage |
+| KFC-004 | P2 | Menu data and modifiers are not live | Public-reference prices and demo modifier choices disclosed | Open — franchise POS menu and modifiers |
+| KFC-005 | P2 | Product photography incomplete | Food-first product layout uses matching public photos where known; missing product photos remain explicitly pending | Open — full approved SKU image set |
+| KFC-006 | P2 | Media reuse rights not confirmed | KFC/Tictuk photo references are documented as temporary | Open — written KFC/Yum permission |
+| KFC-007 | P2 | Nutrition/allergen matrix absent | Product detail and dedicated legal notice disclose missing verified data | Open — approved ingredients/allergen/nutrition matrix |
+| KFC-008 | P2 | Live ordering, payment, rewards and authentication unavailable | Mock-only checkout; no order/payment submission | Open — approved integrations |
+| KFC-009 | P2 | Full Luganda coverage incomplete | Navigation-only locale scaffold | Open — professional translation |
+| KFC-010 | P2 | Production deployment not configured | No production host/domain selected | Open — host and domain |
+| KFC-011 | P2 | Runtime browser and performance audit pending | Playwright mobile/desktop coverage has been authored but not executed in this environment | Open — install, build, run browsers, Lighthouse and axe |
+| KFC-012 | P1 | Public branch records conflict and are incomplete | Working directory expanded to 28 public location records, including later KFC Uganda announcements and business listings; no complete-network claim is made | Open — franchise master directory, current exact store count and all entrance GPS pins |
+| KFC-013 | P1 | Locations page had no map or route finding | Added Leaflet + OSM tiles, 22 mapped markers from a 28-entry working directory, opt-in location, manual place search, mapped-branch route-time comparison and animated road trail | Browser verification pending; six directory entries remain unpinned |
+| KFC-014 | P1 | Public OSM tile and OSRM endpoints are not commercial SLA services | Documented preview-only use and provider/self-host prerequisites | Open — choose production map/routing provider |
+| KFC-015 | P2 | Exact store entrance coordinates not published for every location | Every pin has coordinate source/quality metadata and visible approximation notices | Open — franchise confirms exact coordinates |
+| KFC-016 | P2 | Live traffic and delivery quote not integrated | Driving times are estimates; no delivery fee/ETA fabricated | Open — approved traffic and delivery API |
+| KFC-017 | P1 | Mobile navigation and fixed basket could overlap | Added fixed safe-area iPhone-style mobile dock, More sheet, mobile body clearance and lifted basket bar | Automated mobile tests authored; runtime verification pending |
+| KFC-018 | P1 | Legal pages were incomplete and unknown paths fell through to Privacy | Added legal hub and eight draft policies; explicit routes and 404 page | Franchise/legal counsel review and browser verification pending |
+| KFC-019 | P2 | Product photography coverage is too thin for the full catalogue | Improved product hierarchy and card treatment; no fake food imagery created; menu page explicitly identifies itself as a curated sample | Open — approved exact-match product shots for every SKU |
 
-No P0/P1 findings are currently known to remain open from the source-level review. Runtime correctness, Lighthouse budgets and WCAG conformance are not certified until the application is installed, built and tested in a browser.
+All legal pages remain draft templates, not official KFC Uganda legal policies. No production readiness, WCAG conformance or “100% correct” claim is made before browser tests, franchise data validation, licensing and legal approval.

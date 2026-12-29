@@ -5,7 +5,15 @@ import {formatUGX,useCartStore} from '../../store/useCartStore.js';
 import {useBranchStore} from '../../store/useBranchStore.js';
 import Picture from '../media/Picture.jsx';
 import Button from '../ui/Button.jsx';
-const media={burger:kfcMedia.burger,lunchbox:kfcMedia.lunchbox,hero:kfcMedia.hero};
+const media={burger:kfcMedia.burger,lunchbox:kfcMedia.lunchbox,hero:kfcMedia.hero,bucket:kfcMedia.bucket,redBurgerCombo:kfcMedia.redBurgerCombo,loadedBurger:kfcMedia.loadedBurger};
+function ProductVisual({item}){
+ const source=item.photo?media[item.photo]:null;
+ const badge=item.tags.includes('Sharing')?'Made for sharing':item.tags.includes('Spicy')?'Bring the heat':item.tags.includes('Value')?'Everyday favourite':item.category;
+ return <div className={`product-visual ${source?'has-photo':'photo-pending-visual'}`}>
+  {source?<Picture src={source} alt={`KFC ${item.name} product reference photography`} width={760} height={600} className="product-image"/>:<div className="product-photo-pending"><span className="product-photo-kicker">KFC · {item.category}</span><span className="product-photo-title">{item.name}</span><span className="product-photo-caption">Official product photography to be supplied</span></div>}
+  <span className="product-visual-badge">{badge}</span>
+ </div>;
+}
 export default function MenuCard({item}){
  const addItem=useCartStore(state=>state.addItem);
  const branchId=useBranchStore(state=>state.selectedBranchId);
@@ -16,7 +24,13 @@ export default function MenuCard({item}){
   addItem(item);setAdded(true);window.setTimeout(()=>setAdded(false),1600);
  };
  return <article className="card menu-card">
-  {item.photo?<Picture src={media[item.photo]} alt={item.name+' KFC product photograph'} width={680} height={520} className="menu-image"/>:<div className="photo-pending" role="img" aria-label="KFC product photography pending brand supply"><span>Product photo</span><small>Awaiting approved KFC image</small></div>}
-  <div className="card-body"><div className="cluster">{item.tags.map(tag=><span className="tag" key={tag}>{tag}</span>)}</div><h3>{item.name}</h3><p className="muted">{item.description}</p><p className="price">{formatUGX(item.price)}</p><small className="muted">Public reference price · confirm before launch</small><div className="menu-card-actions"><Button size="small" onClick={add}>{added?'Added ✓':branchId?'Add to basket':'Choose branch first'}</Button><Link to={`/menu/${item.slug}`}>Customise</Link></div><span className="sr-only" aria-live="polite">{added?item.name+' added to basket':''}</span></div>
+  <Link className="product-visual-link" to={`/menu/${item.slug}`} aria-label={`View ${item.name}`}><ProductVisual item={item}/></Link>
+  <div className="card-body product-card-body">
+   <div className="product-card-heading"><div className="cluster">{item.tags.map(tag=><span className="tag" key={tag}>{tag}</span>)}</div><span className="product-category">{item.category}</span></div>
+   <h3><Link className="product-title-link" to={`/menu/${item.slug}`}>{item.name}</Link></h3>
+   <p className="product-description">{item.description}</p>
+   <div className="product-card-bottom"><p className="price">{formatUGX(item.price)}</p><div className="menu-card-actions"><Link className="product-customise-link" to={`/menu/${item.slug}`}>Customise <span aria-hidden="true">↗</span></Link><Button size="small" onClick={add}>{added?'Added ✓':branchId?'Add':'Choose branch'}</Button></div></div>
+   <span className="sr-only" aria-live="polite">{added?item.name+' added to basket':''}</span>
+  </div>
  </article>;
 }
