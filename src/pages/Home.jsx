@@ -24,6 +24,6 @@ export default function Home(){
    <div className="hero-side-note" aria-hidden="true"><span>THE COLONEL’S RECIPE</span><span>MADE FOR SHARING</span></div>
   </section>
   <div className="home-trust-strip container"><span className="home-trust-strip__lead">KFC Uganda <span aria-hidden="true">/</span> Since 2013</span><span>Good food brings people together. Find your favourite, then choose your branch.</span></div>
-  <OfferCarousel/><MenuRail/><StoryStrip/><BranchPrompt/><AppHandoff/>
+  <OfferCarousel/><MenuRail/><BranchPrompt/><StoryStrip/><AppHandoff/>
  </>;
 }

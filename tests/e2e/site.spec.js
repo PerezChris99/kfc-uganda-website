@@ -39,13 +39,13 @@ const publicRoutes=[
 
 test('home page presents a premium menu-led experience below the hero',async({page})=>{
  await page.goto('/');
- await expect(page.getByRole('heading',{name:/Original Recipe\\.\\s*Uganda’s table\\./i})).toBeVisible();
+ await expect(page.getByRole('heading',{name:/Original Recipe\.\s*Uganda’s table\./i})).toBeVisible();
  await expect(page.getByRole('heading',{name:/Good things are worth gathering for/i})).toBeVisible();
  const features=page.locator('.home-feature-card');
  await expect(features).toHaveCount(3);
  for(const product of ['Kentucky Bucket','Colonel Burger','Zinger Burger']) await expect(features.filter({hasText:product})).toHaveCount(1);
  const bucket=features.filter({hasText:'Kentucky Bucket'});
- await expect(bucket.locator('img')).toHaveAttribute('src',/cdn\\.sanity\\.io/);
+ await expect(bucket.locator('img')).toHaveAttribute('src',/cdn\.sanity\.io/);
  await bucket.click();
  await expect(page.getByRole('heading',{name:'Kentucky Bucket'})).toBeVisible();
  await expect(page.getByRole('button',{name:/Choose a branch first/i})).toBeVisible();
