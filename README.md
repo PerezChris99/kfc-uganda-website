@@ -1,61 +1,72 @@
-# KFC Uganda — Website Rebuild
+# KFC Uganda — Independent Website Concept
 
-**Original Recipe. Uganda’s table.**
+**The Colonel’s recipe. Uganda’s table.**
 
-A proprietary franchise-pitch website concept for KFC Uganda. React 18 + JSX, Vite, hand-written CSS, official KFC brand-library logo assets, archival and contemporary photo references, and a mock ordering adapter.
+An independent franchise-pitch concept built with React 18, JSX, Vite and hand-written CSS. It is not an official KFC Uganda website and is not connected to KFC ordering, account, delivery, rewards or payment systems.
 
-> Demo only. This is not KFC Uganda’s live ordering website. The basket and confirmation are simulations. No order is transmitted and no payment is processed.
+> **Concept only.** No order is transmitted, no payment is processed, and the menu prices are public references rather than live branch quotations. KFC trademarks, logos and photography remain the property of their respective rights holders. Franchise and asset approval is required before commercial use.
 
 ## Routes
 
 | Route | Purpose |
 |---|---|
-| / | Dark editorial home, poster-first hero, featured meals, menu discovery, story and branch prompt |
-| /menu | Searchable menu with categories, filters and product cards |
-| /menu/:slug | Product presentation, branch-menu availability notice and nutrition/allergen disclosure |
-| /offers | Featured meal choices and public reference prices |
-| /locations | Public working branch directory, OpenStreetMap map, opt-in location and nearest-mapped-branch route |
-| /story | Sourced editorial story: Colonel Sanders, the 11 herbs and spices, the first franchise and KFC in Uganda |
-| /checkout | Branch-first delivery/pickup and demo payment steps |
-| /account | Transparent rewards concept; no live Uganda programme or points are assumed |
-| /legal | Complete legal and customer-policy hub |
-| /privacy, /terms, /cookies | Core site policies |
-| /delivery, /refunds, /allergens | Delivery, cancellation/refund, ingredient and nutrition notices |
-| /accessibility, /legal-notice | Accessibility and brand/legal notice |
+| `/` | Dark editorial home, responsive poster-first food slideshow, menu references and story discovery |
+| `/menu` | Compact menu grid using only products with a matching photo in the current asset manifest |
+| `/menu/:slug` | Product detail for photo-backed items; unsupported image entries are withheld |
+| `/offers` | Three evergreen menu-reference highlights; no unsourced or expiring discounts |
+| `/locations` | 28-record public working directory, 22 mapped pins, opt-in nearest-branch comparison and directions |
+| `/story` | Sourced Colonel Sanders, franchise and KFC Uganda story |
+| `/checkout` | Branch-first demonstration flow; no live order or payment submission |
+| `/account` | Non-live rewards concept with illustrative tiers and FAQs; no live Uganda programme assumptions |
+| `/legal`, `/privacy`, `/terms`, `/cookies` | Draft legal/customer-policy pages |
+| `/delivery`, `/refunds`, `/allergens` | Draft delivery, refund, nutrition and allergen notices |
+| `/accessibility`, `/legal-notice` | Accessibility and trademark/media-rights notice |
+| `/lg/*` | Luganda route scaffold; professional full-page translation and native review are not complete |
+| `/rewards` | Legacy path redirects to `/account` |
 
-## Mobile-first experience
+## Brand and design
 
-On small screens, a fixed, safe-area-aware iPhone-inspired KFC dock exposes Home, Menu, Offers, Find us and More. More opens an accessible native bottom sheet for account/rewards, the brand story and the legal hub. The basket action is lifted above the dock to avoid overlap. Desktop navigation remains in the header.
+The header/footer use the exact primary KFC Colonel-and-stripes asset and separate KFC wordmark from KFC Global's official Brand Assets page. The dark theme makes the official wordmark white while keeping the red-striped Colonel mark on a light field for contrast. The standard wordmark remains red on light surfaces. The legacy 1978 logo appears only in the historical story chapter.
 
-The visual system uses KFC red `#E4002B`, off-black `#0A0A0A`, charcoal `#111111` and off-white `#FAFAFA`. The official KFC portrait and wordmark lockup anchors the header and footer. Barlow Condensed and Source Sans 3 are temporary display/body faces because licensed Kentucky Fried Serif and Sans files were not supplied. The hero is poster-first; an approved muted MP4 can be enabled later, but no unapproved video is fetched. The menu is a compact responsive grid with 18 curated reference items, UGX figures and no invented modifiers.
+The main palette is KFC Red `#E4002B`, off-black `#0A0A0A`, charcoal `#111111` and off-white `#FAFAFA`. Barlow Condensed + Source Sans 3 are temporary substitutes because licensed Kentucky Fried Serif/Sans files were not supplied. The site includes System / Light / Dark theme choices; the visual result still requires full browser QA in both themes.
 
-## Architecture
+## Home, menu and imagery
 
-```mermaid
-flowchart LR
-  ROUTER[React Router 6] --> PAGES[Lazy-loaded pages]
-  PAGES --> COMPONENTS[Reusable components]
-  COMPONENTS --> CSS[Hand-written CSS and tokens]
-  PAGES --> STORE[Zustand: cart, branch, locale]
-  PAGES --> I18N[i18next: English/Luganda scaffold]
-  PAGES --> ADAPTER[Ordering adapter]
-  ADAPTER --> MOCK[Mock API]
-  ADAPTER -. future approved integration .-> KFC[Live KFC service]
-  LOCATIONS[Branch finder] --> OSM[OpenStreetMap]
-  LOCATIONS --> OSRM[OSRM routing preview]
-```
+The home hero uses four distinct images from KFC Global's current media library, with responsive AVIF/WebP source sets, a high-priority first image, timed crossfade, pause control, visibility pause and reduced-motion / Save-Data / low-memory fallback. No unapproved video is requested.
 
-## Stack
+The data catalogue currently contains 23 records. Four currently have a matching image in the local manifest and appear in the photo-led menu: Colonel Burger (USh 20,000), Colonel Burger Meal (USh 27,000), Chicken Lunch Box (USh 37,000) and Bucket for Everyone (USh 89,000). Lunchbox 2pc (USh 26,000) remains a distinct record. Products without a matching image are withheld from the visual grid, not replaced with unrelated food or placeholder cards. Other supplied price references are recorded separately; unknown prices are null rather than guessed.
 
-React 18 + JSX, Vite, React Router 6, Leaflet/OpenStreetMap, hand-written CSS, Zustand, i18next, Vitest, React Testing Library, Playwright, ESLint and Stylelint. No TypeScript, Tailwind, Redux, UI framework, CSS-in-JS or CI workflows.
+The offers page contains three evergreen menu highlights, not live promotions. No false discount, countdown, scarcity or active campaign is shown. Six to eight promotional cards will require current KFC Uganda/official-app/approved delivery partner sources, dates and terms.
+
+The story retains the verified historical dates: Colonel Sanders was born in 1890; KFC's first franchise opened in 1952 near Salt Lake City; Uganda's first restaurant opened on 10 December 2013 at Village Mall, Bugolobi, through Kuku Foods East Africa. The 28-branch figure is attributed to reporting on 6 November 2026, not presented as a live official count. The current global scale figure in the page is dated to Yum! Brands' Q3 2026 report.
+
+## Locations
+
+The working public directory contains 28 records; 22 have coordinates suitable for map display and six do not yet have pins. Some mapped points are approximate host-premises/area locations, not verified storefront entrances. Nearest-branch routing compares the 22 mapped pins only. The exact franchise master directory, current branch count and all entrance coordinates require KFC Uganda confirmation.
+
+Map interaction is built with Leaflet and OpenStreetMap; place search uses public Nominatim and route estimates use public OSRM. These endpoints are preview integrations, not a production SLA. The branch directory remains available if the map service is unavailable.
+
+## Theme, accessibility and localisation
+
+The appearance control has System / Light / Dark modes, localStorage persistence, cross-tab sync and a pre-paint preference script. Main surfaces use semantic theme variables and map tiles adapt for dark appearance. This is an implementation, not a WCAG certification: contrast measurement, keyboard/focus review, mobile screen-reader testing and modal/map testing remain outstanding.
+
+The English/Luganda route structure is page-aware and persists the selected locale. Only a small navigation dictionary is present. Body copy, forms, metadata, accessibility strings and product descriptions are not fully translated. **Do not treat the Luganda routes as launch-ready** until a professional translator and native speaker review the complete string table in context.
 
 ## Netlify deployment
 
-The Netlify project [kfc-uganda-web](https://app.netlify.com/projects/kfc-uganda-web) has been created. Connect it to this repository using Netlify Git continuous deployment. Use `main` as the production branch and enable `perez` as a branch deploy for previews. The committed [`netlify.toml`](netlify.toml) defines Node.js `22.23.4`, `npm run build`, the `dist` publish directory, preview noindex settings, and the React Router single-page-app fallback. The existing `public/_headers` file carries the static security headers and CSP.
+Netlify project: [kfc-uganda-web](https://app.netlify.com/projects/kfc-uganda-web)
 
-The first Netlify deployment is pending until the repository is connected in the Netlify dashboard. Keep indexing disabled and use the `netlify.app` hostname until an authorised production domain and franchise approvals are available. Follow [Netlify deployment](docs/netlify-deployment.md) for the one-time Git connection and branch setup.
+- Production site: [https://kfc-uganda-web.netlify.app](https://kfc-uganda-web.netlify.app)
+- Development branch: `perez`
+- Production branch: `main`
+- Current concept changes: [PR #10](https://github.com/PerezChris99/kfc-uganda-website/pull/10) (draft; not merged)
+- Deploy Preview: [https://deploy-preview-10--kfc-uganda-web.netlify.app](https://deploy-preview-10--kfc-uganda-web.netlify.app)
 
-## Local development
+The current PR preview build completed successfully on commit `a63b6df8a6f1bd2611ad2eeebd8cfb57be0b5604`. Later story/footer documentation edits may trigger a newer preview; check the PR's latest Netlify status before reviewing. The production `main` branch remains on the earlier deploy and has not been changed by PR #10.
+
+The committed `netlify.toml` sets Node.js `22.23.4`, `npm run build`, publish directory `dist`, production indexing, preview noindex and SPA routing. The `/rewards` redirect is configured to `/account`. Production indexing is enabled for the concept hostname; review the non-official-site disclaimer and brand rights before promoting or sharing the site as a KFC property.
+
+## Local development and checks
 
 ```bash
 npm install
@@ -63,30 +74,33 @@ npm run dev
 npm run check:all
 ```
 
-Copy .env.example only for approved media or integrations. Never put secrets in VITE_* variables.
+Scripts:
+- `npm run lint` — ESLint
+- `npm run lint:css` — Stylelint
+- `npm run test` — Vitest
+- `npm run build` — Vite production build and sitemap/robots metadata
+- `npm run test:e2e` — Playwright
+- `npm run check:all` — combined checks
 
-## Branch policy
-
-- main: production branch; final merge is held until visual, runtime, accessibility, data-rights and franchise-approval gates pass.
-- perez: development branch; implementation lives here.
+The Netlify preview confirms the production Vite build and static deploy complete. ESLint, Stylelint, Vitest, Playwright, axe, Lighthouse, manual device QA and Core Web Vitals have **not** been run in this execution. No passing result is implied for those checks. The repo still needs a committed package-manager lockfile before a reproducible clean install.
 
 ## Data, rights and integration status
 
-- Branch directory: a working compilation from an older KFC Uganda locator snapshot, later KFC Uganda branch announcements and public business/host-premises records. It contains 28 publicly identified records; 22 have mappable coordinates and six remain unpinned. KFC Uganda announced Jinja as its 28th store in October 2026, Monitor reported 28 branches on November 6, and KFC Uganda then announced Mbarara at Shell Buffalo in December. The present total and complete franchise directory need confirmation. Approximate pins are not exact storefront entrances.
-- The menu has 18 curated sample items, not the complete KFC Uganda catalogue. KFC's public menu taxonomy includes additional collections such as For Me, For Us, For Everyone, Twisters and KFC Voucher. Sample prices/descriptions are not a live POS feed; confirm before launch.
-- Selected KFC Uganda/Tictuk food-photo references are used. Public CDN access is not a commercial reuse licence; written brand/franchise permission is still required. Products without a verified matching approved image show a designed photo-pending state rather than an unrelated meal.
-- Licensed KFC fonts and approved kitchen footage were not supplied. Barlow Condensed + Source Sans 3 are deliberate temporary substitutes. The video component is ready but remains inactive until an approved MP4 URL is configured.
-- Mobile Money, Airtel Money, card and pickup cash are modelled only. No payment is processed.
-- Delivery fees, minimums, coverage and ETA are not available without the production quote API.
-- Rewards are a concept only: the 2026 KFC Africa launch source is South African and does not establish Uganda eligibility, tiers or terms. There is no live account, balance or sign-up. Luganda is scaffolded for navigation, not a full translation.
-- Legal pages are draft templates requiring franchise and legal approval; they are not official KFC Uganda policies.
-- OpenStreetMap tiles, public Nominatim geocoding and public OSRM routing are pitch-preview integrations. Use contracted or self-hosted providers before commercial production.
-- Static security headers and CSP are included; no server-side API or secret is present.
+- The KFC Global Brand Assets page supplies the current official primary logo and wordmark. The photo library states a limited-term licence for approved KFC brand purposes through 26 April 2029. That notice is not blanket permission for an independent third-party concept site. Obtain written KFC/Yum approval before publishing the marks or photos commercially.
+- Tictuk product imagery and TortoisePath Uganda restaurant photos also need rights confirmation. No generated or duplicate food photography has been introduced.
+- The four visible menu images are a curated subset, not the full 23-record catalogue. Obtain matching, high-resolution, branch-approved image files for every product before expanding the grid.
+- Menu prices and descriptions are public references and may not match current POS records. Confirm SKUs, meal contents, modifiers, prices, stock and branch availability with KFC Uganda.
+- No verified Uganda Rewards eligibility, earn/redemption terms, tiers or expiry rules have been supplied. Rewards remain a visual concept; no balances or points are fabricated.
+- Branch opening hours, phone numbers, exact entrance coordinates, live store count and delivery coverage need franchise verification.
+- No ordering, payment, customer account, rewards, delivery quote or analytics API is connected.
+- Draft legal pages require franchise operator details and legal counsel approval.
+- Use a contracted/self-hosted mapping and routing provider before commercial traffic.
 
-## Documentation
+## Branch policy
 
-See docs for brand, colour, layout, motion, media, accessibility, performance, SEO, security, sourced brand facts, decisions, problems and backlog. See [mobile and product thinking](docs/mobile-and-product-thinking.md) for navigation and product UX decisions, and [Netlify deployment](docs/netlify-deployment.md) for hosting setup. The fact-check sources and asset caveats are in [brand-fact-check.md](docs/brand-fact-check.md).
+- `main`: production branch; do not merge until code review, full browser/runtime/accessibility checks, data validation, asset licences, native-speaker review and legal/franchise approval pass.
+- `perez`: development branch; all PR #10 work is isolated here.
 
-## License
+## Licence
 
-Proprietary franchise pitch build. See LICENSE. KFC trademarks and media remain the property of their respective rights holders.
+Proprietary concept build. KFC trademarks, logos and media remain the property of their respective owners.
