@@ -234,7 +234,7 @@ test('locations search and map remain responsive across small phones and tablets
 
 test('branch directory and policy section headings are centred',async({page})=>{
  await page.goto('/locations/');
- for(const selector of ['.locator-intro-copy h2','.branch-directory > .section-heading h2']){
+ for(const selector of ['.locator-intro h2','.branch-directory > .section-heading h2']){
   const heading=page.locator(selector);
   await expect(heading).toBeVisible();
   await expect.poll(()=>heading.evaluate(node=>getComputedStyle(node).textAlign)).toBe('center');
