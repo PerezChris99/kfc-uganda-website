@@ -15,5 +15,6 @@
 | KFC-011 | P2 | Luganda content not fully translated | Locale scaffold contains only navigation terms | Switch and translation resources exist; coverage is marked partial | Open — professional translation |
 | KFC-012 | P2 | Local build/browser audit not executed | Shell could not resolve GitHub for clone/dependency installation | Check scripts, Vitest and Playwright configuration committed | Open — run checks in connected environment |
 | KFC-013 | P2 | Deployment not configured | Host/domain not selected and no deployment account details | Static Vite build and security headers included | Open — select host and connect domain |
+| KFC-014 | P1 → closed | Core layout stylesheet was not imported by the app entrypoint | Final styling file was created but the src/main.jsx import was omitted | Added ./styles/core-components.css to the entrypoint in commit 2aeb0bfdba7d57d689afe0a648fb65c6f046b642 | Closed by static source re-fetch: entrypoint contains the import; runtime visual verification remains pending |
 
-No P0/P1 findings are knowingly introduced by the mock implementation. Runtime correctness, Lighthouse budgets and WCAG conformance are not certified.
+No P0/P1 findings are currently known to remain open from the source-level review. Runtime correctness, Lighthouse budgets and WCAG conformance are not certified until the application is installed, built and tested in a browser.
