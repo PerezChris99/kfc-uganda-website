@@ -57,9 +57,11 @@ function card(item,index,localized=false){
  const delta=item.mealPrice!==undefined?item.mealPrice-item.price:null;
  const meal=item.mealPrice===undefined?'':'<span class="price-chip price-chip--meal"><small>Meal'+(delta>0?' +'+money(delta):'')+'</small><strong>'+(item.mealPriceRange?range(item.mealPriceRange,item.mealPrice):money(item.mealPrice))+'</strong></span>';
  const url=root+encodeURIComponent(item.slug)+'/';
- return '<article class="card menu-card"><a class="menu-card-image-link" href="'+url+'" aria-label="View '+esc(item.name)+'"><div class="menu-card-image"><img src="'+esc(item.imageUrl)+'" alt="KFC '+esc(item.name)+' product photograph" width="320" height="320" loading="'+(index<4?'eager':'lazy')+'" decoding="async" /></div></a><div class="menu-card-content"><div class="menu-card-meta"><span>'+esc(item.category)+'</span></div><h3><a href="'+url+'">'+esc(item.name)+'</a></h3>'+(item.description?'<p class="menu-card-description">'+esc(item.description)+'</p>':'')+'<div class="menu-card-prices"><span class="price-chip"><small>Only</small><strong>'+range(item.priceRange,item.price)+'</strong></span>'+meal+'</div><a class="menu-card-cta" href="'+url+'">View item <span aria-hidden="true">↗</span></a></div></article>';
+ const image=item.imageUrl
+  ?'<img src="'+esc(item.imageUrl)+'" alt="KFC '+esc(item.name)+' product photograph" width="320" height="320" loading="'+(index<4?'eager':'lazy')+'" decoding="async" />'
+  :'<div class="menu-card-image-fallback" role="img" aria-label="'+esc(item.name)+' product photograph unavailable"><span>Product photo unavailable</span></div>';
+ return '<article class="card menu-card"><a class="menu-card-image-link" href="'+url+'" aria-label="View '+esc(item.name)+'"><div class="menu-card-image">'+image+'</div></a><div class="menu-card-content"><div class="menu-card-meta"><span>'+esc(item.category)+'</span></div><h3><a href="'+url+'">'+esc(item.name)+'</a></h3>'+(item.description?'<p class="menu-card-description">'+esc(item.description)+'</p>':'')+'<div class="menu-card-prices"><span class="price-chip"><small>Only</small><strong>'+range(item.priceRange,item.price)+'</strong></span>'+meal+'</div><a class="menu-card-cta" href="'+url+'">View item <span aria-hidden="true">↗</span></a></div></article>';
 }
-
 function pageLinks(page,localized=false){
  if(total<=1)return '';
  const root=localized?'/lg/menu/':'/menu/';
@@ -94,7 +96,10 @@ function offerPage(localized=false){
 }
 function itemPage(item,localized=false){
  const path=(localized?'/lg':'')+'/menu/'+encodeURIComponent(item.slug)+'/';
- const body=header(localized)+'<main class="page-shell catalogue-page static-item-page"><p class="eyebrow">'+esc(item.category)+'</p><h1>'+esc(item.name)+'</h1><p class="catalogue-price-note">'+esc(menu.priceNotice)+'</p><div class="item-detail-grid"><img src="'+esc(item.imageUrl)+'" alt="KFC '+esc(item.name)+' product photograph" width="960" height="720" style="width:100%;aspect-ratio:4/3;object-fit:cover" /><div class="stack item-purchase-panel"><p class="eyebrow">Reference menu price</p><p class="price item-total">'+range(item.priceRange,item.price)+'</p>'+(item.mealPrice!==undefined?'<p>Meal option: '+(item.mealPriceRange?range(item.mealPriceRange,item.mealPrice):money(item.mealPrice))+'</p>':'')+(item.description?'<p>'+esc(item.description)+'</p>':'')+'<p class="muted">Confirm current availability, price and product contents with your selected branch.</p><a class="button button--secondary" href="'+(localized?'/lg/menu/':'/menu/')+'">Back to menu</a></div></div></main>'+footer;
+ const image=item.imageUrl
+  ?'<img src="'+esc(item.imageUrl)+'" alt="KFC '+esc(item.name)+' product photograph" width="960" height="720" style="width:100%;aspect-ratio:4/3;object-fit:cover" />'
+  :'<div class="menu-card-image-fallback" role="img" aria-label="'+esc(item.name)+' product photograph unavailable"><span>Product photo unavailable</span></div>';
+ const body=header(localized)+'<main class="page-shell catalogue-page static-item-page"><p class="eyebrow">'+esc(item.category)+'</p><h1>'+esc(item.name)+'</h1><p class="catalogue-price-note">'+esc(menu.priceNotice)+'</p><div class="item-detail-grid">'+image+'<div class="stack item-purchase-panel"><p class="eyebrow">Reference menu price</p><p class="price item-total">'+range(item.priceRange,item.price)+'</p>'+(item.mealPrice!==undefined?'<p>Meal option: '+(item.mealPriceRange?range(item.mealPriceRange,item.mealPrice):money(item.mealPrice))+'</p>':'')+(item.description?'<p>'+esc(item.description)+'</p>':'')+'<p class="muted">Confirm current availability, price and product contents with your selected branch.</p><a class="button button--secondary" href="'+(localized?'/lg/menu/':'/menu/')+'">Back to menu</a></div></div></main>'+footer;
  return {path,html:documentPage(path,item.name+' — KFC Uganda','KFC Uganda menu reference for '+item.name+'.',body)};
 }
 const generated=[];
