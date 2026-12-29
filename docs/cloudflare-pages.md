@@ -14,7 +14,7 @@ Use **Cloudflare Pages with Git integration**. Choose Git integration up front; 
 | Root directory | `/` (repository root) |
 | Build command | `npm run build` |
 | Build output directory | `dist` |
-| Node.js | `22.23.4` (pinned in `.node-version`) |
+| Node.js | `22.23.4` (pinned in `.node-version` and `.nvmrc`) |
 
 If Cloudflare reports that the project name is unavailable, choose another unique Pages project name and update the `name` in `wrangler.jsonc` and the fallback URL in `vite.config.js` / `scripts/generate-pages-metadata.mjs`.
 
