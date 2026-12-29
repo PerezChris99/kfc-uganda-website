@@ -8,7 +8,7 @@ export default function MenuCard({item,priority=false}){
  if(!item.imageUrl||failed)return null;
  const base=item.priceRange&&item.priceRange[0]!==item.priceRange[1]?money(item.priceRange[0])+'–'+money(item.priceRange[1]):money(item.price);
  const meal=item.mealPrice!==undefined?money(item.mealPrice):null;
- const delta=item.mealPrice!==undefined?item.mealPrice-item.price:null;
+ const delta=item.mealPrice!==undefined?(item.mealPriceRange&&item.priceRange?item.mealPriceRange[0]-item.priceRange[0]:item.mealPrice-item.price):null;
  const mealText=item.mealPriceRange?money(item.mealPriceRange[0])+'–'+money(item.mealPriceRange[1]):meal;
  const root=location.pathname.startsWith('/lg')?'/lg':'';
  return <article className="card menu-card">

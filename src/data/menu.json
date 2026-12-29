@@ -121,7 +121,6 @@
       "aliases": [
         "Hot Wings Bucket"
       ],
-      "description": "20 Zinger wings, family chips and a 2L soda.",
       "alternativePriceSources": [
         {
           "source": {
@@ -263,7 +262,7 @@
         "retrievedAt": "2026-12-29",
         "status": "merchant_marketplace_listing"
       },
-      "description": "9 pieces of chicken, three 5-inch buns, family chips and a 2L soda.",
+      "description": "9 pieces of chicken, three buns, family chips and a 2L soda.",
       "imageUrl": "https://glovo.dhmedia.io/image/menus-glovo/products/7cb1ec9b9926c2da305d5abb40b0d685d1ef8d28675689b41340cf3ba5fc9915?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
       "imageSource": {
         "name": "Glovo merchant product image",
@@ -285,7 +284,7 @@
         "retrievedAt": "2026-12-29",
         "status": "merchant_marketplace_listing"
       },
-      "description": "15 pieces of chicken, four 4-inch buns, family chips and a 2L soda.",
+      "description": "15 pieces of chicken, four buns, family chips and a 2L soda.",
       "imageUrl": "https://glovo.dhmedia.io/image/menus-glovo/products/016b1ff5aa20c88e255aa64d62e86834ca795fea90aa5562f605f6046640341c?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
       "imageSource": {
         "name": "Glovo merchant product image",
@@ -696,7 +695,6 @@
         "retrievedAt": "2026-12-29",
         "status": "merchant_marketplace_listing"
       },
-      "description": "A six-piece chicken offering with two large chips, two spicy rice portions and a 1.5L soda.",
       "imageUrl": "https://glovo.dhmedia.io/image/menus-glovo/products/5e86212ec71cf831304e7072d64208e9719487fd905e05e2019af6cee01a2b76?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
       "imageSource": {
         "name": "Glovo merchant product image",
@@ -901,7 +899,6 @@
         "status": "merchant_marketplace_listing"
       },
       "mealPrice": 42000,
-      "description": "A larger KFC burger listed with a standalone and meal option.",
       "imageUrl": "https://glovo.dhmedia.io/image/menus-glovo/products/a9838d1ebdd73ed4ec6299139ab20efe63cd734daed7c24ab53f85a1b85e439c?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
       "imageSource": {
         "name": "Glovo merchant product image",
@@ -1235,34 +1232,7 @@
             "status": "third_party_branch_reference"
           },
           "price": 17500
-        }
-      ],
-      "imageUrl": "https://glovo.dhmedia.io/image/menus-glovo/products/a82bdbef576503c20e8c9d72bdda0600ca41bbc6e5a8227c9d95832eaa6b0ece?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
-      "imageSource": {
-        "name": "Glovo merchant product image",
-        "url": "https://glovo.dhmedia.io/image/menus-glovo/products/a82bdbef576503c20e8c9d72bdda0600ca41bbc6e5a8227c9d95832eaa6b0ece?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
-        "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
-        "retrievedAt": "2026-12-29",
-        "status": "marketplace_product_image"
-      }
-    },
-    {
-      "slug": "streetwise-2-large-with-drink",
-      "name": "Streetwise 2 Large with Drink",
-      "category": "Streetwise",
-      "price": 22000,
-      "currency": "UGX",
-      "source": {
-        "name": "KFC Uganda on Glovo (Kampala)",
-        "url": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
-        "retrievedAt": "2026-12-29",
-        "status": "merchant_marketplace_listing"
-      },
-      "priceRange": [
-        19500,
-        22000
-      ],
-      "alternativePriceSources": [
+        },
         {
           "source": {
             "name": "VibenCare — KFC Victoria Mall menu",
@@ -1273,14 +1243,19 @@
           "price": 19500
         }
       ],
-      "imageUrl": "https://glovo.dhmedia.io/image/menus-glovo/products/bd8a5005704f3bdb7a66950ca7b6d662a40c590907e2ad8805b1285bfb94214d?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+      "imageUrl": "https://glovo.dhmedia.io/image/menus-glovo/products/a82bdbef576503c20e8c9d72bdda0600ca41bbc6e5a8227c9d95832eaa6b0ece?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
       "imageSource": {
         "name": "Glovo merchant product image",
-        "url": "https://glovo.dhmedia.io/image/menus-glovo/products/bd8a5005704f3bdb7a66950ca7b6d662a40c590907e2ad8805b1285bfb94214d?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+        "url": "https://glovo.dhmedia.io/image/menus-glovo/products/a82bdbef576503c20e8c9d72bdda0600ca41bbc6e5a8227c9d95832eaa6b0ece?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
         "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
         "retrievedAt": "2026-12-29",
         "status": "marketplace_product_image"
-      }
+      },
+      "mealPrice": 22000,
+      "mealPriceRange": [
+        19500,
+        22000
+      ]
     },
     {
       "slug": "streetwise-2-spicy-rice",
@@ -1302,21 +1277,6 @@
         "retrievedAt": "2026-12-29",
         "status": "marketplace_product_image"
       }
-    },
-    {
-      "slug": "streetwise-2-with-drink",
-      "name": "Streetwise 2 with Drink",
-      "category": "Streetwise",
-      "price": 17000,
-      "currency": "UGX",
-      "source": {
-        "name": "VibenCare — KFC Victoria Mall menu",
-        "url": "https://vibencare.com/explore/uganda-places/kfc-victoria-mall-entebbe-wakiso",
-        "retrievedAt": "2026-12-29",
-        "status": "third_party_branch_reference"
-      },
-      "imageUrl": null,
-      "imageStatus": "No distinct verified product image located in the reviewed sources; withheld from the photo grid."
     },
     {
       "slug": "streetwise-3",
@@ -1343,34 +1303,7 @@
             "status": "third_party_branch_reference"
           },
           "price": 21000
-        }
-      ],
-      "imageUrl": "https://glovo.dhmedia.io/image/menus-glovo/products/c9d3aa80a7be1b73af6316bb51d2c437551988d42e122333cf9454b5db251b5a?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
-      "imageSource": {
-        "name": "Glovo merchant product image",
-        "url": "https://glovo.dhmedia.io/image/menus-glovo/products/c9d3aa80a7be1b73af6316bb51d2c437551988d42e122333cf9454b5db251b5a?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
-        "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
-        "retrievedAt": "2026-12-29",
-        "status": "marketplace_product_image"
-      }
-    },
-    {
-      "slug": "streetwise-3-with-soda",
-      "name": "Streetwise 3 + Soda",
-      "category": "Streetwise",
-      "price": 26500,
-      "currency": "UGX",
-      "source": {
-        "name": "KFC Uganda on Glovo (Kampala)",
-        "url": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
-        "retrievedAt": "2026-12-29",
-        "status": "merchant_marketplace_listing"
-      },
-      "priceRange": [
-        23000,
-        26500
-      ],
-      "alternativePriceSources": [
+        },
         {
           "source": {
             "name": "VibenCare — KFC Victoria Mall menu",
@@ -1381,14 +1314,19 @@
           "price": 23000
         }
       ],
-      "imageUrl": "https://glovo.dhmedia.io/image/menus-glovo/products/e8901a937873f1956b22a5d9e54cf4a348fc7f8f0962617b7166f1558787aa28?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+      "imageUrl": "https://glovo.dhmedia.io/image/menus-glovo/products/c9d3aa80a7be1b73af6316bb51d2c437551988d42e122333cf9454b5db251b5a?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
       "imageSource": {
         "name": "Glovo merchant product image",
-        "url": "https://glovo.dhmedia.io/image/menus-glovo/products/e8901a937873f1956b22a5d9e54cf4a348fc7f8f0962617b7166f1558787aa28?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+        "url": "https://glovo.dhmedia.io/image/menus-glovo/products/c9d3aa80a7be1b73af6316bb51d2c437551988d42e122333cf9454b5db251b5a?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
         "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
         "retrievedAt": "2026-12-29",
         "status": "marketplace_product_image"
-      }
+      },
+      "mealPrice": 26500,
+      "mealPriceRange": [
+        23000,
+        26500
+      ]
     },
     {
       "slug": "streetwise-3-large",
@@ -1415,34 +1353,7 @@
             "status": "third_party_branch_reference"
           },
           "price": 23500
-        }
-      ],
-      "imageUrl": "https://glovo.dhmedia.io/image/menus-glovo/products/0392d25187e0fd36940d859638db7e2130a10452cea0e0633b0001c93900b27b?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
-      "imageSource": {
-        "name": "Glovo merchant product image",
-        "url": "https://glovo.dhmedia.io/image/menus-glovo/products/0392d25187e0fd36940d859638db7e2130a10452cea0e0633b0001c93900b27b?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
-        "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
-        "retrievedAt": "2026-12-29",
-        "status": "marketplace_product_image"
-      }
-    },
-    {
-      "slug": "streetwise-3-large-meal-drink",
-      "name": "Streetwise 3 Large Meal + Drink",
-      "category": "Streetwise",
-      "price": 29000,
-      "currency": "UGX",
-      "source": {
-        "name": "KFC Uganda on Glovo (Kampala)",
-        "url": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
-        "retrievedAt": "2026-12-29",
-        "status": "merchant_marketplace_listing"
-      },
-      "priceRange": [
-        25500,
-        29000
-      ],
-      "alternativePriceSources": [
+        },
         {
           "source": {
             "name": "VibenCare — KFC Victoria Mall menu",
@@ -1453,14 +1364,19 @@
           "price": 25500
         }
       ],
-      "imageUrl": "https://glovo.dhmedia.io/image/menus-glovo/products/194424517474d7c76e0c2a281be6090e9486c522b607f3a653c5616234d13ecb?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+      "imageUrl": "https://glovo.dhmedia.io/image/menus-glovo/products/0392d25187e0fd36940d859638db7e2130a10452cea0e0633b0001c93900b27b?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
       "imageSource": {
         "name": "Glovo merchant product image",
-        "url": "https://glovo.dhmedia.io/image/menus-glovo/products/194424517474d7c76e0c2a281be6090e9486c522b607f3a653c5616234d13ecb?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+        "url": "https://glovo.dhmedia.io/image/menus-glovo/products/0392d25187e0fd36940d859638db7e2130a10452cea0e0633b0001c93900b27b?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
         "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
         "retrievedAt": "2026-12-29",
         "status": "marketplace_product_image"
-      }
+      },
+      "mealPrice": 29000,
+      "mealPriceRange": [
+        25500,
+        29000
+      ]
     },
     {
       "slug": "streetwise-3-crunch",
@@ -1484,21 +1400,6 @@
       }
     },
     {
-      "slug": "streetwise-3-with-drink",
-      "name": "Streetwise 3 with Drink",
-      "category": "Streetwise",
-      "price": 23000,
-      "currency": "UGX",
-      "source": {
-        "name": "VibenCare — KFC Victoria Mall menu",
-        "url": "https://vibencare.com/explore/uganda-places/kfc-victoria-mall-entebbe-wakiso",
-        "retrievedAt": "2026-12-29",
-        "status": "third_party_branch_reference"
-      },
-      "imageUrl": null,
-      "imageStatus": "No distinct verified product image located in the reviewed sources; withheld from the photo grid."
-    },
-    {
       "slug": "streetwise-5pc",
       "name": "Streetwise 5pc",
       "category": "Streetwise",
@@ -1511,28 +1412,8 @@
         "status": "third_party_reference"
       },
       "imageUrl": null,
-      "imageStatus": "No distinct verified product image located in the reviewed sources; withheld from the photo grid."
-    },
-    {
-      "slug": "streetwise-5-meal",
-      "name": "Streetwise 5 Meal",
-      "category": "Streetwise",
-      "price": 43000,
-      "currency": "UGX",
-      "source": {
-        "name": "KFC Uganda on Glovo (Kampala)",
-        "url": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
-        "retrievedAt": "2026-12-29",
-        "status": "merchant_marketplace_listing"
-      },
-      "imageUrl": "https://glovo.dhmedia.io/image/menus-glovo/products/de014003fa66c383449a9700d6a13054b9b271a3d5e2f0bde69b1ee197cb69c4?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
-      "imageSource": {
-        "name": "Glovo merchant product image",
-        "url": "https://glovo.dhmedia.io/image/menus-glovo/products/de014003fa66c383449a9700d6a13054b9b271a3d5e2f0bde69b1ee197cb69c4?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
-        "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
-        "retrievedAt": "2026-12-29",
-        "status": "marketplace_product_image"
-      }
+      "imageStatus": "No distinct verified product image located in the reviewed sources; withheld from the photo grid.",
+      "mealPrice": 43000
     },
     {
       "slug": "streetwise-5-large",
@@ -1553,28 +1434,19 @@
         "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
         "retrievedAt": "2026-12-29",
         "status": "marketplace_product_image"
-      }
-    },
-    {
-      "slug": "streetwise-5-large-meal",
-      "name": "Streetwise 5 Large Meal",
-      "category": "Streetwise",
-      "price": 50000,
-      "currency": "UGX",
-      "source": {
-        "name": "KFC Uganda on Glovo (Kampala)",
-        "url": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
-        "retrievedAt": "2026-12-29",
-        "status": "merchant_marketplace_listing"
       },
-      "imageUrl": "https://glovo.dhmedia.io/image/menus-glovo/products/d723c5b4121a8622a52ae4d867f6aa0894fe265e156a4fe8d07976403b6dccfd?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
-      "imageSource": {
-        "name": "Glovo merchant product image",
-        "url": "https://glovo.dhmedia.io/image/menus-glovo/products/d723c5b4121a8622a52ae4d867f6aa0894fe265e156a4fe8d07976403b6dccfd?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
-        "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
-        "retrievedAt": "2026-12-29",
-        "status": "marketplace_product_image"
-      }
+      "mealPrice": 50000,
+      "alternativePriceSources": [
+        {
+          "source": {
+            "name": "VibenCare — KFC Victoria Mall menu",
+            "url": "https://vibencare.com/explore/uganda-places/kfc-victoria-mall-entebbe-wakiso",
+            "retrievedAt": "2026-12-29",
+            "status": "third_party_branch_reference"
+          },
+          "price": 50000
+        }
+      ]
     },
     {
       "slug": "streetwise-7",
