@@ -18,7 +18,11 @@ import './styles/utilities.css';
 import './styles/menu-experience.css';
 import './styles/brand-refresh.css';
 import './styles/theme-system.css';
-createRoot(document.getElementById('root')).render(<React.StrictMode><BrowserRouter><App/></BrowserRouter></React.StrictMode>);
-import './styles/brand-refresh.css';
-import './styles/theme-system.css';
-import './styles/menu-experience.css';
+
+createRoot(document.getElementById('root')).render(
+ <React.StrictMode>
+  <BrowserRouter>
+   <App/>
+  </BrowserRouter>
+ </React.StrictMode>
+);
