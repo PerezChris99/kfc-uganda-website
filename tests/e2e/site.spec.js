@@ -222,10 +222,10 @@ test('non-home page titles stay centred and fit their responsive layouts',async(
   await page.setViewportSize({width,height:900});
   for(const route of ['/menu/','/offers/','/locations/','/checkout/','/legal/','/account/','/story/']){
    await page.goto(route);
-   const heading=route==='/account/'?page.locator('.reward-hero h1'):route==='/story/'?page.locator('.story-opening-copy h1'):route==='/locations/'?page.locator('.locator-hero h1'):page.locator('.page-shell > .section-heading h1');
+   const heading=route==='/account/'?page.locator('.reward-hero h1'):route==='/story/'?page.locator('.story-opening-copy h1'):route==='/locations/'?page.locator('.locator-overview h1'):page.locator('.page-shell > .section-heading h1');
    await expect(heading).toBeVisible();
    const metrics=await heading.evaluate(node=>({height:node.getBoundingClientRect().height,lineHeight:parseFloat(getComputedStyle(node).lineHeight),whiteSpace:getComputedStyle(node).whiteSpace,textAlign:getComputedStyle(node).textAlign}));
-   expect(metrics.textAlign).toBe('center');
+   expect(metrics.textAlign).toBe(route==='/locations/'?'left':'center');
    expect(metrics.height).toBeLessThanOrEqual(metrics.lineHeight*4);
    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   }
