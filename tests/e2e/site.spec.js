@@ -192,6 +192,19 @@ test('non-home page titles and subtitles are centred and remain on one line',asy
  }
 });
 
+test('branch directory and policy section headings are centred',async({page})=>{
+ await page.goto('/locations/');
+ for(const selector of ['.locator-intro-copy h2','.branch-directory > .section-heading h2']){
+  const heading=page.locator(selector);
+  await expect(heading).toBeVisible();
+  await expect.poll(()=>heading.evaluate(node=>getComputedStyle(node).textAlign)).toBe('center');
+ }
+ await page.goto('/privacy/');
+ const policyHeading=page.locator('.legal-copy > section > h2').first();
+ await expect(policyHeading).toBeVisible();
+ await expect.poll(()=>policyHeading.evaluate(node=>getComputedStyle(node).textAlign)).toBe('center');
+});
+
 test('Rewards introduction is compact and the Corbin origin section follows the opening closely',async({page})=>{
  await page.setViewportSize({width:390,height:844});
  await page.goto('/account/');
