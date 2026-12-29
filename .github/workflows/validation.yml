@@ -43,6 +43,9 @@ jobs:
       - name: Production build
         run: npm run build
 
+      - name: Enforce compressed frontend performance budgets
+        run: node scripts/verify-performance-budget.mjs
+
       - name: Verify static no-JavaScript catalogue output
         run: node scripts/verify-static-catalogue.mjs
 
