@@ -38,8 +38,8 @@
   .mobile-more-links a,
   .dialog
 ) {
-  border-radius: 2px !important;
-  box-shadow: none !important;
+  border-radius: 2px;
+  box-shadow: none;
 }
 
 :is(
@@ -104,7 +104,7 @@
   .mobile-more-close,
   .chicken-top
 ) {
-  border-radius: 2px !important;
+  border-radius: 2px;
 }
 
 :is(
@@ -119,19 +119,19 @@
   .mobile-more-sheet,
   .dialog
 ) {
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 
 .reward-tier[data-level="middle"],
 .reward-tier[data-level="top"] {
-  border-color: var(--border-subtle) !important;
-  border-top-color: var(--border-subtle) !important;
+  border-color: var(--border-subtle);
+  border-top-color: var(--border-subtle);
   background: var(--surface-raised);
 }
 
 :is(.payment-option[aria-pressed="true"], .filter-pill[aria-current], .filter-pill[aria-pressed="true"]) {
-  border-color: var(--border-subtle) !important;
+  border-color: var(--border-subtle);
 }
 
 .site-header,
@@ -139,9 +139,9 @@
 .mobile-more-sheet,
 .mobile-more-links a,
 .menu-toolbar {
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
-  box-shadow: none !important;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
 }
 
 :is(.site-header, .mobile-dock, .mobile-more-sheet, .menu-toolbar) {
@@ -156,7 +156,7 @@
   .product-visual .product-image,
   .offer-visual .offer-photo
 ) {
-  animation: none !important;
+  animation: none;
   opacity: 1;
   transform: none;
 }
@@ -168,7 +168,7 @@
 .kfc-snake-route,
 .kfc-map-pin.is-selected::before,
 .map-status-dot.is-loading {
-  animation: none !important;
+  animation: none;
 }
 
 /* Locations: compact two-column introduction, then a tall map and directory. */
@@ -179,7 +179,7 @@
   width: calc(100% - clamp(24px, 3vw, 64px));
   max-width: none;
   margin-inline: auto;
-  padding: 14px 0 24px !important;
+  padding: 14px 0 24px;
 }
 
 .locations-page .locator-overview {
@@ -702,8 +702,8 @@
   .locations-page {
     width: calc(100% - 24px);
     gap: 14px;
-    padding-top: 10px !important;
-    padding-bottom: 20px !important;
+    padding-top: 10px;
+    padding-bottom: 20px;
   }
 
   .locations-page .locator-overview {
@@ -768,21 +768,6 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .hero-slideshow__slide--active,
-  .hero-slideshow__slide--previous {
-    animation: none !important;
-  }
-
-  .hero-slideshow--static .hero-slideshow__slide--active img,
-  .menu-card .product-image,
-  .offer-photo {
-    animation: none !important;
-    transform: none !important;
-    transition: none !important;
-  }
-}
-
 /* Bring the remaining catalogue, detail and notice panels into the same system. */
 :is(
   .menu-toolbar,
@@ -803,8 +788,8 @@
   .payment-mark,
   .menu-search-control
 ) {
-  border-radius: 2px !important;
-  box-shadow: none !important;
+  border-radius: 2px;
+  box-shadow: none;
 }
 
 :is(
