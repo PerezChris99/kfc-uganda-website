@@ -2,12 +2,6 @@ import {useEffect,useRef,useState} from 'react';
 import {useReducedMotion} from '../../hooks/useReducedMotion.js';
 import Picture from './Picture.jsx';
 
-function lowBandwidthDevice(){
- if(typeof navigator==='undefined')return false;
- const connection=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
- return Boolean(connection?.saveData)||['slow-2g','2g','3g'].includes(connection?.effectiveType)||(typeof navigator.deviceMemory==='number'&&navigator.deviceMemory<=4);
-}
-
 function decode(src){
  return new Promise(resolve=>{
   if(!src||typeof Image==='undefined'){resolve();return;}
@@ -39,7 +33,6 @@ export default function HeroSlideshow({slides,interval=5000}){
  const [inView,setInView]=useState(true);
  const [tabVisible,setTabVisible]=useState(()=>typeof document==='undefined'||!document.hidden);
  const reduced=useReducedMotion();
- const skipPrefetch=lowBandwidthDevice();
  const canAdvance=!reduced&&inView&&tabVisible&&slides.length>1;
  const slide=slides[active]||slides[0];
 
@@ -78,7 +71,7 @@ export default function HeroSlideshow({slides,interval=5000}){
  },[previous]);
 
  useEffect(()=>{
-  if(skipPrefetch||!slides.length||typeof window==='undefined')return undefined;
+  if(!slides.length||typeof window==='undefined')return undefined;
   const nextSlide=slides[(active+1)%slides.length];
   if(!nextSlide?.src)return undefined;
   let idleId;
@@ -90,7 +83,7 @@ export default function HeroSlideshow({slides,interval=5000}){
    if(idleId!==undefined&&'cancelIdleCallback'in window)window.cancelIdleCallback(idleId);
    if(timeoutId!==undefined)window.clearTimeout(timeoutId);
   };
- },[active,slides,skipPrefetch]);
+ },[active,slides]);
 
  if(!slide)return null;
  return <div ref={root} className={'hero-media hero-slideshow '+(reduced?'hero-slideshow--static ':'')+(previous!==null?'is-transitioning':'')}>
