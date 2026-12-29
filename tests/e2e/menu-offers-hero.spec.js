@@ -203,6 +203,16 @@ test('menu toolbar keeps desktop search wide and filters wrapped',async({browser
 });
 
 
+test('homepage image contrast fades from the copy side instead of blackening the full photo',async({page})=>{
+ await page.goto('/');
+ const heroImage=page.locator('.hero-slideshow__slide--active img');
+ await expect(heroImage).toBeVisible();
+ await expect.poll(()=>heroImage.evaluate(image=>image.complete&&image.naturalWidth>0)).toBe(true);
+ const background=await page.locator('.hero-slideshow__scrim').evaluate(node=>getComputedStyle(node).backgroundImage);
+ expect(background).toContain('90deg');
+ expect(background).not.toContain('0.6)');
+});
+
 test('menu and offers photos remain bright and fully loaded in dark mode',async({page})=>{
  for(const route of ['/menu/','/offers/']){
   await page.goto(route);
