@@ -1,0 +1,7 @@
+import PageShell from '../components/layout/PageShell.jsx';
+import offers from '../data/offers.json';
+import {kfcMedia} from '../assets/mediaManifest.js';
+import {formatUGX} from '../store/useCartStore.js';
+import Picture from '../components/media/Picture.jsx';
+const images={hero:kfcMedia.hero,lunchbox:kfcMedia.lunchbox,burger:kfcMedia.burger};
+export default function Offers(){return <PageShell eyebrow="Good things to share" title="Favourites worth gathering for." intro="A first look at KFC favourites from public menu listings. Confirm current prices, participation and availability with KFC Uganda."><div className="notice mb-3">These are menu-reference highlights, not guaranteed live promotions. Price and product availability may vary by branch.</div><div className="grid-auto">{offers.map(offer=><article className="card offer-tile" key={offer.id}><Picture src={images[offer.imageKey]} alt={`KFC ${offer.title} menu reference photograph`} width={900} height={650} className="offer-photo"/><div className="card-body"><span className="tag">{offer.badge}</span><h2>{offer.title}</h2><p>{offer.description}</p><p className="price">{formatUGX(offer.price)}</p><small className="muted">{offer.sourceNote}</small></div></article>)}</div></PageShell>;}

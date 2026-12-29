@@ -1,0 +1,5 @@
+import PageShell from '../components/layout/PageShell.jsx';
+import story from '../data/story.json';
+import Picture from '../components/media/Picture.jsx';
+import {kfcMedia} from '../assets/mediaManifest.js';
+export default function Story(){return <PageShell eyebrow="The KFC story" title="A recipe with a story." intro={story.intro}><section className="story-band mb-3"><div className="stack"><p className="eyebrow">The standard</p><h2>{story.headline}</h2><p>Good chicken is a craft. The story is in the care, the recipe and the ritual of sharing.</p></div><Picture src={kfcMedia.hero} alt="KFC chicken meal product photography" width={900} height={650} className="story-photo"/></section><div className="grid-auto">{story.chapters.map((chapter,index)=><article className="card card-body story-chapter" key={chapter.title}><span className="eyebrow">0{index+1}</span><h2>{chapter.title}</h2><p>{chapter.body}</p></article>)}</div><p className="muted mt-3">Brand history and trademarked identity must be approved by KFC/Yum before public distribution of this franchise concept.</p></PageShell>;}
