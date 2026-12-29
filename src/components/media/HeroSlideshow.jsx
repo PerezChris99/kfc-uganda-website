@@ -73,10 +73,15 @@ export default function HeroSlideshow({slides,interval=7000}){
   let idleId;
   let fallbackTimer;
   const loadNext=async()=>{
-   await decodeImage(next.avifSrcSet?next.avifSrcSet.split(',').slice(-1)[0].trim().split(/\s+/)[0]:next.src);
-   if(!cancelled&&next.webpSrcSet) {
-    /* WebP is the decode fallback when the browser does not support AVIF. */
-   }
+   let preferredSet=null;
+   try{
+    const canvas=document.createElement('canvas');
+    const supports=(format)=>canvas.toDataURL(`image/${format}`).startsWith(`data:image/${format}`);
+    if(supports('avif'))preferredSet=next.avifSrcSet;
+    else if(supports('webp'))preferredSet=next.webpSrcSet;
+   }catch{}
+   const largestCandidate=preferredSet?preferredSet.split(',').slice(-1)[0].trim().split(/\s+/)[0]:next.src;
+   await decodeImage(largestCandidate);
   };
   if('requestIdleCallback'in window){
    idleId=window.requestIdleCallback(()=>{loadNext();},{timeout:2500});
