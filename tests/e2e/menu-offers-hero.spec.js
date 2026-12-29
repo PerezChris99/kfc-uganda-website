@@ -40,7 +40,7 @@ test('all menu pages stay price sorted and cover the 95-item catalogue exactly o
  const filtered=await filteredCards.evaluateAll(cards=>cards.map(card=>Number(card.querySelector('.price-chip strong')?.textContent.split('–')[0].replace(/\D/g,'')||0)));
  expect(filtered).toEqual([...filtered].sort((a,b)=>a-b));
 });
-test('menu and offers use compact single-line page headings',async({page})=>{
+test('menu and offers use compact single-line page headings without disclaimers',async({page})=>{
  for(const route of ['/menu/','/offers/']){
   await page.setViewportSize({width:1440,height:900});
   await page.goto(route);
@@ -50,8 +50,10 @@ test('menu and offers use compact single-line page headings',async({page})=>{
   expect(dimensions.height).toBeLessThanOrEqual(dimensions.lineHeight*1.25);
   const firstCard=page.locator('.menu-grid > .menu-card').first();
   await expect(firstCard).toBeVisible();
-  const gap=await page.locator('.catalogue-source-note').evaluate((note,card)=>card.getBoundingClientRect().top-note.getBoundingClientRect().bottom,await firstCard.elementHandle());
-  expect(gap).toBeLessThanOrEqual(24);
+  await expect(page.locator('.catalogue-price-note,.catalogue-source-note')).toHaveCount(0);
+  const resultBottom=await page.locator('.catalogue-result-bar').evaluate(node=>node.getBoundingClientRect().bottom);
+  const gridTop=await firstCard.evaluate(node=>node.getBoundingClientRect().top);
+  expect(gridTop-resultBottom).toBeLessThanOrEqual(40);
  }
 });
 
