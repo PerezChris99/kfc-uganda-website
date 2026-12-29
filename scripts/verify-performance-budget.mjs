@@ -1,5 +1,5 @@
-import {readdirSync,readFileSync,statSync} from 'node:fs';
-import {join,resolve} from 'node:path';
+import {existsSync,readdirSync,readFileSync,statSync} from 'node:fs';
+import {isAbsolute,join,relative,resolve} from 'node:path';
 import {gzipSync} from 'node:zlib';
 
 const dist=resolve('dist');
@@ -26,16 +26,17 @@ function assetsFromHtml(pattern,html){
 function resolveAsset(reference){
  const clean=decodeURIComponent(reference.split('?')[0]).replace(/^\//,'');
  const file=resolve(dist,clean);
- if(!file.startsWith(dist+process.platform==='win32'?'\\':'/')){
+ const relativePath=relative(dist,file);
+ if(isAbsolute(relativePath)||relativePath.startsWith('..')){
   throw new Error(`Asset escapes dist directory: ${reference}`);
  }
- if(!statSync(file,{throwIfNoEntry:false})?.isFile()){
+ if(!existsSync(file)||!statSync(file).isFile()){
   throw new Error(`Built asset is missing: ${reference}`);
  }
  return file;
 }
 
-if(!statSync(entryPath,{throwIfNoEntry:false})?.isFile()){
+if(!existsSync(entryPath)||!statSync(entryPath).isFile()){
  fail('dist/index.html is missing; run the production build first.');
 } else {
  const html=readFileSync(entryPath,'utf8');
