@@ -51,6 +51,7 @@ export default function Locations(){
           </select>
         </div>
       </div>
+      <p className="notice branch-directory-notice">Delivery coverage, fees, minimum order and arrival times are confirmed by the live KFC ordering service, which is not connected to this concept.</p>
       <div className="grid-auto">{branches.map(branch=><BranchCard key={branch.id} branch={branch}/>)}</div>
       {!branches.length&&<p className="notice mt-3">No branch matches that search. Try a nearby road or area.</p>}
     </section>
