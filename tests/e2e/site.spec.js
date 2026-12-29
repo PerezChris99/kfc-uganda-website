@@ -462,3 +462,39 @@ test('internal page links reset scroll to the top on desktop and mobile',async({
   await expect.poll(()=>page.evaluate(()=>window.scrollY)).toBe(0);
  }
 });
+
+
+test('footer uses the whitesmoke and cream palette in light mode and black in dark mode',async({page})=>{
+ await page.goto('/locations/');
+ const footer=page.locator('.site-footer');
+ const readColors=()=>footer.evaluate(node=>{
+  const footerStyle=getComputedStyle(node);
+  const brandStyle=getComputedStyle(node.querySelector('.footer-brand-column'));
+  return {
+   background:footerStyle.backgroundColor,
+   text:footerStyle.color,
+   brandBackground:brandStyle.backgroundColor
+  };
+ });
+
+ await page.evaluate(()=>{document.documentElement.dataset.theme='light';});
+ let colors=await readColors();
+ expect(colors.background).toBe('rgb(245, 245, 245)');
+ expect(colors.brandBackground).toBe('rgb(251, 247, 242)');
+ expect(colors.text).toBe('rgb(32, 33, 36)');
+
+ await page.evaluate(()=>{document.documentElement.dataset.theme='dark';});
+ colors=await readColors();
+ expect(colors.background).toBe('rgb(8, 8, 8)');
+ expect(colors.brandBackground).toBe('rgb(17, 17, 17)');
+ expect(colors.text).toBe('rgb(250, 250, 250)');
+
+ await page.evaluate(()=>{delete document.documentElement.dataset.theme;});
+ await page.emulateMedia({colorScheme:'dark'});
+ colors=await readColors();
+ expect(colors.background).toBe('rgb(8, 8, 8)');
+
+ await page.emulateMedia({colorScheme:'light'});
+ colors=await readColors();
+ expect(colors.background).toBe('rgb(245, 245, 245)');
+});
