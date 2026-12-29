@@ -1,32 +1,24 @@
-import {Link} from 'react-router-dom';
-import {kfcMedia} from '../../assets/mediaManifest.js';
-import {formatUGX} from '../../store/useCartStore.js';
+import {useState} from 'react';
+import {Link,useLocation} from 'react-router-dom';
 import Picture from '../media/Picture.jsx';
-
-const media={
- burger:kfcMedia.burger,
- lunchbox:kfcMedia.lunchbox,
- bucket:kfcMedia.bucket,
- redBurgerCombo:kfcMedia.redBurgerCombo,
- loadedBurger:kfcMedia.loadedBurger
-};
-
-export default function MenuCard({item}){
- const source=media[item.photo];
- if(!source)return null;
- const badge=item.tags.includes('Sharing')?'Made for sharing':item.tags.includes('Spicy')?'Bring the heat':item.tags.includes('Value')?'Everyday favourite':item.category;
+const money=value=>'USh '+Number(value).toLocaleString('en-UG');
+export default function MenuCard({item,priority=false}){
+ const [failed,setFailed]=useState(false);
+ const location=useLocation();
+ if(!item.imageUrl||failed)return null;
+ const base=item.priceRange&&item.priceRange[0]!==item.priceRange[1]?money(item.priceRange[0])+'–'+money(item.priceRange[1]):money(item.price);
+ const meal=item.mealPrice!==undefined?money(item.mealPrice):null;
+ const delta=item.mealPrice!==undefined?(item.mealPriceRange&&item.priceRange?item.mealPriceRange[0]-item.priceRange[0]:item.mealPrice-item.price):null;
+ const mealText=item.mealPriceRange?money(item.mealPriceRange[0])+'–'+money(item.mealPriceRange[1]):meal;
+ const root=location.pathname.startsWith('/lg')?'/lg':'';
  return <article className="card menu-card">
-  <Link className="product-visual-link" to={`/menu/${item.slug}`} aria-label={`View ${item.name}`}>
-   <div className="product-visual has-photo">
-    <Picture src={source} alt={`KFC ${item.name} menu reference photography`} width={760} height={600} className="product-image"/>
-    <span className="product-visual-badge">{badge}</span>
-   </div>
-  </Link>
-  <div className="card-body product-card-body">
-   <div className="product-card-heading"><span className="product-category">{item.category}</span></div>
-   <h3><Link className="product-title-link" to={`/menu/${item.slug}`}>{item.name}</Link></h3>
-   <p className="product-description">{item.description}</p>
-   <div className="product-card-bottom"><p className="price">{formatUGX(item.price)}</p><div className="menu-card-actions"><Link className="product-view-link" to={`/menu/${item.slug}`}>View meal <span aria-hidden="true">↗</span></Link></div></div>
+  <Link className="menu-card-image-link" to={root+'/menu/'+item.slug} aria-label={'View '+item.name}><div className="menu-card-image"><Picture src={item.imageUrl} alt={'KFC '+item.name+' product photograph'} width={320} height={320} className="product-image" loading={priority?'eager':'lazy'} priority={priority} onError={()=>setFailed(true)}/></div></Link>
+  <div className="menu-card-content">
+   <div className="menu-card-meta"><span>{item.category}</span>{item.source?.status==='merchant_marketplace_listing'&&<span className="source-tag">Kampala listing</span>}</div>
+   <h3><Link to={root+'/menu/'+item.slug}>{item.name}</Link></h3>
+   {item.description&&<p className="menu-card-description">{item.description}</p>}
+   <div className="menu-card-prices"><span className="price-chip"><small>Only</small><strong>{base}</strong></span>{meal&&<span className="price-chip price-chip--meal"><small>Meal{delta>0?' +'+money(delta):''}</small><strong>{mealText}</strong></span>}</div>
+   <Link className="menu-card-cta" to={root+'/menu/'+item.slug}>View item <span aria-hidden="true">↗</span></Link>
   </div>
  </article>;
 }

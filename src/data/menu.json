@@ -1,308 +1,41 @@
 {
-  "source": "KFC Uganda price references supplied in the expanded project brief, with the November 2026 Business Daily report used for its observed Colonel Burger and Streetwise 2 prices. This is a curated sample, not a live POS feed.",
-  "priceStatus": "Reference-only prices with distinct product records; not a live branch POS feed.",
-  "items": [
-    {
-      "slug": "colonel-burger",
-      "name": "Colonel Burger",
-      "category": "Burgers",
-      "price": 20000,
-      "description": "Colonel Burger reference price. A standalone burger; the meal is listed separately.",
-      "photo": "burger",
-      "tags": [
-        "Classic"
-      ],
-      "nutrition": null,
-      "allergens": null
-    },
-    {
-      "slug": "colonel-burger-meal",
-      "name": "Colonel Burger Meal",
-      "category": "Burgers",
-      "price": 27000,
-      "description": "Colonel Burger meal reference price. Confirm contents and availability with the selected branch.",
-      "photo": "loadedBurger",
-      "tags": [
-        "Meal"
-      ],
-      "nutrition": null,
-      "allergens": null
-    },
-    {
-      "slug": "chicken-lunch-box",
-      "name": "Chicken Lunch Box",
-      "category": "Box Meals",
-      "price": 37000,
-      "description": "Chicken Lunch Box reference price. Confirm exact contents and availability with the branch.",
-      "photo": "lunchbox",
-      "tags": [
-        "Meal"
-      ],
-      "nutrition": null,
-      "allergens": null
-    },
-    {
-      "slug": "lunchbox-2pc",
-      "name": "Lunchbox 2pc",
-      "category": "Box Meals",
-      "price": 26000,
-      "description": "Two-piece Lunchbox price reference. Kept separate from Chicken Lunch Box.",
-      "photo": null,
-      "tags": [
-        "Meal"
-      ],
-      "nutrition": null,
-      "allergens": null
-    },
-    {
-      "slug": "bucket-for-everyone",
-      "name": "Bucket for Everyone",
-      "category": "Buckets",
-      "price": 89000,
-      "description": "12 pieces, 4 buns, family chips and a 2L drink. Public menu reference; confirm branch availability.",
-      "photo": "bucket",
-      "tags": [
-        "Sharing"
-      ],
-      "nutrition": null,
-      "allergens": null
-    },
-    {
-      "slug": "bucket-for-us",
-      "name": "Bucket for Us",
-      "category": "Buckets",
-      "price": 52000,
-      "description": "7 pieces, 2 buns, large chips and 2 × 330ml drinks.",
-      "photo": null,
-      "tags": [
-        "Sharing"
-      ],
-      "nutrition": null,
-      "allergens": null
-    },
-    {
-      "slug": "kentucky-bucket",
-      "name": "Kentucky Bucket",
-      "category": "Buckets",
-      "price": 75000,
-      "description": "11 pieces with family chips.",
-      "photo": null,
-      "tags": [
-        "Sharing"
-      ],
-      "nutrition": null,
-      "allergens": null
-    },
-    {
-      "slug": "kyamusa-bucket",
-      "name": "Kyamusa Bucket",
-      "category": "Buckets",
-      "price": 141000,
-      "description": "21 pieces, 2 family chips and a 2L drink.",
-      "photo": null,
-      "tags": [
-        "Sharing"
-      ],
-      "nutrition": null,
-      "allergens": null
-    },
-    {
-      "slug": "streetwise-1",
-      "name": "Streetwise 1",
-      "category": "Streetwise",
-      "price": 12000,
-      "description": "A one-piece Streetwise reference option. Check current branch menu and sides.",
-      "photo": null,
-      "tags": [
-        "Value"
-      ],
-      "nutrition": null,
-      "allergens": null
-    },
-    {
-      "slug": "streetwise-2",
-      "name": "Streetwise 2",
-      "category": "Streetwise",
-      "price": 16500,
-      "description": "Streetwise 2 price reference; confirm the current branch menu.",
-      "photo": null,
-      "tags": [
-        "Value"
-      ],
-      "nutrition": null,
-      "allergens": null
-    },
-    {
-      "slug": "streetwise-3",
-      "name": "Streetwise 3",
-      "category": "Streetwise",
-      "price": 21000,
-      "description": "Streetwise 3 price reference; confirm the current branch menu.",
-      "photo": null,
-      "tags": [
-        "Value"
-      ],
-      "nutrition": null,
-      "allergens": null
-    },
-    {
-      "slug": "streetwise-5",
-      "name": "Streetwise 5",
-      "category": "Streetwise",
-      "price": null,
-      "description": "Five pieces of chicken with two regular chips. Confirm current sides with your branch.",
-      "photo": null,
-      "tags": [
-        "Sharing"
-      ],
-      "nutrition": null,
-      "allergens": null
-    },
-    {
-      "slug": "streetwise-7",
-      "name": "Streetwise 7",
-      "category": "Streetwise",
-      "price": 56000,
-      "description": "Streetwise 7 price reference; confirm the current branch menu.",
-      "photo": null,
-      "tags": [
-        "Sharing"
-      ],
-      "nutrition": null,
-      "allergens": null
-    },
-    {
-      "slug": "five-piece-chicken",
-      "name": "5 Piece Chicken",
-      "category": "Chicken Pieces",
-      "price": 35000,
-      "description": "Five pieces of KFC chicken. Sides and availability depend on the selected branch.",
-      "photo": null,
-      "tags": [
-        "Sharing"
-      ],
-      "nutrition": null,
-      "allergens": null
-    },
-    {
-      "slug": "fully-loaded-box",
-      "name": "Fully Loaded Box Meal",
-      "category": "Box Meals",
-      "price": 36000,
-      "description": "Fully Loaded Box Meal reference price. Confirm exact contents with the branch.",
-      "photo": null,
-      "tags": [
-        "Meal"
-      ],
-      "nutrition": null,
-      "allergens": null
-    },
-    {
-      "slug": "zinger-burger",
-      "name": "Zinger Burger",
-      "category": "Burgers",
-      "price": 20000,
-      "description": "A spicy chicken burger reference. Exact ingredients and current availability must be confirmed.",
-      "photo": null,
-      "tags": [
-        "Spicy"
-      ],
-      "nutrition": null,
-      "allergens": null
-    },
-    {
-      "slug": "tower-burger",
-      "name": "Tower Burger",
-      "category": "Burgers",
-      "price": null,
-      "description": "A bigger burger choice. Exact product build and availability to confirm.",
-      "photo": null,
-      "tags": [
-        "Classic"
-      ],
-      "nutrition": null,
-      "allergens": null
-    },
-    {
-      "slug": "five-piece-bucket",
-      "name": "5 Piece Chicken Bucket",
-      "category": "Buckets",
-      "price": 35000,
-      "description": "A five-piece bucket reference for sharing. Confirm branch stock and contents.",
-      "photo": null,
-      "tags": [
-        "Sharing"
-      ],
-      "nutrition": null,
-      "allergens": null
-    },
-    {
-      "slug": "twenty-one-piece-bucket",
-      "name": "21 Piece Chicken Bucket",
-      "category": "Buckets",
-      "price": 100000,
-      "description": "A large bucket reference. Confirm current branch availability and contents.",
-      "photo": null,
-      "tags": [
-        "Sharing"
-      ],
-      "nutrition": null,
-      "allergens": null
-    },
-    {
-      "slug": "four-zinger-wings",
-      "name": "4 Zinger Wings",
-      "category": "Wings",
-      "price": null,
-      "description": "Four Zinger wings for a spicy chicken moment.",
-      "photo": null,
-      "tags": [
-        "Spicy"
-      ],
-      "nutrition": null,
-      "allergens": null
-    },
-    {
-      "slug": "crispy-strips",
-      "name": "3 Crispy Strips",
-      "category": "Snacks",
-      "price": null,
-      "description": "Three crispy chicken strips. A snack-sized KFC favourite.",
-      "photo": null,
-      "tags": [
-        "Snack"
-      ],
-      "nutrition": null,
-      "allergens": null
-    },
-    {
-      "slug": "krusher-oreo",
-      "name": "Oreo Krusher",
-      "category": "Drinks",
-      "price": null,
-      "description": "Oreo Krusher. Product photo, ingredients and allergen details to confirm.",
-      "photo": null,
-      "tags": [
-        "Drink"
-      ],
-      "nutrition": null,
-      "allergens": null
-    },
-    {
-      "slug": "soda-330ml",
-      "name": "Soda 330ml",
-      "category": "Drinks",
-      "price": null,
-      "description": "330ml soft drink. Brand and flavour subject to branch availability.",
-      "photo": null,
-      "tags": [
-        "Drink"
-      ],
-      "nutrition": null,
-      "allergens": null
-    }
+  "source": "Composite Uganda menu reference from a current KFC Kampala marketplace listing, third-party Uganda menu references and user-supplied rows where independent confirmation was not located.",
+  "retrievedAt": "2026-12-29",
+  "catalogueCoverage": "Composite reference; not an official nationally complete KFC POS feed.",
+  "priceNotice": "Prices shown are reference prices and may vary by branch.",
+  "currency": "UGX",
+  "categoryOrder": [
+    "Buckets",
+    "Sharing",
+    "Chicken Pieces",
+    "Box Meals",
+    "Burgers",
+    "Twisters",
+    "Streetwise",
+    "Wings",
+    "Snacks & Sides",
+    "Krushers",
+    "Drinks",
+    "Desserts",
+    "Extras",
+    "Promos"
   ],
-  "catalogueCoverage": "curated_sample",
+  "categoryDescriptions": {
+    "Buckets": "Bucket-size chicken choices and group bundles.",
+    "Sharing": "Large shared meals and wing bundles.",
+    "Chicken Pieces": "Individual chicken pieces and multi-piece buckets.",
+    "Box Meals": "Lunch boxes and boxed meal combinations.",
+    "Burgers": "Chicken burgers with meal variants where listed.",
+    "Twisters": "Twister and wrap-style menu choices.",
+    "Streetwise": "Streetwise chicken portions and meal combinations.",
+    "Wings": "Wing portions, flavours and bundles.",
+    "Snacks & Sides": "Strips, fillets, rice, chips, coleslaw and bites.",
+    "Krushers": "Krusher drinks listed for Kampala.",
+    "Drinks": "Soft drinks, water and packaged beverages.",
+    "Desserts": "Dessert and ice cream entries from secondary references.",
+    "Extras": "Sauces and additional menu items.",
+    "Promos": "Reported promotional combinations; current branch validity is unknown."
+  },
   "officialMenuCategories": [
     "For Me",
     "For Us",
@@ -318,5 +51,2403 @@
     "Drinks",
     "Krushers",
     "KFC Voucher"
+  ],
+  "sources": [
+    {
+      "name": "KFC Uganda on Glovo (Kampala)",
+      "url": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+      "retrievedAt": "2026-12-29",
+      "status": "merchant_marketplace_listing"
+    },
+    {
+      "name": "FastFoodsMenu — Uganda menu reference",
+      "url": "https://fastfoodsmenu.com/kfc-menu-prices-in-uganda/",
+      "retrievedAt": "2026-12-29",
+      "status": "third_party_reference"
+    },
+    {
+      "name": "VibenCare — KFC Victoria Mall menu",
+      "url": "https://vibencare.com/explore/uganda-places/kfc-victoria-mall-entebbe-wakiso",
+      "retrievedAt": "2026-12-29",
+      "status": "third_party_branch_reference"
+    },
+    {
+      "name": "User-supplied menu brief",
+      "url": null,
+      "retrievedAt": "2026-12-29",
+      "status": "user_supplied_unverified"
+    }
+  ],
+  "items": [
+    {
+      "slug": "bucket-for-me",
+      "name": "Bucket For Me",
+      "category": "Buckets",
+      "price": 15000,
+      "currency": "UGX",
+      "source": {
+        "name": "KFC Uganda on Glovo (Kampala)",
+        "url": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "merchant_marketplace_listing"
+      },
+      "description": "1 piece of chicken, 2 dunked wings, regular chips and a 330ml soda.",
+      "imageUrl": "https://glovo.dhmedia.io/image/menus-glovo/products/fec3965b658f10ada49a52ea1cba30ab8be4fe3f896d90b2add1f42e3cf789ab?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+      "imageSource": {
+        "name": "Glovo merchant product image",
+        "url": "https://glovo.dhmedia.io/image/menus-glovo/products/fec3965b658f10ada49a52ea1cba30ab8be4fe3f896d90b2add1f42e3cf789ab?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+        "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "marketplace_product_image"
+      }
+    },
+    {
+      "slug": "20-wings-bucket",
+      "name": "20 Wings Bucket",
+      "category": "Sharing",
+      "price": 62000,
+      "currency": "UGX",
+      "source": {
+        "name": "KFC Uganda on Glovo (Kampala)",
+        "url": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "merchant_marketplace_listing"
+      },
+      "priceRange": [
+        61000,
+        62000
+      ],
+      "alternateName": "Hot Wings Bucket",
+      "aliases": [
+        "Hot Wings Bucket"
+      ],
+      "alternativePriceSources": [
+        {
+          "source": {
+            "name": "FastFoodsMenu — Uganda menu reference",
+            "url": "https://fastfoodsmenu.com/kfc-menu-prices-in-uganda/",
+            "retrievedAt": "2026-12-29",
+            "status": "third_party_reference"
+          },
+          "price": 61000
+        }
+      ],
+      "imageUrl": "https://glovo.dhmedia.io/image/menus-glovo/products/ad6cbe9d8f0dfccc0091d5b3c5661d65bca271e502c73e7d540c7690922790b7?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+      "imageSource": {
+        "name": "Glovo merchant product image",
+        "url": "https://glovo.dhmedia.io/image/menus-glovo/products/ad6cbe9d8f0dfccc0091d5b3c5661d65bca271e502c73e7d540c7690922790b7?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+        "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "marketplace_product_image"
+      },
+      "description": "20 Zinger wings, one family chips and a 2L soda."
+    },
+    {
+      "slug": "bargain-bucket",
+      "name": "Bargain Bucket",
+      "category": "Buckets",
+      "price": 70000,
+      "currency": "UGX",
+      "source": {
+        "name": "KFC Uganda on Glovo (Kampala)",
+        "url": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "merchant_marketplace_listing"
+      },
+      "priceRange": [
+        69000,
+        70000
+      ],
+      "alternativePriceSources": [
+        {
+          "source": {
+            "name": "FastFoodsMenu — Uganda menu reference",
+            "url": "https://fastfoodsmenu.com/kfc-menu-prices-in-uganda/",
+            "retrievedAt": "2026-12-29",
+            "status": "third_party_reference"
+          },
+          "price": 69000
+        }
+      ],
+      "imageUrl": "https://glovo.dhmedia.io/image/menus-glovo/products/a9db858cda0cabe73d8d35f49ec15f6b3fc6fefe84cfc332921add8e827d6346?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+      "imageSource": {
+        "name": "Glovo merchant product image",
+        "url": "https://glovo.dhmedia.io/image/menus-glovo/products/a9db858cda0cabe73d8d35f49ec15f6b3fc6fefe84cfc332921add8e827d6346?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+        "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "marketplace_product_image"
+      },
+      "description": "10 pieces of chicken seasoned with the Colonel’s 11 herbs and spices."
+    },
+    {
+      "slug": "kentucky-bucket",
+      "name": "Kentucky Bucket",
+      "category": "Buckets",
+      "price": 75000,
+      "currency": "UGX",
+      "source": {
+        "name": "KFC Uganda on Glovo (Kampala)",
+        "url": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "merchant_marketplace_listing"
+      },
+      "priceRange": [
+        74500,
+        75000
+      ],
+      "description": "11 chicken pieces and one family chips.",
+      "alternativePriceSources": [
+        {
+          "source": {
+            "name": "FastFoodsMenu — Uganda menu reference",
+            "url": "https://fastfoodsmenu.com/kfc-menu-prices-in-uganda/",
+            "retrievedAt": "2026-12-29",
+            "status": "third_party_reference"
+          },
+          "price": 74500
+        }
+      ],
+      "imageUrl": "https://glovo.dhmedia.io/image/menus-glovo/products/45ec055d2ba8176ef5da9b5c882d15d9e861a506dc6290553755b20427a73f92?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+      "imageSource": {
+        "name": "Glovo merchant product image",
+        "url": "https://glovo.dhmedia.io/image/menus-glovo/products/45ec055d2ba8176ef5da9b5c882d15d9e861a506dc6290553755b20427a73f92?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+        "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "marketplace_product_image"
+      }
+    },
+    {
+      "slug": "colonel-bucket-feast",
+      "name": "Colonel Bucket Feast",
+      "category": "Sharing",
+      "price": 81000,
+      "currency": "UGX",
+      "source": {
+        "name": "KFC Uganda on Glovo (Kampala)",
+        "url": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "merchant_marketplace_listing"
+      },
+      "priceRange": [
+        80500,
+        81000
+      ],
+      "alternativePriceSources": [
+        {
+          "source": {
+            "name": "FastFoodsMenu — Uganda menu reference",
+            "url": "https://fastfoodsmenu.com/kfc-menu-prices-in-uganda/",
+            "retrievedAt": "2026-12-29",
+            "status": "third_party_reference"
+          },
+          "price": 80500
+        }
+      ],
+      "imageUrl": "https://glovo.dhmedia.io/image/menus-glovo/products/6cc49556216c2cb8b1a3a53984577dd176f68d57f4f3957fbf09682d813d28fc?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+      "imageSource": {
+        "name": "Glovo merchant product image",
+        "url": "https://glovo.dhmedia.io/image/menus-glovo/products/6cc49556216c2cb8b1a3a53984577dd176f68d57f4f3957fbf09682d813d28fc?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+        "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "marketplace_product_image"
+      },
+      "description": "9 chicken pieces, family chips, large coleslaw and a 2L soda."
+    },
+    {
+      "slug": "bucket-for-us",
+      "name": "Bucket for Us",
+      "category": "Sharing",
+      "price": 82000,
+      "currency": "UGX",
+      "source": {
+        "name": "KFC Uganda on Glovo (Kampala)",
+        "url": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "merchant_marketplace_listing"
+      },
+      "description": "9 chicken pieces, three 5-inch buns, family chips and a 2L soda.",
+      "imageUrl": "https://glovo.dhmedia.io/image/menus-glovo/products/7cb1ec9b9926c2da305d5abb40b0d685d1ef8d28675689b41340cf3ba5fc9915?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+      "imageSource": {
+        "name": "Glovo merchant product image",
+        "url": "https://glovo.dhmedia.io/image/menus-glovo/products/7cb1ec9b9926c2da305d5abb40b0d685d1ef8d28675689b41340cf3ba5fc9915?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+        "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "marketplace_product_image"
+      }
+    },
+    {
+      "slug": "bucket-for-everyone",
+      "name": "Bucket for Everyone",
+      "category": "Sharing",
+      "price": 120000,
+      "currency": "UGX",
+      "source": {
+        "name": "KFC Uganda on Glovo (Kampala)",
+        "url": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "merchant_marketplace_listing"
+      },
+      "description": "15 chicken pieces, four 4-inch buns, family chips and a 2L soda.",
+      "imageUrl": "https://glovo.dhmedia.io/image/menus-glovo/products/016b1ff5aa20c88e255aa64d62e86834ca795fea90aa5562f605f6046640341c?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+      "imageSource": {
+        "name": "Glovo merchant product image",
+        "url": "https://glovo.dhmedia.io/image/menus-glovo/products/016b1ff5aa20c88e255aa64d62e86834ca795fea90aa5562f605f6046640341c?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+        "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "marketplace_product_image"
+      }
+    },
+    {
+      "slug": "kyamusa-bucket",
+      "name": "Kyamusa Bucket",
+      "category": "Sharing",
+      "price": 141000,
+      "currency": "UGX",
+      "source": {
+        "name": "KFC Uganda on Glovo (Kampala)",
+        "url": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "merchant_marketplace_listing"
+      },
+      "description": "21 chicken pieces, two family chips and a 2L soda.",
+      "imageUrl": "https://glovo.dhmedia.io/image/menus-glovo/products/835003b78a9821abaafc68d496bf92e2dc4c52920174092ec04d1f5cbe5a2e11?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+      "imageSource": {
+        "name": "Glovo merchant product image",
+        "url": "https://glovo.dhmedia.io/image/menus-glovo/products/835003b78a9821abaafc68d496bf92e2dc4c52920174092ec04d1f5cbe5a2e11?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+        "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "marketplace_product_image"
+      }
+    },
+    {
+      "slug": "1-piece-chicken",
+      "name": "1 Piece Chicken",
+      "category": "Chicken Pieces",
+      "price": 9000,
+      "currency": "UGX",
+      "source": {
+        "name": "KFC Uganda on Glovo (Kampala)",
+        "url": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "merchant_marketplace_listing"
+      },
+      "imageUrl": "https://glovo.dhmedia.io/image/menus-glovo/products/b8007cd3cbb4cce8402129f8f45a4da4b6476f8c06f13dca7dbe906b1e7822fe?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+      "imageSource": {
+        "name": "Glovo merchant product image",
+        "url": "https://glovo.dhmedia.io/image/menus-glovo/products/b8007cd3cbb4cce8402129f8f45a4da4b6476f8c06f13dca7dbe906b1e7822fe?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+        "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "marketplace_product_image"
+      },
+      "description": "One chicken piece seasoned with the Colonel’s blend of 11 herbs and spices."
+    },
+    {
+      "slug": "5-piece-chicken",
+      "name": "5 Piece Chicken",
+      "category": "Chicken Pieces",
+      "price": 35000,
+      "currency": "UGX",
+      "source": {
+        "name": "KFC Uganda on Glovo (Kampala)",
+        "url": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "merchant_marketplace_listing"
+      },
+      "imageUrl": "https://glovo.dhmedia.io/image/menus-glovo/products/4e2b81bed205591d0e91343b8d82cfd3e359c6ee2af6d95ad27f04944b4dfeb2?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+      "imageSource": {
+        "name": "Glovo merchant product image",
+        "url": "https://glovo.dhmedia.io/image/menus-glovo/products/4e2b81bed205591d0e91343b8d82cfd3e359c6ee2af6d95ad27f04944b4dfeb2?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+        "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "marketplace_product_image"
+      },
+      "description": "Five pieces seasoned with the Colonel’s blend of 11 herbs and spices."
+    },
+    {
+      "slug": "9-piece-chicken-bucket",
+      "name": "9 Piece Chicken Bucket",
+      "category": "Chicken Pieces",
+      "price": 56000,
+      "currency": "UGX",
+      "source": {
+        "name": "KFC Uganda on Glovo (Kampala)",
+        "url": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "merchant_marketplace_listing"
+      },
+      "priceRange": [
+        55000,
+        56000
+      ],
+      "alternativePriceSources": [
+        {
+          "source": {
+            "name": "FastFoodsMenu — Uganda menu reference",
+            "url": "https://fastfoodsmenu.com/kfc-menu-prices-in-uganda/",
+            "retrievedAt": "2026-12-29",
+            "status": "third_party_reference"
+          },
+          "price": 55000
+        },
+        {
+          "source": {
+            "name": "VibenCare — KFC Victoria Mall menu",
+            "url": "https://vibencare.com/explore/uganda-places/kfc-victoria-mall-entebbe-wakiso",
+            "retrievedAt": "2026-12-29",
+            "status": "third_party_branch_reference"
+          },
+          "price": 56000
+        }
+      ],
+      "imageUrl": null,
+      "imageStatus": "No distinct verified product image located in the reviewed sources; withheld from the photo grid.",
+      "description": "9 chicken pieces seasoned with the Colonel’s blend of 11 herbs and spices."
+    },
+    {
+      "slug": "12-piece-bucket",
+      "name": "12 Piece Bucket",
+      "category": "Chicken Pieces",
+      "price": 71000,
+      "currency": "UGX",
+      "source": {
+        "name": "KFC Uganda on Glovo (Kampala)",
+        "url": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "merchant_marketplace_listing"
+      },
+      "priceRange": [
+        69000,
+        71000
+      ],
+      "alternativePriceSources": [
+        {
+          "source": {
+            "name": "FastFoodsMenu — Uganda menu reference",
+            "url": "https://fastfoodsmenu.com/kfc-menu-prices-in-uganda/",
+            "retrievedAt": "2026-12-29",
+            "status": "third_party_reference"
+          },
+          "price": 69000
+        }
+      ],
+      "imageUrl": "https://glovo.dhmedia.io/image/menus-glovo/products/129d0d0a5b7948ba7bcbf27f28add5502e6ace43ce5000eb466e16f7d3426606?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+      "imageSource": {
+        "name": "Glovo merchant product image",
+        "url": "https://glovo.dhmedia.io/image/menus-glovo/products/129d0d0a5b7948ba7bcbf27f28add5502e6ace43ce5000eb466e16f7d3426606?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+        "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "marketplace_product_image"
+      },
+      "description": "12 chicken pieces seasoned with the Colonel’s blend of 11 herbs and spices."
+    },
+    {
+      "slug": "15-piece-bucket",
+      "name": "15 Piece Bucket",
+      "category": "Chicken Pieces",
+      "price": 86000,
+      "currency": "UGX",
+      "source": {
+        "name": "KFC Uganda on Glovo (Kampala)",
+        "url": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "merchant_marketplace_listing"
+      },
+      "priceRange": [
+        85000,
+        86000
+      ],
+      "alternativePriceSources": [
+        {
+          "source": {
+            "name": "FastFoodsMenu — Uganda menu reference",
+            "url": "https://fastfoodsmenu.com/kfc-menu-prices-in-uganda/",
+            "retrievedAt": "2026-12-29",
+            "status": "third_party_reference"
+          },
+          "price": 85000
+        }
+      ],
+      "imageUrl": "https://glovo.dhmedia.io/image/menus-glovo/products/41483c3cdab07c470fe9de8ae2b95c63edc56131a3f1ab566b693930ef81881b?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+      "imageSource": {
+        "name": "Glovo merchant product image",
+        "url": "https://glovo.dhmedia.io/image/menus-glovo/products/41483c3cdab07c470fe9de8ae2b95c63edc56131a3f1ab566b693930ef81881b?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+        "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "marketplace_product_image"
+      },
+      "description": "15 chicken pieces seasoned with the Colonel’s blend of 11 herbs and spices."
+    },
+    {
+      "slug": "18-piece-bucket",
+      "name": "18 Piece Bucket",
+      "category": "Chicken Pieces",
+      "price": 100000,
+      "currency": "UGX",
+      "source": {
+        "name": "KFC Uganda on Glovo (Kampala)",
+        "url": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "merchant_marketplace_listing"
+      },
+      "priceRange": [
+        98000,
+        100000
+      ],
+      "alternativePriceSources": [
+        {
+          "source": {
+            "name": "FastFoodsMenu — Uganda menu reference",
+            "url": "https://fastfoodsmenu.com/kfc-menu-prices-in-uganda/",
+            "retrievedAt": "2026-12-29",
+            "status": "third_party_reference"
+          },
+          "price": 98000
+        }
+      ],
+      "imageUrl": "https://glovo.dhmedia.io/image/menus-glovo/products/0b87d94696bf9bb17cff5c108119de0c105c7595de88fcea6d0f22c4c499272e?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+      "imageSource": {
+        "name": "Glovo merchant product image",
+        "url": "https://glovo.dhmedia.io/image/menus-glovo/products/0b87d94696bf9bb17cff5c108119de0c105c7595de88fcea6d0f22c4c499272e?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+        "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "marketplace_product_image"
+      },
+      "description": "Chicken served Original Recipe or Hot & Crispy, seasoned with the Colonel’s blend."
+    },
+    {
+      "slug": "21-piece-bucket",
+      "name": "21 Piece Bucket",
+      "category": "Chicken Pieces",
+      "price": 110000,
+      "currency": "UGX",
+      "source": {
+        "name": "KFC Uganda on Glovo (Kampala)",
+        "url": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "merchant_marketplace_listing"
+      },
+      "imageUrl": "https://glovo.dhmedia.io/image/menus-glovo/products/dd63e12390ae182d297262779a82095c99da3c5ab4c93ed0c63cc5a44166a9ff?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+      "imageSource": {
+        "name": "Glovo merchant product image",
+        "url": "https://glovo.dhmedia.io/image/menus-glovo/products/dd63e12390ae182d297262779a82095c99da3c5ab4c93ed0c63cc5a44166a9ff?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+        "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "marketplace_product_image"
+      },
+      "description": "21 chicken pieces seasoned with the Colonel’s blend of 11 herbs and spices."
+    },
+    {
+      "slug": "lunchbox-2pc-reg-chip",
+      "name": "Lunchbox — 2pc or Regular Chips",
+      "category": "Box Meals",
+      "price": 25000,
+      "currency": "UGX",
+      "source": {
+        "name": "FastFoodsMenu — Uganda menu reference",
+        "url": "https://fastfoodsmenu.com/kfc-menu-prices-in-uganda/",
+        "retrievedAt": "2026-12-29",
+        "status": "third_party_reference"
+      },
+      "aliases": [
+        "Lunchbox 2pc or Reg Chip"
+      ],
+      "imageUrl": null,
+      "imageStatus": "No distinct verified product image located in the reviewed sources; withheld from the photo grid."
+    },
+    {
+      "slug": "lunchbox-5-wings-chips",
+      "name": "Lunchbox — 5 Wings Chips",
+      "category": "Box Meals",
+      "price": 25000,
+      "currency": "UGX",
+      "source": {
+        "name": "FastFoodsMenu — Uganda menu reference",
+        "url": "https://fastfoodsmenu.com/kfc-menu-prices-in-uganda/",
+        "retrievedAt": "2026-12-29",
+        "status": "third_party_reference"
+      },
+      "imageUrl": null,
+      "imageStatus": "No distinct verified product image located in the reviewed sources; withheld from the photo grid."
+    },
+    {
+      "slug": "wings-lunch-box",
+      "name": "Wings Lunch Box",
+      "category": "Box Meals",
+      "price": 25000,
+      "currency": "UGX",
+      "source": {
+        "name": "KFC Uganda on Glovo (Kampala)",
+        "url": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "merchant_marketplace_listing"
+      },
+      "imageUrl": "https://glovo.dhmedia.io/image/menus-glovo/products/21f380dd190bb6255015497d7426dc192a56a92c768f586f2050b741b90f706d?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+      "imageSource": {
+        "name": "Glovo merchant product image",
+        "url": "https://glovo.dhmedia.io/image/menus-glovo/products/21f380dd190bb6255015497d7426dc192a56a92c768f586f2050b741b90f706d?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+        "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "marketplace_product_image"
+      },
+      "description": "Five wings, regular chips, regular coleslaw and a 330ml soda."
+    },
+    {
+      "slug": "mega-wing-box",
+      "name": "Mega Wing Box",
+      "category": "Box Meals",
+      "price": 30000,
+      "currency": "UGX",
+      "source": {
+        "name": "User-supplied menu brief",
+        "url": null,
+        "retrievedAt": "2026-12-29",
+        "status": "user_supplied_unverified"
+      },
+      "priceRange": [
+        30000,
+        36000
+      ],
+      "alternativePriceSources": [
+        {
+          "source": {
+            "name": "VibenCare — KFC Victoria Mall menu",
+            "url": "https://vibencare.com/explore/uganda-places/kfc-victoria-mall-entebbe-wakiso",
+            "retrievedAt": "2026-12-29",
+            "status": "third_party_branch_reference"
+          },
+          "price": 30000
+        }
+      ],
+      "sourceNotes": "Current Glovo Kampala menu has a similarly priced KFC Mega Feast, not a direct Mega Wing Box match.",
+      "imageUrl": null,
+      "imageStatus": "No distinct verified product image located in the reviewed sources; withheld from the photo grid."
+    },
+    {
+      "slug": "kfc-mega-feast",
+      "name": "KFC Mega Feast",
+      "category": "Box Meals",
+      "price": 30000,
+      "currency": "UGX",
+      "source": {
+        "name": "KFC Uganda on Glovo (Kampala)",
+        "url": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "merchant_marketplace_listing"
+      },
+      "imageUrl": null,
+      "imageStatus": "No distinct verified product image located in the reviewed sources; withheld from the photo grid.",
+      "description": "Three chicken pieces, four hot wings, large chips and a 330ml soda."
+    },
+    {
+      "slug": "fully-loaded",
+      "name": "Fully Loaded",
+      "category": "Box Meals",
+      "price": 36000,
+      "currency": "UGX",
+      "source": {
+        "name": "KFC Uganda on Glovo (Kampala)",
+        "url": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "merchant_marketplace_listing"
+      },
+      "imageUrl": "https://glovo.dhmedia.io/image/menus-glovo/products/045b6d972d18c47085dc628fc036256c72cb45e915d3bec4a33d1977b59812c3?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+      "imageSource": {
+        "name": "Glovo merchant product image",
+        "url": "https://glovo.dhmedia.io/image/menus-glovo/products/045b6d972d18c47085dc628fc036256c72cb45e915d3bec4a33d1977b59812c3?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+        "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "marketplace_product_image"
+      },
+      "description": "Colonel Burger, one chicken piece, regular coleslaw, regular chips and a 330ml soda."
+    },
+    {
+      "slug": "chicken-lunch-box",
+      "name": "Chicken Lunch Box",
+      "category": "Box Meals",
+      "price": 36000,
+      "currency": "UGX",
+      "source": {
+        "name": "KFC Uganda on Glovo (Kampala)",
+        "url": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "merchant_marketplace_listing"
+      },
+      "priceRange": [
+        26000,
+        36000
+      ],
+      "alternativePriceSources": [
+        {
+          "source": {
+            "name": "VibenCare — KFC Victoria Mall menu",
+            "url": "https://vibencare.com/explore/uganda-places/kfc-victoria-mall-entebbe-wakiso",
+            "retrievedAt": "2026-12-29",
+            "status": "third_party_branch_reference"
+          },
+          "price": 26000
+        }
+      ],
+      "imageUrl": "https://glovo.dhmedia.io/image/menus-glovo/products/a64f26e0700d7e5ee1abb5ff9d605147f45889612b08ebe9c7b50d0daaa811cd?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+      "imageSource": {
+        "name": "Glovo merchant product image",
+        "url": "https://glovo.dhmedia.io/image/menus-glovo/products/a64f26e0700d7e5ee1abb5ff9d605147f45889612b08ebe9c7b50d0daaa811cd?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+        "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "marketplace_product_image"
+      },
+      "description": "Two chicken pieces, regular chips, regular coleslaw and a 330ml soda."
+    },
+    {
+      "slug": "big-6",
+      "name": "Big 6",
+      "category": "Box Meals",
+      "price": 57000,
+      "currency": "UGX",
+      "source": {
+        "name": "KFC Uganda on Glovo (Kampala)",
+        "url": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "merchant_marketplace_listing"
+      },
+      "imageUrl": "https://glovo.dhmedia.io/image/menus-glovo/products/5e86212ec71cf831304e7072d64208e9719487fd905e05e2019af6cee01a2b76?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+      "imageSource": {
+        "name": "Glovo merchant product image",
+        "url": "https://glovo.dhmedia.io/image/menus-glovo/products/5e86212ec71cf831304e7072d64208e9719487fd905e05e2019af6cee01a2b76?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+        "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "marketplace_product_image"
+      },
+      "description": "Six chicken pieces, one rice, large chips, a 1L Coke and large coleslaw."
+    },
+    {
+      "slug": "hash-col-burger",
+      "name": "Hash Col Burger",
+      "category": "Burgers",
+      "price": 16000,
+      "currency": "UGX",
+      "source": {
+        "name": "KFC Uganda on Glovo (Kampala)",
+        "url": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "merchant_marketplace_listing"
+      },
+      "mealPrice": 23000,
+      "alternateName": "Hashbrown Burger",
+      "aliases": [
+        "Hashbrown Burger"
+      ],
+      "alternativePriceSources": [
+        {
+          "source": {
+            "name": "FastFoodsMenu — Uganda menu reference",
+            "url": "https://fastfoodsmenu.com/kfc-menu-prices-in-uganda/",
+            "retrievedAt": "2026-12-29",
+            "status": "third_party_reference"
+          },
+          "price": 16000,
+          "mealPrice": 23000
+        }
+      ],
+      "imageUrl": "https://glovo.dhmedia.io/image/menus-glovo/products/d1c0139d1467c3103763640155238caf4391705985627dd87eb8036d6ecd8425?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+      "imageSource": {
+        "name": "Glovo merchant product image",
+        "url": "https://glovo.dhmedia.io/image/menus-glovo/products/d1c0139d1467c3103763640155238caf4391705985627dd87eb8036d6ecd8425?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+        "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "marketplace_product_image"
+      },
+      "description": "Crispy hash brown patty, lettuce, tomato and Colonel or Zinger dressing."
+    },
+    {
+      "slug": "colonel-burger",
+      "name": "Colonel Burger",
+      "category": "Burgers",
+      "price": 20000,
+      "currency": "UGX",
+      "source": {
+        "name": "KFC Uganda on Glovo (Kampala)",
+        "url": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "merchant_marketplace_listing"
+      },
+      "mealPrice": 27000,
+      "alternativePriceSources": [
+        {
+          "source": {
+            "name": "FastFoodsMenu — Uganda menu reference",
+            "url": "https://fastfoodsmenu.com/kfc-menu-prices-in-uganda/",
+            "retrievedAt": "2026-12-29",
+            "status": "third_party_reference"
+          },
+          "price": 20000,
+          "mealPrice": 27000
+        }
+      ],
+      "imageUrl": "https://glovo.dhmedia.io/image/menus-glovo/products/e37257992141ff276a0d4d8189fab6ef64e6ac1a1b9482d8ea32ccc73b9b731d?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+      "imageSource": {
+        "name": "Glovo merchant product image",
+        "url": "https://glovo.dhmedia.io/image/menus-glovo/products/e37257992141ff276a0d4d8189fab6ef64e6ac1a1b9482d8ea32ccc73b9b731d?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+        "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "marketplace_product_image"
+      },
+      "description": "Original Recipe fillet, lettuce, tomato and Colonel dressing."
+    },
+    {
+      "slug": "zinger-burger",
+      "name": "Zinger Burger",
+      "category": "Burgers",
+      "price": 20000,
+      "currency": "UGX",
+      "source": {
+        "name": "KFC Uganda on Glovo (Kampala)",
+        "url": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "merchant_marketplace_listing"
+      },
+      "mealPrice": 27000,
+      "alternativePriceSources": [
+        {
+          "source": {
+            "name": "FastFoodsMenu — Uganda menu reference",
+            "url": "https://fastfoodsmenu.com/kfc-menu-prices-in-uganda/",
+            "retrievedAt": "2026-12-29",
+            "status": "third_party_reference"
+          },
+          "price": 20000,
+          "mealPrice": 27000
+        }
+      ],
+      "imageUrl": "https://glovo.dhmedia.io/image/menus-glovo/products/f61631bc95ffc3b3bb34073c6203b57c075bd113941d20b13a0f945820e78b63?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+      "imageSource": {
+        "name": "Glovo merchant product image",
+        "url": "https://glovo.dhmedia.io/image/menus-glovo/products/f61631bc95ffc3b3bb34073c6203b57c075bd113941d20b13a0f945820e78b63?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+        "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "marketplace_product_image"
+      },
+      "description": "Chicken fillet with lettuce, tomato and Zinger dressing."
+    },
+    {
+      "slug": "tower-burger",
+      "name": "Tower Burger",
+      "category": "Burgers",
+      "price": 23000,
+      "currency": "UGX",
+      "source": {
+        "name": "KFC Uganda on Glovo (Kampala)",
+        "url": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "merchant_marketplace_listing"
+      },
+      "mealPrice": 30000,
+      "alternativePriceSources": [
+        {
+          "source": {
+            "name": "FastFoodsMenu — Uganda menu reference",
+            "url": "https://fastfoodsmenu.com/kfc-menu-prices-in-uganda/",
+            "retrievedAt": "2026-12-29",
+            "status": "third_party_reference"
+          },
+          "price": 23000,
+          "mealPrice": 30000
+        }
+      ],
+      "imageUrl": "https://glovo.dhmedia.io/image/menus-glovo/products/3cdd74545a2ffada993af9b7552f1d4f9c32f9e007d009090901d92c61d019a6?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+      "imageSource": {
+        "name": "Glovo merchant product image",
+        "url": "https://glovo.dhmedia.io/image/menus-glovo/products/3cdd74545a2ffada993af9b7552f1d4f9c32f9e007d009090901d92c61d019a6?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+        "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "marketplace_product_image"
+      },
+      "description": "Chicken fillet, cheese, lettuce and a golden hash brown."
+    },
+    {
+      "slug": "nyama-nyama-burger",
+      "name": "Nyama Nyama Burger",
+      "category": "Burgers",
+      "price": 30000,
+      "currency": "UGX",
+      "source": {
+        "name": "KFC Uganda on Glovo (Kampala)",
+        "url": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "merchant_marketplace_listing"
+      },
+      "priceRange": [
+        27000,
+        30000
+      ],
+      "mealPrice": 37000,
+      "mealPriceRange": [
+        34000,
+        37000
+      ],
+      "alternativePriceSources": [
+        {
+          "source": {
+            "name": "FastFoodsMenu — Uganda menu reference",
+            "url": "https://fastfoodsmenu.com/kfc-menu-prices-in-uganda/",
+            "retrievedAt": "2026-12-29",
+            "status": "third_party_reference"
+          },
+          "price": 27000,
+          "mealPrice": 34000
+        }
+      ],
+      "imageUrl": "https://glovo.dhmedia.io/image/menus-glovo/products/145bdb5f6607b4eef3ca587ccc93df2ad97af26c1d7a65469cef621e2b566c11?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+      "imageSource": {
+        "name": "Glovo merchant product image",
+        "url": "https://glovo.dhmedia.io/image/menus-glovo/products/145bdb5f6607b4eef3ca587ccc93df2ad97af26c1d7a65469cef621e2b566c11?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+        "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "marketplace_product_image"
+      },
+      "description": "Two chicken fillets, cheese and hash brown with Colonel dressing."
+    },
+    {
+      "slug": "big-boss-burger",
+      "name": "Big Boss Burger",
+      "category": "Burgers",
+      "price": 35000,
+      "currency": "UGX",
+      "source": {
+        "name": "KFC Uganda on Glovo (Kampala)",
+        "url": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "merchant_marketplace_listing"
+      },
+      "mealPrice": 42000,
+      "imageUrl": "https://glovo.dhmedia.io/image/menus-glovo/products/a9838d1ebdd73ed4ec6299139ab20efe63cd734daed7c24ab53f85a1b85e439c?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+      "imageSource": {
+        "name": "Glovo merchant product image",
+        "url": "https://glovo.dhmedia.io/image/menus-glovo/products/a9838d1ebdd73ed4ec6299139ab20efe63cd734daed7c24ab53f85a1b85e439c?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+        "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "marketplace_product_image"
+      },
+      "description": "Two crispy chicken fillets, cheese, lettuce, tomato and signature sauces."
+    },
+    {
+      "slug": "classic-twister",
+      "name": "Classic Twister",
+      "category": "Twisters",
+      "price": 18000,
+      "currency": "UGX",
+      "source": {
+        "name": "KFC Uganda on Glovo (Kampala)",
+        "url": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "merchant_marketplace_listing"
+      },
+      "mealPrice": 25000,
+      "alternativePriceSources": [
+        {
+          "source": {
+            "name": "FastFoodsMenu — Uganda menu reference",
+            "url": "https://fastfoodsmenu.com/kfc-menu-prices-in-uganda/",
+            "retrievedAt": "2026-12-29",
+            "status": "third_party_reference"
+          },
+          "price": 18000,
+          "mealPrice": 25000
+        }
+      ],
+      "imageUrl": "https://glovo.dhmedia.io/image/menus-glovo/products/e4bbb8485ede1416fe46470bf1baa0c40b5a95c6d6f391e59863e1ec1de5fd9e?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+      "imageSource": {
+        "name": "Glovo merchant product image",
+        "url": "https://glovo.dhmedia.io/image/menus-glovo/products/e4bbb8485ede1416fe46470bf1baa0c40b5a95c6d6f391e59863e1ec1de5fd9e?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+        "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "marketplace_product_image"
+      },
+      "description": "Warm tortilla wrap with crispy chicken strips, lettuce, tomato and cheese."
+    },
+    {
+      "slug": "zinger-twister",
+      "name": "Zinger Twister",
+      "category": "Twisters",
+      "price": 18000,
+      "currency": "UGX",
+      "source": {
+        "name": "KFC Uganda on Glovo (Kampala)",
+        "url": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "merchant_marketplace_listing"
+      },
+      "mealPrice": 25000,
+      "alternativePriceSources": [
+        {
+          "source": {
+            "name": "FastFoodsMenu — Uganda menu reference",
+            "url": "https://fastfoodsmenu.com/kfc-menu-prices-in-uganda/",
+            "retrievedAt": "2026-12-29",
+            "status": "third_party_reference"
+          },
+          "price": 18000,
+          "mealPrice": 25000
+        }
+      ],
+      "imageUrl": "https://glovo.dhmedia.io/image/menus-glovo/products/15e21c00780135e062d6d7ea9f462f04193139f8258dc9c2b3657b65dfdb549a?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+      "imageSource": {
+        "name": "Glovo merchant product image",
+        "url": "https://glovo.dhmedia.io/image/menus-glovo/products/15e21c00780135e062d6d7ea9f462f04193139f8258dc9c2b3657b65dfdb549a?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+        "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "marketplace_product_image"
+      },
+      "description": "Warm tortilla wrap with crispy chicken strips, lettuce, tomato and Zinger sauce."
+    },
+    {
+      "slug": "boxmaster",
+      "name": "Boxmaster",
+      "category": "Twisters",
+      "price": 24500,
+      "currency": "UGX",
+      "source": {
+        "name": "VibenCare — KFC Victoria Mall menu",
+        "url": "https://vibencare.com/explore/uganda-places/kfc-victoria-mall-entebbe-wakiso",
+        "retrievedAt": "2026-12-29",
+        "status": "third_party_branch_reference"
+      },
+      "mealPrice": 31500,
+      "alternativePriceSources": [
+        {
+          "source": {
+            "name": "FastFoodsMenu — Uganda menu reference",
+            "url": "https://fastfoodsmenu.com/kfc-menu-prices-in-uganda/",
+            "retrievedAt": "2026-12-29",
+            "status": "third_party_reference"
+          },
+          "price": 23000,
+          "mealPrice": 30000
+        }
+      ],
+      "imageUrl": null,
+      "imageStatus": "No distinct verified product image located in the reviewed sources; withheld from the photo grid.",
+      "priceRange": [
+        23000,
+        24500
+      ],
+      "mealPriceRange": [
+        30000,
+        31500
+      ]
+    },
+    {
+      "slug": "streetwise-1",
+      "name": "Streetwise 1",
+      "category": "Streetwise",
+      "price": 13500,
+      "currency": "UGX",
+      "source": {
+        "name": "KFC Uganda on Glovo (Kampala)",
+        "url": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "merchant_marketplace_listing"
+      },
+      "priceRange": [
+        12000,
+        13500
+      ],
+      "alternativePriceSources": [
+        {
+          "source": {
+            "name": "FastFoodsMenu — Uganda menu reference",
+            "url": "https://fastfoodsmenu.com/kfc-menu-prices-in-uganda/",
+            "retrievedAt": "2026-12-29",
+            "status": "third_party_reference"
+          },
+          "price": 12000
+        }
+      ],
+      "imageUrl": "https://glovo.dhmedia.io/image/menus-glovo/products/a66d70e74dda256b9bdf717eb1c7f7dc1b50635c520304a91103e63ba0f4a2ad?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+      "imageSource": {
+        "name": "Glovo merchant product image",
+        "url": "https://glovo.dhmedia.io/image/menus-glovo/products/a66d70e74dda256b9bdf717eb1c7f7dc1b50635c520304a91103e63ba0f4a2ad?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+        "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "marketplace_product_image"
+      }
+    },
+    {
+      "slug": "streetwise-1-crunch",
+      "name": "Streetwise 1 Crunch",
+      "category": "Streetwise",
+      "price": 12000,
+      "currency": "UGX",
+      "source": {
+        "name": "KFC Uganda on Glovo (Kampala)",
+        "url": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "merchant_marketplace_listing"
+      },
+      "imageUrl": "https://glovo.dhmedia.io/image/menus-glovo/products/3af0af21beb7f3a27be2fe97997771b0cdde8a42da48894474238b71f5898a15?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+      "imageSource": {
+        "name": "Glovo merchant product image",
+        "url": "https://glovo.dhmedia.io/image/menus-glovo/products/3af0af21beb7f3a27be2fe97997771b0cdde8a42da48894474238b71f5898a15?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+        "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "marketplace_product_image"
+      }
+    },
+    {
+      "slug": "streetwise-spicy-rice-1",
+      "name": "Streetwise Spicy Rice 1",
+      "category": "Streetwise",
+      "price": 14000,
+      "currency": "UGX",
+      "source": {
+        "name": "KFC Uganda on Glovo (Kampala)",
+        "url": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "merchant_marketplace_listing"
+      },
+      "imageUrl": "https://glovo.dhmedia.io/image/menus-glovo/products/5d51f7f7560c5759773234c79ffdb69855a32b2057b5b31151feeb171170c3f6?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+      "imageSource": {
+        "name": "Glovo merchant product image",
+        "url": "https://glovo.dhmedia.io/image/menus-glovo/products/5d51f7f7560c5759773234c79ffdb69855a32b2057b5b31151feeb171170c3f6?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+        "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "marketplace_product_image"
+      }
+    },
+    {
+      "slug": "streetwise-1-large",
+      "name": "Streetwise 1 Large",
+      "category": "Streetwise",
+      "price": 16000,
+      "currency": "UGX",
+      "source": {
+        "name": "VibenCare — KFC Victoria Mall menu",
+        "url": "https://vibencare.com/explore/uganda-places/kfc-victoria-mall-entebbe-wakiso",
+        "retrievedAt": "2026-12-29",
+        "status": "third_party_branch_reference"
+      },
+      "imageUrl": null,
+      "imageStatus": "No distinct verified product image located in the reviewed sources; withheld from the photo grid."
+    },
+    {
+      "slug": "streetwise-1-with-rice",
+      "name": "Streetwise 1 with Rice",
+      "category": "Streetwise",
+      "price": 14000,
+      "currency": "UGX",
+      "source": {
+        "name": "VibenCare — KFC Victoria Mall menu",
+        "url": "https://vibencare.com/explore/uganda-places/kfc-victoria-mall-entebbe-wakiso",
+        "retrievedAt": "2026-12-29",
+        "status": "third_party_branch_reference"
+      },
+      "imageUrl": null,
+      "imageStatus": "No distinct verified product image located in the reviewed sources; withheld from the photo grid."
+    },
+    {
+      "slug": "streetwise-2",
+      "name": "Streetwise 2",
+      "category": "Streetwise",
+      "price": 17500,
+      "currency": "UGX",
+      "source": {
+        "name": "KFC Uganda on Glovo (Kampala)",
+        "url": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "merchant_marketplace_listing"
+      },
+      "priceRange": [
+        15000,
+        17500
+      ],
+      "alternativePriceSources": [
+        {
+          "source": {
+            "name": "FastFoodsMenu — Uganda menu reference",
+            "url": "https://fastfoodsmenu.com/kfc-menu-prices-in-uganda/",
+            "retrievedAt": "2026-12-29",
+            "status": "third_party_reference"
+          },
+          "price": 16500
+        },
+        {
+          "source": {
+            "name": "VibenCare — KFC Victoria Mall menu",
+            "url": "https://vibencare.com/explore/uganda-places/kfc-victoria-mall-entebbe-wakiso",
+            "retrievedAt": "2026-12-29",
+            "status": "third_party_branch_reference"
+          },
+          "price": 15000
+        }
+      ],
+      "imageUrl": "https://glovo.dhmedia.io/image/menus-glovo/products/f68ef082107db695311cc03bfcf592cd5451de9f7b1cd62d31012d3efb3c6394?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+      "imageSource": {
+        "name": "Glovo merchant product image",
+        "url": "https://glovo.dhmedia.io/image/menus-glovo/products/f68ef082107db695311cc03bfcf592cd5451de9f7b1cd62d31012d3efb3c6394?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+        "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "marketplace_product_image"
+      }
+    },
+    {
+      "slug": "streetwise-2-crunch",
+      "name": "Streetwise 2 Crunch",
+      "category": "Streetwise",
+      "price": 15500,
+      "currency": "UGX",
+      "source": {
+        "name": "KFC Uganda on Glovo (Kampala)",
+        "url": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "merchant_marketplace_listing"
+      },
+      "imageUrl": "https://glovo.dhmedia.io/image/menus-glovo/products/c037ef5eb27b4e9fd916540802d0908a71c45097bb71a8d6e76623fceb9fce52?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+      "imageSource": {
+        "name": "Glovo merchant product image",
+        "url": "https://glovo.dhmedia.io/image/menus-glovo/products/c037ef5eb27b4e9fd916540802d0908a71c45097bb71a8d6e76623fceb9fce52?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+        "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "marketplace_product_image"
+      }
+    },
+    {
+      "slug": "streetwise-2-large",
+      "name": "Streetwise 2 Large",
+      "category": "Streetwise",
+      "price": 20000,
+      "currency": "UGX",
+      "source": {
+        "name": "KFC Uganda on Glovo (Kampala)",
+        "url": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "merchant_marketplace_listing"
+      },
+      "priceRange": [
+        17500,
+        20000
+      ],
+      "alternativePriceSources": [
+        {
+          "source": {
+            "name": "VibenCare — KFC Victoria Mall menu",
+            "url": "https://vibencare.com/explore/uganda-places/kfc-victoria-mall-entebbe-wakiso",
+            "retrievedAt": "2026-12-29",
+            "status": "third_party_branch_reference"
+          },
+          "price": 17500
+        },
+        {
+          "source": {
+            "name": "VibenCare — KFC Victoria Mall menu",
+            "url": "https://vibencare.com/explore/uganda-places/kfc-victoria-mall-entebbe-wakiso",
+            "retrievedAt": "2026-12-29",
+            "status": "third_party_branch_reference"
+          },
+          "price": 19500
+        }
+      ],
+      "imageUrl": "https://glovo.dhmedia.io/image/menus-glovo/products/a82bdbef576503c20e8c9d72bdda0600ca41bbc6e5a8227c9d95832eaa6b0ece?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+      "imageSource": {
+        "name": "Glovo merchant product image",
+        "url": "https://glovo.dhmedia.io/image/menus-glovo/products/a82bdbef576503c20e8c9d72bdda0600ca41bbc6e5a8227c9d95832eaa6b0ece?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+        "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "marketplace_product_image"
+      },
+      "mealPrice": 22000,
+      "mealPriceRange": [
+        19500,
+        22000
+      ]
+    },
+    {
+      "slug": "streetwise-2-spicy-rice",
+      "name": "Streetwise 2 Spicy Rice",
+      "category": "Streetwise",
+      "price": 18000,
+      "currency": "UGX",
+      "source": {
+        "name": "KFC Uganda on Glovo (Kampala)",
+        "url": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "merchant_marketplace_listing"
+      },
+      "imageUrl": "https://glovo.dhmedia.io/image/menus-glovo/products/bcc456320d1318ae36c97a218eeac9905715117b7c28180299dcca45993b587f?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+      "imageSource": {
+        "name": "Glovo merchant product image",
+        "url": "https://glovo.dhmedia.io/image/menus-glovo/products/bcc456320d1318ae36c97a218eeac9905715117b7c28180299dcca45993b587f?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+        "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "marketplace_product_image"
+      }
+    },
+    {
+      "slug": "streetwise-3",
+      "name": "Streetwise 3",
+      "category": "Streetwise",
+      "price": 24500,
+      "currency": "UGX",
+      "source": {
+        "name": "KFC Uganda on Glovo (Kampala)",
+        "url": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "merchant_marketplace_listing"
+      },
+      "priceRange": [
+        21000,
+        24500
+      ],
+      "alternativePriceSources": [
+        {
+          "source": {
+            "name": "VibenCare — KFC Victoria Mall menu",
+            "url": "https://vibencare.com/explore/uganda-places/kfc-victoria-mall-entebbe-wakiso",
+            "retrievedAt": "2026-12-29",
+            "status": "third_party_branch_reference"
+          },
+          "price": 21000
+        },
+        {
+          "source": {
+            "name": "VibenCare — KFC Victoria Mall menu",
+            "url": "https://vibencare.com/explore/uganda-places/kfc-victoria-mall-entebbe-wakiso",
+            "retrievedAt": "2026-12-29",
+            "status": "third_party_branch_reference"
+          },
+          "price": 23000
+        }
+      ],
+      "imageUrl": "https://glovo.dhmedia.io/image/menus-glovo/products/c9d3aa80a7be1b73af6316bb51d2c437551988d42e122333cf9454b5db251b5a?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+      "imageSource": {
+        "name": "Glovo merchant product image",
+        "url": "https://glovo.dhmedia.io/image/menus-glovo/products/c9d3aa80a7be1b73af6316bb51d2c437551988d42e122333cf9454b5db251b5a?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+        "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "marketplace_product_image"
+      },
+      "mealPrice": 26500,
+      "mealPriceRange": [
+        23000,
+        26500
+      ]
+    },
+    {
+      "slug": "streetwise-3-large",
+      "name": "Streetwise 3 Large",
+      "category": "Streetwise",
+      "price": 27000,
+      "currency": "UGX",
+      "source": {
+        "name": "KFC Uganda on Glovo (Kampala)",
+        "url": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "merchant_marketplace_listing"
+      },
+      "priceRange": [
+        23500,
+        27000
+      ],
+      "alternativePriceSources": [
+        {
+          "source": {
+            "name": "VibenCare — KFC Victoria Mall menu",
+            "url": "https://vibencare.com/explore/uganda-places/kfc-victoria-mall-entebbe-wakiso",
+            "retrievedAt": "2026-12-29",
+            "status": "third_party_branch_reference"
+          },
+          "price": 23500
+        },
+        {
+          "source": {
+            "name": "VibenCare — KFC Victoria Mall menu",
+            "url": "https://vibencare.com/explore/uganda-places/kfc-victoria-mall-entebbe-wakiso",
+            "retrievedAt": "2026-12-29",
+            "status": "third_party_branch_reference"
+          },
+          "price": 25500
+        }
+      ],
+      "imageUrl": "https://glovo.dhmedia.io/image/menus-glovo/products/0392d25187e0fd36940d859638db7e2130a10452cea0e0633b0001c93900b27b?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+      "imageSource": {
+        "name": "Glovo merchant product image",
+        "url": "https://glovo.dhmedia.io/image/menus-glovo/products/0392d25187e0fd36940d859638db7e2130a10452cea0e0633b0001c93900b27b?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+        "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "marketplace_product_image"
+      },
+      "mealPrice": 29000,
+      "mealPriceRange": [
+        25500,
+        29000
+      ]
+    },
+    {
+      "slug": "streetwise-3-crunch",
+      "name": "Streetwise 3 Crunch",
+      "category": "Streetwise",
+      "price": 19000,
+      "currency": "UGX",
+      "source": {
+        "name": "KFC Uganda on Glovo (Kampala)",
+        "url": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "merchant_marketplace_listing"
+      },
+      "imageUrl": "https://glovo.dhmedia.io/image/menus-glovo/products/1785058181d3c543cd61c6831a83c380832108c1c53bb6fe011350a2ec969503?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+      "imageSource": {
+        "name": "Glovo merchant product image",
+        "url": "https://glovo.dhmedia.io/image/menus-glovo/products/1785058181d3c543cd61c6831a83c380832108c1c53bb6fe011350a2ec969503?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+        "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "marketplace_product_image"
+      }
+    },
+    {
+      "slug": "streetwise-5pc",
+      "name": "Streetwise 5pc",
+      "category": "Streetwise",
+      "price": 40000,
+      "currency": "UGX",
+      "source": {
+        "name": "FastFoodsMenu — Uganda menu reference",
+        "url": "https://fastfoodsmenu.com/kfc-menu-prices-in-uganda/",
+        "retrievedAt": "2026-12-29",
+        "status": "third_party_reference"
+      },
+      "imageUrl": null,
+      "imageStatus": "No distinct verified product image located in the reviewed sources; withheld from the photo grid.",
+      "mealPrice": 43000
+    },
+    {
+      "slug": "streetwise-5-large",
+      "name": "Streetwise 5 Large",
+      "category": "Streetwise",
+      "price": 47000,
+      "currency": "UGX",
+      "source": {
+        "name": "KFC Uganda on Glovo (Kampala)",
+        "url": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "merchant_marketplace_listing"
+      },
+      "imageUrl": "https://glovo.dhmedia.io/image/menus-glovo/products/14ed8f23e4eb74511bd1607d9d4cb535551174ff3334c26d6ce0635bd59d8bec?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+      "imageSource": {
+        "name": "Glovo merchant product image",
+        "url": "https://glovo.dhmedia.io/image/menus-glovo/products/14ed8f23e4eb74511bd1607d9d4cb535551174ff3334c26d6ce0635bd59d8bec?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+        "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "marketplace_product_image"
+      },
+      "mealPrice": 50000,
+      "alternativePriceSources": [
+        {
+          "source": {
+            "name": "VibenCare — KFC Victoria Mall menu",
+            "url": "https://vibencare.com/explore/uganda-places/kfc-victoria-mall-entebbe-wakiso",
+            "retrievedAt": "2026-12-29",
+            "status": "third_party_branch_reference"
+          },
+          "price": 50000
+        }
+      ]
+    },
+    {
+      "slug": "streetwise-7",
+      "name": "Streetwise 7",
+      "category": "Streetwise",
+      "price": 56000,
+      "currency": "UGX",
+      "source": {
+        "name": "KFC Uganda on Glovo (Kampala)",
+        "url": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "merchant_marketplace_listing"
+      },
+      "priceRange": [
+        55500,
+        56000
+      ],
+      "alternativePriceSources": [
+        {
+          "source": {
+            "name": "FastFoodsMenu — Uganda menu reference",
+            "url": "https://fastfoodsmenu.com/kfc-menu-prices-in-uganda/",
+            "retrievedAt": "2026-12-29",
+            "status": "third_party_reference"
+          },
+          "price": 55500
+        }
+      ],
+      "imageUrl": "https://glovo.dhmedia.io/image/menus-glovo/products/e9c64253edfd29e9f86d05460c4f76b1108d2e77f2a8ca8fbea27a0e20a7d831?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+      "imageSource": {
+        "name": "Glovo merchant product image",
+        "url": "https://glovo.dhmedia.io/image/menus-glovo/products/e9c64253edfd29e9f86d05460c4f76b1108d2e77f2a8ca8fbea27a0e20a7d831?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+        "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "marketplace_product_image"
+      }
+    },
+    {
+      "slug": "streetwise-9",
+      "name": "Streetwise 9",
+      "category": "Streetwise",
+      "price": 69000,
+      "currency": "UGX",
+      "source": {
+        "name": "KFC Uganda on Glovo (Kampala)",
+        "url": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "merchant_marketplace_listing"
+      },
+      "imageUrl": null,
+      "imageStatus": "No distinct verified product image located in the reviewed sources; withheld from the photo grid."
+    },
+    {
+      "slug": "4-zinger-wings",
+      "name": "4 Zinger Wings",
+      "category": "Wings",
+      "price": 10000,
+      "currency": "UGX",
+      "source": {
+        "name": "KFC Uganda on Glovo (Kampala)",
+        "url": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "merchant_marketplace_listing"
+      },
+      "imageUrl": "https://glovo.dhmedia.io/image/menus-glovo/products/d4a90d89c43f504d0ac1b785df467c8e8ad5153db4433a95fa237146fdd35508?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+      "imageSource": {
+        "name": "Glovo merchant product image",
+        "url": "https://glovo.dhmedia.io/image/menus-glovo/products/d4a90d89c43f504d0ac1b785df467c8e8ad5153db4433a95fa237146fdd35508?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+        "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "marketplace_product_image"
+      }
+    },
+    {
+      "slug": "4-sticky-wings",
+      "name": "4 Sticky Wings",
+      "category": "Wings",
+      "price": 11000,
+      "currency": "UGX",
+      "source": {
+        "name": "KFC Uganda on Glovo (Kampala)",
+        "url": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "merchant_marketplace_listing"
+      },
+      "imageUrl": null,
+      "imageStatus": "No distinct verified product image located in the reviewed sources; withheld from the photo grid.",
+      "description": "Four Zinger wings dunked in honey, ginger and soy sauce."
+    },
+    {
+      "slug": "4-maple-dunked-wings",
+      "name": "4 Maple Dunked Wings",
+      "category": "Wings",
+      "price": 11000,
+      "currency": "UGX",
+      "source": {
+        "name": "User-supplied menu brief",
+        "url": null,
+        "retrievedAt": "2026-12-29",
+        "status": "user_supplied_unverified"
+      },
+      "imageUrl": null,
+      "imageStatus": "No distinct verified product image located in the reviewed sources; withheld from the photo grid."
+    },
+    {
+      "slug": "8-zinger-wings",
+      "name": "8 Zinger Wings",
+      "category": "Wings",
+      "price": 18000,
+      "currency": "UGX",
+      "source": {
+        "name": "KFC Uganda on Glovo (Kampala)",
+        "url": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "merchant_marketplace_listing"
+      },
+      "imageUrl": "https://glovo.dhmedia.io/image/menus-glovo/products/a17cd82fe9700e8cfe70ed778483a5b01d8bb6bc72ae3b6dd687b0560c69afd2?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+      "imageSource": {
+        "name": "Glovo merchant product image",
+        "url": "https://glovo.dhmedia.io/image/menus-glovo/products/a17cd82fe9700e8cfe70ed778483a5b01d8bb6bc72ae3b6dd687b0560c69afd2?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+        "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "marketplace_product_image"
+      }
+    },
+    {
+      "slug": "8-sticky-wings",
+      "name": "8 Sticky Wings",
+      "category": "Wings",
+      "price": 20000,
+      "currency": "UGX",
+      "source": {
+        "name": "KFC Uganda on Glovo (Kampala)",
+        "url": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "merchant_marketplace_listing"
+      },
+      "imageUrl": null,
+      "imageStatus": "No distinct verified product image located in the reviewed sources; withheld from the photo grid."
+    },
+    {
+      "slug": "8-maple-dunked-wings",
+      "name": "8 Maple Dunked Wings",
+      "category": "Wings",
+      "price": 20000,
+      "currency": "UGX",
+      "source": {
+        "name": "User-supplied menu brief",
+        "url": null,
+        "retrievedAt": "2026-12-29",
+        "status": "user_supplied_unverified"
+      },
+      "imageUrl": null,
+      "imageStatus": "No distinct verified product image located in the reviewed sources; withheld from the photo grid."
+    },
+    {
+      "slug": "wingman",
+      "name": "Wingman",
+      "category": "Wings",
+      "price": 19000,
+      "currency": "UGX",
+      "source": {
+        "name": "KFC Uganda on Glovo (Kampala)",
+        "url": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "merchant_marketplace_listing"
+      },
+      "priceRange": [
+        18000,
+        19000
+      ],
+      "alternativePriceSources": [
+        {
+          "source": {
+            "name": "FastFoodsMenu — Uganda menu reference",
+            "url": "https://fastfoodsmenu.com/kfc-menu-prices-in-uganda/",
+            "retrievedAt": "2026-12-29",
+            "status": "third_party_reference"
+          },
+          "price": 18000
+        }
+      ],
+      "imageUrl": "https://glovo.dhmedia.io/image/menus-glovo/products/2f6cb31827615b438f5c720452372c4bd7a5c833fc4542596c6f7241c139db78?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+      "imageSource": {
+        "name": "Glovo merchant product image",
+        "url": "https://glovo.dhmedia.io/image/menus-glovo/products/2f6cb31827615b438f5c720452372c4bd7a5c833fc4542596c6f7241c139db78?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+        "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "marketplace_product_image"
+      },
+      "description": "Five wings with regular chips and a 330ml soda."
+    },
+    {
+      "slug": "wingman-sticky",
+      "name": "Wingman Sticky",
+      "category": "Wings",
+      "price": 20000,
+      "currency": "UGX",
+      "source": {
+        "name": "KFC Uganda on Glovo (Kampala)",
+        "url": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "merchant_marketplace_listing"
+      },
+      "priceRange": [
+        19000,
+        20000
+      ],
+      "alternativePriceSources": [
+        {
+          "source": {
+            "name": "FastFoodsMenu — Uganda menu reference",
+            "url": "https://fastfoodsmenu.com/kfc-menu-prices-in-uganda/",
+            "retrievedAt": "2026-12-29",
+            "status": "third_party_reference"
+          },
+          "price": 19000
+        }
+      ],
+      "imageUrl": null,
+      "imageStatus": "No distinct verified product image located in the reviewed sources; withheld from the photo grid."
+    },
+    {
+      "slug": "wingman-maple-chipotle",
+      "name": "Wingman Maple Chipotle",
+      "category": "Wings",
+      "price": 20000,
+      "currency": "UGX",
+      "source": {
+        "name": "KFC Uganda on Glovo (Kampala)",
+        "url": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "merchant_marketplace_listing"
+      },
+      "imageUrl": null,
+      "imageStatus": "No distinct verified product image located in the reviewed sources; withheld from the photo grid."
+    },
+    {
+      "slug": "12-zinger-wings",
+      "name": "12 Zinger Wings",
+      "category": "Wings",
+      "price": 25000,
+      "currency": "UGX",
+      "source": {
+        "name": "KFC Uganda on Glovo (Kampala)",
+        "url": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "merchant_marketplace_listing"
+      },
+      "imageUrl": "https://glovo.dhmedia.io/image/menus-glovo/products/79ebf91d5b674fe7de9e1354d736b6f4abf25bd6f80104c279696f8895aa96cd?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+      "imageSource": {
+        "name": "Glovo merchant product image",
+        "url": "https://glovo.dhmedia.io/image/menus-glovo/products/79ebf91d5b674fe7de9e1354d736b6f4abf25bd6f80104c279696f8895aa96cd?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+        "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "marketplace_product_image"
+      }
+    },
+    {
+      "slug": "12-sticky-wings",
+      "name": "12 Sticky Wings",
+      "category": "Wings",
+      "price": 29000,
+      "currency": "UGX",
+      "source": {
+        "name": "KFC Uganda on Glovo (Kampala)",
+        "url": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "merchant_marketplace_listing"
+      },
+      "priceRange": [
+        28000,
+        29000
+      ],
+      "alternativePriceSources": [
+        {
+          "source": {
+            "name": "FastFoodsMenu — Uganda menu reference",
+            "url": "https://fastfoodsmenu.com/kfc-menu-prices-in-uganda/",
+            "retrievedAt": "2026-12-29",
+            "status": "third_party_reference"
+          },
+          "price": 28000
+        }
+      ],
+      "imageUrl": null,
+      "imageStatus": "No distinct verified product image located in the reviewed sources; withheld from the photo grid."
+    },
+    {
+      "slug": "12-maple-dunked-wings",
+      "name": "12 Maple Dunked Wings",
+      "category": "Wings",
+      "price": 29000,
+      "currency": "UGX",
+      "source": {
+        "name": "User-supplied menu brief",
+        "url": null,
+        "retrievedAt": "2026-12-29",
+        "status": "user_supplied_unverified"
+      },
+      "imageUrl": null,
+      "imageStatus": "No distinct verified product image located in the reviewed sources; withheld from the photo grid."
+    },
+    {
+      "slug": "3-crispy-strips",
+      "name": "3 Crispy Strips",
+      "category": "Snacks & Sides",
+      "price": 15000,
+      "currency": "UGX",
+      "source": {
+        "name": "KFC Uganda on Glovo (Kampala)",
+        "url": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "merchant_marketplace_listing"
+      },
+      "priceRange": [
+        14000,
+        15000
+      ],
+      "alternativePriceSources": [
+        {
+          "source": {
+            "name": "FastFoodsMenu — Uganda menu reference",
+            "url": "https://fastfoodsmenu.com/kfc-menu-prices-in-uganda/",
+            "retrievedAt": "2026-12-29",
+            "status": "third_party_reference"
+          },
+          "price": 14000
+        }
+      ],
+      "imageUrl": null,
+      "imageStatus": "No distinct verified product image located in the reviewed sources; withheld from the photo grid."
+    },
+    {
+      "slug": "crispy-strips-meal",
+      "name": "Crispy Strips Meal",
+      "category": "Snacks & Sides",
+      "price": 21000,
+      "currency": "UGX",
+      "source": {
+        "name": "KFC Uganda on Glovo (Kampala)",
+        "url": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "merchant_marketplace_listing"
+      },
+      "priceRange": [
+        20000,
+        21000
+      ],
+      "alternativePriceSources": [
+        {
+          "source": {
+            "name": "FastFoodsMenu — Uganda menu reference",
+            "url": "https://fastfoodsmenu.com/kfc-menu-prices-in-uganda/",
+            "retrievedAt": "2026-12-29",
+            "status": "third_party_reference"
+          },
+          "price": 20000
+        }
+      ],
+      "imageUrl": null,
+      "imageStatus": "No distinct verified product image located in the reviewed sources; withheld from the photo grid."
+    },
+    {
+      "slug": "crispy-fillet-meal",
+      "name": "Crispy Fillet Meal",
+      "category": "Snacks & Sides",
+      "price": 21000,
+      "currency": "UGX",
+      "source": {
+        "name": "KFC Uganda on Glovo (Kampala)",
+        "url": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "merchant_marketplace_listing"
+      },
+      "imageUrl": "https://glovo.dhmedia.io/image/menus-glovo/products/cf573630c91a681d7f0b5fd909785bbe62dde843615155ff232d42b79cce52e4?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+      "imageSource": {
+        "name": "Glovo merchant product image",
+        "url": "https://glovo.dhmedia.io/image/menus-glovo/products/cf573630c91a681d7f0b5fd909785bbe62dde843615155ff232d42b79cce52e4?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+        "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "marketplace_product_image"
+      },
+      "description": "Three crispy fillets, regular chips and a 330ml soda."
+    },
+    {
+      "slug": "3-crispy-fillets",
+      "name": "3 Crispy Fillets",
+      "category": "Snacks & Sides",
+      "price": 15000,
+      "currency": "UGX",
+      "source": {
+        "name": "KFC Uganda on Glovo (Kampala)",
+        "url": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "merchant_marketplace_listing"
+      },
+      "imageUrl": "https://glovo.dhmedia.io/image/menus-glovo/products/ac37137c987ef768049976ef5058fef3d24613d5b1b0d262ae00d6d9ef475a90?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+      "imageSource": {
+        "name": "Glovo merchant product image",
+        "url": "https://glovo.dhmedia.io/image/menus-glovo/products/ac37137c987ef768049976ef5058fef3d24613d5b1b0d262ae00d6d9ef475a90?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+        "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "marketplace_product_image"
+      },
+      "description": "Three crispy fillets served with a Colonel sauce dip."
+    },
+    {
+      "slug": "spicy-rice",
+      "name": "Spicy Rice",
+      "category": "Snacks & Sides",
+      "price": 9000,
+      "currency": "UGX",
+      "source": {
+        "name": "FastFoodsMenu — Uganda menu reference",
+        "url": "https://fastfoodsmenu.com/kfc-menu-prices-in-uganda/",
+        "retrievedAt": "2026-12-29",
+        "status": "third_party_reference"
+      },
+      "imageUrl": null,
+      "imageStatus": "No distinct verified product image located in the reviewed sources; withheld from the photo grid."
+    },
+    {
+      "slug": "spicy-rice-bowl",
+      "name": "Spicy Rice Bowl",
+      "category": "Snacks & Sides",
+      "price": 10000,
+      "currency": "UGX",
+      "source": {
+        "name": "KFC Uganda on Glovo (Kampala)",
+        "url": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "merchant_marketplace_listing"
+      },
+      "priceRange": [
+        9000,
+        10000
+      ],
+      "alternativePriceSources": [
+        {
+          "source": {
+            "name": "FastFoodsMenu — Uganda menu reference",
+            "url": "https://fastfoodsmenu.com/kfc-menu-prices-in-uganda/",
+            "retrievedAt": "2026-12-29",
+            "status": "third_party_reference"
+          },
+          "price": 9000
+        }
+      ],
+      "imageUrl": "https://glovo.dhmedia.io/image/menus-glovo/products/92018da5ffefd5130e3f0131a98f99bdb1da728cc0e4045e1d1a98485f63e071?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+      "imageSource": {
+        "name": "Glovo merchant product image",
+        "url": "https://glovo.dhmedia.io/image/menus-glovo/products/92018da5ffefd5130e3f0131a98f99bdb1da728cc0e4045e1d1a98485f63e071?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+        "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "marketplace_product_image"
+      }
+    },
+    {
+      "slug": "regular-chips",
+      "name": "Regular Chips",
+      "category": "Snacks & Sides",
+      "price": 9000,
+      "currency": "UGX",
+      "source": {
+        "name": "KFC Uganda on Glovo (Kampala)",
+        "url": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "merchant_marketplace_listing"
+      },
+      "imageUrl": "https://glovo.dhmedia.io/image/menus-glovo/products/d598d3f585a47b03819d7da68a1cf9aa9ab3b475f5ff7bd57a96d88527546525?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+      "imageSource": {
+        "name": "Glovo merchant product image",
+        "url": "https://glovo.dhmedia.io/image/menus-glovo/products/d598d3f585a47b03819d7da68a1cf9aa9ab3b475f5ff7bd57a96d88527546525?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+        "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "marketplace_product_image"
+      }
+    },
+    {
+      "slug": "large-chips",
+      "name": "Large Chips",
+      "category": "Snacks & Sides",
+      "price": 12000,
+      "currency": "UGX",
+      "source": {
+        "name": "KFC Uganda on Glovo (Kampala)",
+        "url": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "merchant_marketplace_listing"
+      },
+      "imageUrl": "https://glovo.dhmedia.io/image/menus-glovo/products/a4e522b523e5c81551ce26632f3861e1997816c77dd050e92c458bfdc05f8270?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+      "imageSource": {
+        "name": "Glovo merchant product image",
+        "url": "https://glovo.dhmedia.io/image/menus-glovo/products/a4e522b523e5c81551ce26632f3861e1997816c77dd050e92c458bfdc05f8270?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+        "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "marketplace_product_image"
+      }
+    },
+    {
+      "slug": "family-chips",
+      "name": "Family Chips",
+      "category": "Snacks & Sides",
+      "price": 15000,
+      "currency": "UGX",
+      "source": {
+        "name": "KFC Uganda on Glovo (Kampala)",
+        "url": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "merchant_marketplace_listing"
+      },
+      "imageUrl": "https://glovo.dhmedia.io/image/menus-glovo/products/5af3a2c43eed9f1c96508ff6769d23d95d2be8ce47eef70713af4b2b5e1a462e?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+      "imageSource": {
+        "name": "Glovo merchant product image",
+        "url": "https://glovo.dhmedia.io/image/menus-glovo/products/5af3a2c43eed9f1c96508ff6769d23d95d2be8ce47eef70713af4b2b5e1a462e?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+        "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "marketplace_product_image"
+      }
+    },
+    {
+      "slug": "regular-coleslaw",
+      "name": "Regular Coleslaw",
+      "category": "Snacks & Sides",
+      "price": 7000,
+      "currency": "UGX",
+      "source": {
+        "name": "KFC Uganda on Glovo (Kampala)",
+        "url": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "merchant_marketplace_listing"
+      },
+      "imageUrl": "https://glovo.dhmedia.io/image/menus-glovo/products/3df6c378d75df4588055740675c278448a2f718a5afe5d53ccc8886e40d7ea14?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+      "imageSource": {
+        "name": "Glovo merchant product image",
+        "url": "https://glovo.dhmedia.io/image/menus-glovo/products/3df6c378d75df4588055740675c278448a2f718a5afe5d53ccc8886e40d7ea14?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+        "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "marketplace_product_image"
+      }
+    },
+    {
+      "slug": "large-coleslaw",
+      "name": "Large Coleslaw",
+      "category": "Snacks & Sides",
+      "price": 10000,
+      "currency": "UGX",
+      "source": {
+        "name": "KFC Uganda on Glovo (Kampala)",
+        "url": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "merchant_marketplace_listing"
+      },
+      "imageUrl": null,
+      "imageStatus": "No distinct verified product image located in the reviewed sources; withheld from the photo grid."
+    },
+    {
+      "slug": "chicken-bites-8",
+      "name": "Chicken Bites — 8 pcs",
+      "category": "Snacks & Sides",
+      "price": 7000,
+      "currency": "UGX",
+      "source": {
+        "name": "FastFoodsMenu — Uganda menu reference",
+        "url": "https://fastfoodsmenu.com/kfc-menu-prices-in-uganda/",
+        "retrievedAt": "2026-12-29",
+        "status": "third_party_reference"
+      },
+      "imageUrl": null,
+      "imageStatus": "No distinct verified product image located in the reviewed sources; withheld from the photo grid."
+    },
+    {
+      "slug": "chicken-bites-16",
+      "name": "Chicken Bites — 16 pcs",
+      "category": "Snacks & Sides",
+      "price": 12000,
+      "currency": "UGX",
+      "source": {
+        "name": "FastFoodsMenu — Uganda menu reference",
+        "url": "https://fastfoodsmenu.com/kfc-menu-prices-in-uganda/",
+        "retrievedAt": "2026-12-29",
+        "status": "third_party_reference"
+      },
+      "imageUrl": null,
+      "imageStatus": "No distinct verified product image located in the reviewed sources; withheld from the photo grid."
+    },
+    {
+      "slug": "chicken-bites-24",
+      "name": "Chicken Bites — 24 pcs",
+      "category": "Snacks & Sides",
+      "price": 16000,
+      "currency": "UGX",
+      "source": {
+        "name": "FastFoodsMenu — Uganda menu reference",
+        "url": "https://fastfoodsmenu.com/kfc-menu-prices-in-uganda/",
+        "retrievedAt": "2026-12-29",
+        "status": "third_party_reference"
+      },
+      "imageUrl": null,
+      "imageStatus": "No distinct verified product image located in the reviewed sources; withheld from the photo grid."
+    },
+    {
+      "slug": "tortilla-chips",
+      "name": "Tortilla Chips",
+      "category": "Snacks & Sides",
+      "price": 6000,
+      "currency": "UGX",
+      "source": {
+        "name": "KFC Uganda on Glovo (Kampala)",
+        "url": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "merchant_marketplace_listing"
+      },
+      "imageUrl": "https://glovo.dhmedia.io/image/menus-glovo/products/9bc8fc5393d90ec648befb4417fa6c6081afa50d07c77ba12a4128a6dcd3168a?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+      "imageSource": {
+        "name": "Glovo merchant product image",
+        "url": "https://glovo.dhmedia.io/image/menus-glovo/products/9bc8fc5393d90ec648befb4417fa6c6081afa50d07c77ba12a4128a6dcd3168a?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+        "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "marketplace_product_image"
+      }
+    },
+    {
+      "slug": "oreo-krusher",
+      "name": "Oreo Krusher",
+      "category": "Krushers",
+      "price": 12000,
+      "currency": "UGX",
+      "source": {
+        "name": "KFC Uganda on Glovo (Kampala)",
+        "url": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "merchant_marketplace_listing"
+      },
+      "imageUrl": "https://glovo.dhmedia.io/image/menus-glovo/products/458794c13b1aad792dc796cf46b1e0fb6a6282738bb5094e8cc043c8e488c949?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+      "imageSource": {
+        "name": "Glovo merchant product image",
+        "url": "https://glovo.dhmedia.io/image/menus-glovo/products/458794c13b1aad792dc796cf46b1e0fb6a6282738bb5094e8cc043c8e488c949?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+        "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "marketplace_product_image"
+      }
+    },
+    {
+      "slug": "strawberry-krusher",
+      "name": "Strawberry Krusher",
+      "category": "Krushers",
+      "price": 12000,
+      "currency": "UGX",
+      "source": {
+        "name": "KFC Uganda on Glovo (Kampala)",
+        "url": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "merchant_marketplace_listing"
+      },
+      "imageUrl": "https://glovo.dhmedia.io/image/menus-glovo/products/189cd0a12d8620b2f66fc39c57f7d562d4f23c41350f88afde5aaf292693e818?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+      "imageSource": {
+        "name": "Glovo merchant product image",
+        "url": "https://glovo.dhmedia.io/image/menus-glovo/products/189cd0a12d8620b2f66fc39c57f7d562d4f23c41350f88afde5aaf292693e818?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+        "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "marketplace_product_image"
+      }
+    },
+    {
+      "slug": "mixed-berry-krusher",
+      "name": "Mixed Berry Krusher",
+      "category": "Krushers",
+      "price": 12000,
+      "currency": "UGX",
+      "source": {
+        "name": "KFC Uganda on Glovo (Kampala)",
+        "url": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "merchant_marketplace_listing"
+      },
+      "imageUrl": "https://glovo.dhmedia.io/image/menus-glovo/products/9b328b1604c497588f2ff6a67fa7a227967d48715fd5b7978cf07c0f20858ec0?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+      "imageSource": {
+        "name": "Glovo merchant product image",
+        "url": "https://glovo.dhmedia.io/image/menus-glovo/products/9b328b1604c497588f2ff6a67fa7a227967d48715fd5b7978cf07c0f20858ec0?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+        "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "marketplace_product_image"
+      }
+    },
+    {
+      "slug": "birthday-cake-krusher",
+      "name": "Birthday Cake Krusher",
+      "category": "Krushers",
+      "price": 12000,
+      "currency": "UGX",
+      "source": {
+        "name": "KFC Uganda on Glovo (Kampala)",
+        "url": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "merchant_marketplace_listing"
+      },
+      "imageUrl": "https://glovo.dhmedia.io/image/menus-glovo/products/010bea93af1d83f6188a39c4c42f6b4540f56181bcc77c9ce8e822db18ffcffc?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+      "imageSource": {
+        "name": "Glovo merchant product image",
+        "url": "https://glovo.dhmedia.io/image/menus-glovo/products/010bea93af1d83f6188a39c4c42f6b4540f56181bcc77c9ce8e822db18ffcffc?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+        "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "marketplace_product_image"
+      }
+    },
+    {
+      "slug": "mango-krusher",
+      "name": "Mango Krusher",
+      "category": "Krushers",
+      "price": 10000,
+      "currency": "UGX",
+      "source": {
+        "name": "User-supplied menu brief",
+        "url": null,
+        "retrievedAt": "2026-12-29",
+        "status": "user_supplied_unverified"
+      },
+      "sourceNotes": "Older listing noted in the brief; not shown in the current Kampala Glovo menu reviewed.",
+      "imageUrl": null,
+      "imageStatus": "No distinct verified product image located in the reviewed sources; withheld from the photo grid."
+    },
+    {
+      "slug": "coca-cola-330ml",
+      "name": "Coca-Cola Original 330ml",
+      "category": "Drinks",
+      "price": 3000,
+      "currency": "UGX",
+      "source": {
+        "name": "KFC Uganda on Glovo (Kampala)",
+        "url": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "merchant_marketplace_listing"
+      },
+      "aliases": [
+        "Soda 330ml",
+        "330ml Soda"
+      ],
+      "imageUrl": "https://glovo.dhmedia.io/image/menus-glovo/products/fe91418bc0c6b80b9cb7c906fe5231f87e5b566ddfc1c03db20c65d87710bc52?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+      "imageSource": {
+        "name": "Glovo merchant product image",
+        "url": "https://glovo.dhmedia.io/image/menus-glovo/products/fe91418bc0c6b80b9cb7c906fe5231f87e5b566ddfc1c03db20c65d87710bc52?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+        "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "marketplace_product_image"
+      }
+    },
+    {
+      "slug": "fanta-orange-330ml",
+      "name": "Fanta Orange 330ml",
+      "category": "Drinks",
+      "price": 3000,
+      "currency": "UGX",
+      "source": {
+        "name": "KFC Uganda on Glovo (Kampala)",
+        "url": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "merchant_marketplace_listing"
+      },
+      "imageUrl": "https://glovo.dhmedia.io/image/menus-glovo/products/54448b07362c6febe3a61d7568a84cda0442ca56ff9d5f171493f151276b5bfe?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+      "imageSource": {
+        "name": "Glovo merchant product image",
+        "url": "https://glovo.dhmedia.io/image/menus-glovo/products/54448b07362c6febe3a61d7568a84cda0442ca56ff9d5f171493f151276b5bfe?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+        "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "marketplace_product_image"
+      }
+    },
+    {
+      "slug": "novida-330ml",
+      "name": "Novida 330ml",
+      "category": "Drinks",
+      "price": 3000,
+      "currency": "UGX",
+      "source": {
+        "name": "KFC Uganda on Glovo (Kampala)",
+        "url": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "merchant_marketplace_listing"
+      },
+      "imageUrl": "https://glovo.dhmedia.io/image/menus-glovo/products/3f8b5a59b4f813b6726a414b22f72d2af53fce2942df6edfb46f52281ad6743c?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+      "imageSource": {
+        "name": "Glovo merchant product image",
+        "url": "https://glovo.dhmedia.io/image/menus-glovo/products/3f8b5a59b4f813b6726a414b22f72d2af53fce2942df6edfb46f52281ad6743c?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+        "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "marketplace_product_image"
+      }
+    },
+    {
+      "slug": "softdrink-500ml-pet",
+      "name": "500ml Softdrink PET",
+      "category": "Drinks",
+      "price": 4000,
+      "currency": "UGX",
+      "source": {
+        "name": "FastFoodsMenu — Uganda menu reference",
+        "url": "https://fastfoodsmenu.com/kfc-menu-prices-in-uganda/",
+        "retrievedAt": "2026-12-29",
+        "status": "third_party_reference"
+      },
+      "imageUrl": null,
+      "imageStatus": "No distinct verified product image located in the reviewed sources; withheld from the photo grid."
+    },
+    {
+      "slug": "minute-maid-400ml",
+      "name": "Minute Maid 400ml",
+      "category": "Drinks",
+      "price": 5000,
+      "currency": "UGX",
+      "source": {
+        "name": "FastFoodsMenu — Uganda menu reference",
+        "url": "https://fastfoodsmenu.com/kfc-menu-prices-in-uganda/",
+        "retrievedAt": "2026-12-29",
+        "status": "third_party_reference"
+      },
+      "imageUrl": null,
+      "imageStatus": "No distinct verified product image located in the reviewed sources; withheld from the photo grid."
+    },
+    {
+      "slug": "still-water-500ml",
+      "name": "Still Water 500ml",
+      "category": "Drinks",
+      "price": 3500,
+      "currency": "UGX",
+      "source": {
+        "name": "User-supplied menu brief",
+        "url": null,
+        "retrievedAt": "2026-12-29",
+        "status": "user_supplied_unverified"
+      },
+      "imageUrl": null,
+      "imageStatus": "No distinct verified product image located in the reviewed sources; withheld from the photo grid."
+    },
+    {
+      "slug": "rwenzori-water-500ml",
+      "name": "Rwenzori Water 500ml",
+      "category": "Drinks",
+      "price": 3500,
+      "currency": "UGX",
+      "source": {
+        "name": "KFC Uganda on Glovo (Kampala)",
+        "url": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "merchant_marketplace_listing"
+      },
+      "imageUrl": "https://glovo.dhmedia.io/image/menus-glovo/products/8cba9c44dbcd4ccad28121c78de871f7da9f0fd92b55aa3fd98416c0578869aa?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+      "imageSource": {
+        "name": "Glovo merchant product image",
+        "url": "https://glovo.dhmedia.io/image/menus-glovo/products/8cba9c44dbcd4ccad28121c78de871f7da9f0fd92b55aa3fd98416c0578869aa?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+        "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "marketplace_product_image"
+      }
+    },
+    {
+      "slug": "coca-cola-2l",
+      "name": "Coca-Cola 2L",
+      "category": "Drinks",
+      "price": 9000,
+      "currency": "UGX",
+      "source": {
+        "name": "KFC Uganda on Glovo (Kampala)",
+        "url": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "merchant_marketplace_listing"
+      },
+      "aliases": [
+        "2L Soda",
+        "2L softdrink"
+      ],
+      "imageUrl": "https://glovo.dhmedia.io/image/menus-glovo/products/1b56f6fb5ee1e4456654aec6469ba8f79f9ad8cf5324b004ac7fc1ffd57a4276?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+      "imageSource": {
+        "name": "Glovo merchant product image",
+        "url": "https://glovo.dhmedia.io/image/menus-glovo/products/1b56f6fb5ee1e4456654aec6469ba8f79f9ad8cf5324b004ac7fc1ffd57a4276?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+        "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "marketplace_product_image"
+      }
+    },
+    {
+      "slug": "fanta-2l",
+      "name": "Fanta 2L",
+      "category": "Drinks",
+      "price": 9000,
+      "currency": "UGX",
+      "source": {
+        "name": "KFC Uganda on Glovo (Kampala)",
+        "url": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "merchant_marketplace_listing"
+      },
+      "imageUrl": "https://glovo.dhmedia.io/image/menus-glovo/products/a3cd90d12bd7e0579d108dc2c2e8243b4a377db38f5d6790b9d1bb4e4228774?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+      "imageSource": {
+        "name": "Glovo merchant product image",
+        "url": "https://glovo.dhmedia.io/image/menus-glovo/products/a3cd90d12bd7e0579d108dc2c2e8243b4a377db38f5d6790b9d1bb4e4228774?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+        "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "marketplace_product_image"
+      }
+    },
+    {
+      "slug": "sprite-2l",
+      "name": "Sprite 2L",
+      "category": "Drinks",
+      "price": 9000,
+      "currency": "UGX",
+      "source": {
+        "name": "KFC Uganda on Glovo (Kampala)",
+        "url": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "merchant_marketplace_listing"
+      },
+      "imageUrl": "https://glovo.dhmedia.io/image/menus-glovo/products/2ae7a0e62c4141b11e30c66321f0b2a8ab1c0cf5f0a361e56928268f49688555?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+      "imageSource": {
+        "name": "Glovo merchant product image",
+        "url": "https://glovo.dhmedia.io/image/menus-glovo/products/2ae7a0e62c4141b11e30c66321f0b2a8ab1c0cf5f0a361e56928268f49688555?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
+        "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "retrievedAt": "2026-12-29",
+        "status": "marketplace_product_image"
+      }
+    },
+    {
+      "slug": "ice-cream-cookies-cream",
+      "name": "Ice Cream Tub — Cookies & Cream",
+      "category": "Desserts",
+      "price": 10000,
+      "currency": "UGX",
+      "source": {
+        "name": "FastFoodsMenu — Uganda menu reference",
+        "url": "https://fastfoodsmenu.com/kfc-menu-prices-in-uganda/",
+        "retrievedAt": "2026-12-29",
+        "status": "third_party_reference"
+      },
+      "imageUrl": null,
+      "imageStatus": "No distinct verified product image located in the reviewed sources; withheld from the photo grid."
+    },
+    {
+      "slug": "ice-cream-vanilla-choc-chip",
+      "name": "Ice Cream Tub — Vanilla Choc Chip",
+      "category": "Desserts",
+      "price": 10000,
+      "currency": "UGX",
+      "source": {
+        "name": "FastFoodsMenu — Uganda menu reference",
+        "url": "https://fastfoodsmenu.com/kfc-menu-prices-in-uganda/",
+        "retrievedAt": "2026-12-29",
+        "status": "third_party_reference"
+      },
+      "imageUrl": null,
+      "imageStatus": "No distinct verified product image located in the reviewed sources; withheld from the photo grid."
+    },
+    {
+      "slug": "sweet-chili-dip",
+      "name": "Sweet Chili Dip",
+      "category": "Extras",
+      "price": 1000,
+      "currency": "UGX",
+      "source": {
+        "name": "User-supplied menu brief",
+        "url": null,
+        "retrievedAt": "2026-12-29",
+        "status": "user_supplied_unverified"
+      },
+      "imageUrl": null,
+      "imageStatus": "No distinct verified product image located in the reviewed sources; withheld from the photo grid."
+    },
+    {
+      "slug": "promo-sw3-large-coleslaw",
+      "name": "SW3 Large or Coleslaw",
+      "category": "Promos",
+      "price": 29000,
+      "currency": "UGX",
+      "source": {
+        "name": "FastFoodsMenu — Uganda menu reference",
+        "url": "https://fastfoodsmenu.com/kfc-menu-prices-in-uganda/",
+        "retrievedAt": "2026-12-29",
+        "status": "third_party_reference"
+      },
+      "sourceNotes": "Promotion row in secondary source; not verified as currently redeemable.",
+      "imageUrl": null,
+      "imageStatus": "No distinct verified product image located in the reviewed sources; withheld from the photo grid."
+    },
+    {
+      "slug": "promo-sw3-crunch-coleslaw",
+      "name": "SW3 Crunch or Coleslaw",
+      "category": "Promos",
+      "price": 24500,
+      "currency": "UGX",
+      "source": {
+        "name": "FastFoodsMenu — Uganda menu reference",
+        "url": "https://fastfoodsmenu.com/kfc-menu-prices-in-uganda/",
+        "retrievedAt": "2026-12-29",
+        "status": "third_party_reference"
+      },
+      "sourceNotes": "Promotion row in secondary source; not verified as currently redeemable.",
+      "imageUrl": null,
+      "imageStatus": "No distinct verified product image located in the reviewed sources; withheld from the photo grid."
+    }
   ]
 }

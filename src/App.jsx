@@ -52,6 +52,7 @@ export default function App(){
    <Suspense fallback={<div className="route-fallback" role="status">Opening the Colonel’s kitchen…</div>}>
     <Routes>
      <Route path="/" element={<Home/>}/>
+     <Route path="/menu/page/:page" element={<Menu/>}/>
      <Route path="/menu" element={<Menu/>}/>
      <Route path="/menu/:slug" element={<Item/>}/>
      <Route path="/offers" element={<Offers/>}/>
@@ -70,6 +71,7 @@ export default function App(){
      <Route path="/accessibility" element={<Legal pageKey="accessibility"/>}/>
      <Route path="/legal-notice" element={<Legal pageKey="legal-notice"/>}/>
      <Route path="/lg" element={<Home/>}/>
+     <Route path="/lg/menu/page/:page" element={<Menu/>}/>
      <Route path="/lg/menu" element={<Menu/>}/>
      <Route path="/lg/menu/:slug" element={<Item/>}/>
      <Route path="/lg/offers" element={<Offers/>}/>

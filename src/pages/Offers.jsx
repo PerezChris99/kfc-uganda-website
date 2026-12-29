@@ -1,48 +1,36 @@
-import {useMemo,useState} from 'react';
-import {Link} from 'react-router-dom';
+import {useEffect,useMemo,useRef,useState} from 'react';
+import {Link,useLocation,useSearchParams} from 'react-router-dom';
 import PageShell from '../components/layout/PageShell.jsx';
 import offers from '../data/offers.json';
 import menuData from '../data/menu.json';
-import {kfcMedia} from '../assets/mediaManifest.js';
-import {formatUGX} from '../store/useCartStore.js';
 import Picture from '../components/media/Picture.jsx';
-
-const images={
- offerBurger:{src:kfcMedia.offerBurger,avif:kfcMedia.offerBurgerAvifSrcSet,webp:kfcMedia.offerBurgerWebpSrcSet},
- offerBucket:{src:kfcMedia.offerBucket,avif:kfcMedia.offerBucketAvifSrcSet,webp:kfcMedia.offerBucketWebpSrcSet},
- offerZinger:{src:kfcMedia.offerZinger,avif:kfcMedia.offerZingerAvifSrcSet,webp:kfcMedia.offerZingerWebpSrcSet}
-};
-
+const normalize=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const money=value=>'USh '+Number(value).toLocaleString('en-UG');
+const pageCount=n=>n<=12?1:(n%12>0&&n%12<3?Math.ceil(n/12)-1:Math.ceil(n/12));
+const pageSlice=(items,page)=>{if(items.length<=12)return items;const pages=pageCount(items.length),rem=items.length%12;return items.slice((page-1)*12,(page-1)*12+(page===pages&&pages<Math.ceil(items.length/12)?12+rem:12));};
+const urlFor=(path,params,n)=>{const next=new URLSearchParams(params);if(n<=1)next.delete('page');else next.set('page',String(n));return path+(next.toString()?'?'+next.toString():'');};
+function Pagination({page,pages,path,params}){if(pages<=1)return null;return <nav className="catalogue-pagination" aria-label="Offers pagination"><Link className="pagination-step" to={urlFor(path,params,page-1)} aria-disabled={page===1?'true':undefined} tabIndex={page===1?-1:0} onClick={page===1?e=>e.preventDefault():undefined}>Previous</Link><div className="pagination-pages">{Array.from({length:pages},(_,i)=>i+1).map(n=><Link key={n} to={urlFor(path,params,n)} aria-current={n===page?'page':undefined}>{n}</Link>)}</div><span className="pagination-status" aria-live="polite">Page {page} of {pages}</span><Link className="pagination-step" to={urlFor(path,params,page+1)} aria-disabled={page===pages?'true':undefined} tabIndex={page===pages?-1:0} onClick={page===pages?e=>e.preventDefault():undefined}>Next</Link></nav>;}
+function OfferCard({offer,index,item}){const [failed,setFailed]=useState(false);if(failed||!offer.imageUrl)return null;return <article className="card menu-card offer-card"><div className="menu-card-image"><Picture src={offer.imageUrl} alt={'KFC '+offer.title+' product photograph'} width={320} height={320} className="offer-photo" loading={index<4?'eager':'lazy'} priority={index<4} onError={()=>setFailed(true)}/></div><div className="menu-card-content"><div className="menu-card-meta"><span>{offer.badge}</span><span className="source-tag">Kampala listing</span></div><h3>{offer.title}</h3><p className="menu-card-description">{offer.description}</p><div className="menu-card-prices"><span className="price-chip"><small>Reference</small><strong>{money(offer.price)}</strong></span>{item?.mealPrice&&<span className="price-chip price-chip--meal"><small>Meal</small><strong>{money(item.mealPrice)}</strong></span>}</div><Link className="menu-card-cta" to={'/menu/'+offer.id}>View menu item <span aria-hidden="true">↗</span></Link><small className="offer-source">{offer.sourceNote}</small></div></article>;}
 export default function Offers(){
- const [category,setCategory]=useState('All');
- const [failedImages,setFailedImages]=useState({});
- const visible=useMemo(()=>offers.filter(offer=>{
-  const product=menuData.items.find(item=>item.slug===offer.id);
-  return !failedImages[offer.id]&&(category==='All'||product?.category===category);
- }),[category,failedImages]);
-
- return <PageShell className="catalogue-page offers-page" eyebrow="Menu inspiration" title="Favourites worth gathering for." intro="A short list of KFC favourites with public price references. These are not live promotions or branch quotations.">
-  <nav className="catalogue-tag-filters offers-filter-nav" aria-label="Filter menu highlights">
-   {['All','Burgers','Buckets'].map(value=><button key={value} type="button" className="filter-pill" aria-current={category===value?'page':undefined} aria-pressed={category===value} onClick={()=>setCategory(value)}>{value==='All'?'All favourites':value}</button>)}
-  </nav>
-  <div className="notice catalogue-notice"><strong>Menu reference, not an offer feed.</strong> No time-limited discounts are advertised here. Confirm current prices, product contents and availability with the selected KFC branch.</div>
-  <div className="grid-auto offers-grid">{visible.map((offer,index)=>{
-   const product=menuData.items.find(item=>item.slug===offer.id);
-   const image=images[offer.imageKey];
-   if(!image?.src)return null;
-   return <article className="card offer-tile" key={offer.id}>
-    <div className="offer-visual">
-     <Picture src={image.src} alt={`KFC ${offer.title} menu reference photography`} width={900} height={900} className="offer-photo" avifSrcSet={image.avif} webpSrcSet={image.webp} sizes="(max-width: 760px) 100vw, (max-width: 1200px) 50vw, 33vw" priority={index<3} onError={()=>setFailedImages(previous=>({...previous,[offer.id]:true}))}/>
-    </div>
-    <div className="card-body offer-card-body">
-     <span className="offer-visual-badge">{offer.badge}</span>
-     <h2>{offer.title}</h2>
-     <p>{offer.description}</p>
-     <p className="price">{formatUGX(offer.price)}</p>
-     <small className="muted">{offer.sourceNote}</small>
-     <Link className="offer-card-link" to={product?`/menu/${product.slug}`:'/menu'}>View menu item <span aria-hidden="true">↗</span></Link>
-    </div>
-   </article>;
-  })}</div>
+ const location=useLocation(),[params,setParams]=useSearchParams(),heading=useRef(null),last=useRef(Math.max(1,Number(params.get('page')||1)));
+ const [search,setSearch]=useState(params.get('q')||''),[debounced,setDebounced]=useState(params.get('q')||'');
+ const query=params.get('q')||'',requested=Math.max(1,Number.parseInt(params.get('page')||'1',10)||1);
+ useEffect(()=>setSearch(query),[query]);
+ useEffect(()=>{const t=setTimeout(()=>setDebounced(search),200);return()=>clearTimeout(t);},[search]);
+ useEffect(()=>{if(debounced===query)return;setParams(old=>{const next=new URLSearchParams(old);if(debounced.trim())next.set('q',debounced.trim());else next.delete('q');next.delete('page');return next;},{replace:true});},[debounced,query,setParams]);
+ const filtered=useMemo(()=>offers.filter(o=>!query||normalize([o.title,o.description,o.sourceNote].join(' ')).includes(normalize(query))),[query]);
+ const pages=pageCount(filtered.length),page=Math.min(requested,pages),visible=pageSlice(filtered,page);
+ useEffect(()=>{if(page!==requested)setParams(old=>{const next=new URLSearchParams(old);if(page===1)next.delete('page');else next.set('page',String(page));return next;},{replace:true});if(last.current!==page){last.current=page;requestAnimationFrame(()=>{heading.current?.focus({preventScroll:true});heading.current?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});});}},[page,requested,setParams]);
+ const clear=()=>{setSearch('');setDebounced('');setParams(old=>{const n=new URLSearchParams(old);n.delete('q');n.delete('page');return n;},{replace:true});};
+ const map=new Map(menuData.items.map(i=>[i.slug,i]));
+ const linkParams=new URLSearchParams(params);
+ return <PageShell className="catalogue-page offers-page" eyebrow="Menu inspiration" title="Favourites worth gathering for." intro="A focused selection of KFC Uganda favourites from the Kampala marketplace menu. This is not a redemption or live offers feed.">
+  <div className="menu-toolbar menu-toolbar--search-only"><div className="menu-toolbar-spacer" aria-hidden="true"/><div aria-hidden="true"/><form className="menu-search" role="search" onSubmit={e=>e.preventDefault()}><label htmlFor="offers-search">Search menu highlights</label><div className="menu-search-control"><span aria-hidden="true">⌕</span><input id="offers-search" type="search" aria-label="Search menu highlights" value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search favourites…"/>{search&&<button type="button" className="search-clear" aria-label="Clear search" onClick={clear}>×</button>}</div></form></div>
+  <p className="catalogue-price-note">{menuData.priceNotice}</p><div className="catalogue-result-bar"><p aria-live="polite">Showing {visible.length} of {filtered.length} menu highlights</p>{query&&<button type="button" className="text-reset" onClick={clear}>Clear search</button>}</div>
+  <div className="catalogue-source-note">These are reference menu items, not time-limited offers. Confirm branch availability and price before ordering.</div>
+  <section className="menu-section" aria-labelledby="offers-grid-heading"><div className="menu-section-heading"><div><p className="eyebrow">KFC favourites</p><h2 id="offers-grid-heading" tabIndex="-1" ref={heading}>Discover a favourite.</h2></div><span>{filtered.length} items</span></div>
+   {visible.length?<div className="menu-grid offers-grid">{visible.map((offer,index)=><OfferCard key={offer.id} offer={offer} index={index} item={map.get(offer.id)}/>)}</div>:<div className="catalogue-empty"><h3>Nothing matches “{query}”.</h3><p>Try a broader search.</p><button type="button" className="button button--secondary" onClick={clear}>Reset search</button></div>}
+  </section>
+  <Pagination page={page} pages={pages} path={location.pathname} params={linkParams}/>
  </PageShell>;
 }
