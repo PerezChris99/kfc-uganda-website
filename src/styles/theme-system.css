@@ -228,3 +228,21 @@
 @media(min-width:761px) {
  .mobile-sheet-controls { display:none; }
 }
+
+/* Official logo variants: retain the exact KFC mark and adapt only the wordmark colour. */
+.kfc-lockup { display:inline-flex; align-items:center; gap:6px; }
+.kfc-lockup-portrait { background:#FAFAFA; border-radius:2px; }
+:root[data-theme="dark"] .kfc-lockup-wordmark { filter:brightness(0) invert(1); }
+@media(prefers-color-scheme:dark) {
+ :root:not([data-theme]) .kfc-lockup-wordmark { filter:brightness(0) invert(1); }
+}
+:root[data-theme="light"] .kfc-lockup-wordmark { filter:none; }
+@media(prefers-color-scheme:light) {
+ :root:not([data-theme]) .kfc-lockup-wordmark { filter:none; }
+}
+/* Keep Leaflet readable without changing map coordinates or interaction. */
+:root[data-theme="dark"] .branch-map-canvas .leaflet-tile { filter:brightness(.86) invert(.88) hue-rotate(180deg) saturate(.7); }
+@media(prefers-color-scheme:dark) {
+ :root:not([data-theme]) .branch-map-canvas .leaflet-tile { filter:brightness(.86) invert(.88) hue-rotate(180deg) saturate(.7); }
+}
+body:has(.mobile-more-sheet[open]) .chicken-top { visibility:hidden; pointer-events:none; }
