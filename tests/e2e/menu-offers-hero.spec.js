@@ -280,7 +280,6 @@ test('Sun and Moon theme control is compact, keyboard accessible and animated',a
 
 test('homepage hero begins with its poster and does not fade through a grey blank frame',async({page})=>{
  await page.goto('/');
- const root=page.locator('.hero-slideshow');
  const active=page.locator('.hero-slideshow__slide--active');
  const image=active.locator('img');
  await expect(image).toBeVisible();
