@@ -15,7 +15,10 @@
 | Keep all catalogue records reachable without misleading photography | Use the matched product image when a distinct source exists; otherwise show a restrained photo-pending state. | 95 records; 68 image URLs and 27 photo-pending fallbacks |
 | Keep one product record per SKU/meal | Standalone Colonel Burger (USh20,000) and Colonel Burger Meal (USh27,000) are distinct; Chicken Lunch Box (USh37,000) and Lunchbox 2pc (USh26,000) are distinct. | Implemented |
 | Unknown public prices are null, not guessed | Preserve only the user-supplied price references until POS confirmation. | Implemented for unsupported catalogue entries |
-| Menu pagination is 12 products per page | Preserve price order, deep links and no-JavaScript access to every item. | Eight generated pages for 95 records; last page contains 11 |\n| Interior-page alignment is centred and editorial | Centre page titles and short intros; keep home editorial composition distinct. | Implemented in shared page styles |\n| Mobile navigation and filters stay in normal document flow | Do not cover page content with a fixed dock or sticky filter rail on small screens. | Mobile navigation row follows the header; menu toolbar is static on mobile |\n| Offers page is an evergreen menu-reference collection, not a fake promo feed | No discount/countdown without an official source, date and terms. | Five sourced menu references; active promo feed not connected |
+| Menu pagination is 12 products per page | Preserve price order, deep links and no-JavaScript access to every item. | Eight generated pages for 95 records; last page contains 11 |
+| Interior-page alignment is centred and editorial | Centre page titles and short intros; keep home editorial composition distinct. | Implemented in shared page styles |
+| Mobile navigation and filters stay in normal document flow | Do not cover page content with a fixed dock or sticky filter rail on small screens. | Mobile navigation row follows the header; menu toolbar is static on mobile |
+| Offers page is an evergreen menu-reference collection, not a fake promo feed | No discount/countdown without an official source, date and terms. | Five sourced menu references; active promo feed not connected |
 | Poster-first four-image slideshow | Load the first image with high priority, crossfade other approved assets, provide pause and reduced-motion/data-saving paths. | Implemented; hero video intentionally omitted until approved footage exists |
 | AVIF/WebP srcsets for KFC Global Sanity assets | Reduce hero and offer image transfer while retaining original asset source. | Partial; Tictuk/local restaurant images still need responsive modern-format variants |
 | Keep story history anchored to sources | First franchise 1952; Uganda first restaurant 10 Dec 2013, Village Mall Bugolobi; do not regress to 1954/2014. | Implemented in story copy; source and rights approval still required |
@@ -32,7 +35,6 @@
 
 ## Current release boundary
 
-- `main` remains the production branch and was not changed by PR #10.
-- PR #10 is a draft review candidate from `perez` to `main`.
-- Netlify has built the PR preview successfully, but runtime visual QA and all local test scripts remain outstanding.
-- KFC/Yum asset approvals, POS/catalogue validation, full Luganda translation, legal review and production integration are external dependencies.
+- `main` remains the production branch. Current redesign work is on the existing `perez` branch.
+- The latest branch revision must pass all current GitHub Actions checks and receive a Netlify Deploy Preview review before merging.
+- KFC/Yum asset approvals, POS/catalogue validation, full Luganda translation, legal review and production integration remain external dependencies.
