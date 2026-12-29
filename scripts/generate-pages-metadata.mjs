@@ -32,7 +32,7 @@ const activeOffers=offers.filter(offer=>{
  return(!Number.isFinite(start)||start<=buildTime)&&(!Number.isFinite(end)||end>=buildTime);
 });
 const total=1;
-const slicePage=rows=>[...rows].sort((a,b)=>a.price-b.price||a.name.localeCompare(b.name));
+const slicePage=rows=>[...rows].sort((a,b)=>(a.priceRange?.[0]??a.price)-(b.priceRange?.[0]??b.price)||a.name.localeCompare(b.name));
 const esc=value=>String(value??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;");
 const escapeXml=esc;
 const money=value=>'USh '+Number(value).toLocaleString('en-UG');
