@@ -5,6 +5,7 @@ import StoryStrip from '../components/home/StoryStrip.jsx';
 import OfferCarousel from '../components/home/OfferCarousel.jsx';
 import BranchPrompt from '../components/branch/BranchPrompt.jsx';
 import AppHandoff from '../components/home/AppHandoff.jsx';
+import './home-experience.css';
 import {kfcMedia} from '../assets/mediaManifest.js';
 import {usePageMeta} from '../hooks/usePageMeta.js';
 
@@ -22,7 +23,7 @@ export default function Home(){
    </div>
    <div className="hero-side-note" aria-hidden="true"><span>THE COLONEL’S RECIPE</span><span>MADE FOR SHARING</span></div>
   </section>
-  <div className="container trust-strip"><strong>First opened at Village Mall, Bugolobi · 2013</strong><span>Choose a branch before exploring the demo basket.</span></div>
+  <div className="home-trust-strip container"><span className="home-trust-strip__lead">KFC Uganda <span aria-hidden="true">/</span> Since 2013</span><span>Good food brings people together. Find your favourite, then choose your branch.</span></div>
   <OfferCarousel/><MenuRail/><StoryStrip/><BranchPrompt/><AppHandoff/>
  </>;
 }

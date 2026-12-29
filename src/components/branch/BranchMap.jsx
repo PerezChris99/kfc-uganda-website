@@ -198,17 +198,34 @@ export default function BranchMap({branches, selectedBranchId, onSelectBranch, d
       }
       const point = marker?.getLatLng();
       if (point) {
-        const bounds = map.getBounds();
-        if (bounds.contains(point)) {
-          map.setZoomAround(point, 16, {animate: false});
-        } else {
-          map.setView(point, 16, {animate: false});
+        // Always centre the selected marker. setZoomAround() only preserves the
+        // point's screen position and can leave a selected branch off-centre.
+        // Approximate source coordinates use a lower zoom to avoid implying
+        // storefront-level precision that the source data cannot support.
+        const zoom = selectedBranch.coordinateQuality?.includes('approximation')
+          ? 13
+          : selectedBranch.coordinateQuality === 'plus-code' ? 15 : 16;
+        map.invalidateSize({pan: false});
+        map.setView(point, zoom, {animate: false});
+        const container = mapElement.current;
+        if (container) {
+          const center = map.getCenter();
+          container.dataset.selectedBranchId = selectedBranch.id;
+          container.dataset.mapCenterLat = center.lat.toFixed(7);
+          container.dataset.mapCenterLon = center.lng.toFixed(7);
+          container.dataset.mapZoom = String(map.getZoom());
         }
         marker.openPopup();
       }
       return;
     }
     selectedMarkerRef.current = null;
+    if (mapElement.current) {
+      delete mapElement.current.dataset.selectedBranchId;
+      delete mapElement.current.dataset.mapCenterLat;
+      delete mapElement.current.dataset.mapCenterLon;
+      delete mapElement.current.dataset.mapZoom;
+    }
     if (!origin) {
       const bounds = L.latLngBounds(branches.map(branch => [branch.lat, branch.lon]));
       map.fitBounds(bounds, {padding: [34, 34], maxZoom: 12, animate: false});

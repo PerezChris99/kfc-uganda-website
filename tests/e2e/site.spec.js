@@ -37,18 +37,17 @@ const publicRoutes=[
  '/lg/legal-notice'
 ];
 
-test('home page puts food discovery and ordering first',async({page})=>{
+test('home page presents a premium menu-led experience below the hero',async({page})=>{
  await page.goto('/');
- await expect(page.getByRole('heading',{name:/Original Recipe\.\s*Uganda’s table\./i})).toBeVisible();
- await expect(page.getByRole('heading',{name:/A few KFC favourites/i})).toBeVisible();
- for(const product of ['Kyamusa Bucket','Bucket for Everyone','Bucket for Us']){
-  const row=page.locator('.home-favourite-list li').filter({hasText:product});
-  await expect(row).toHaveCount(1);
-  await expect(row.getByRole('link',{name:/View meal/i})).toBeVisible();
- }
- const bucket=page.locator('.home-favourite-list li').filter({hasText:'Bucket for Everyone'});
- await bucket.getByRole('link',{name:/View meal/i}).click();
- await expect(page.getByRole('heading',{name:'Bucket for Everyone'})).toBeVisible();
+ await expect(page.getByRole('heading',{name:/Original Recipe\\.\\s*Uganda’s table\\./i})).toBeVisible();
+ await expect(page.getByRole('heading',{name:/Good things are worth gathering for/i})).toBeVisible();
+ const features=page.locator('.home-feature-card');
+ await expect(features).toHaveCount(3);
+ for(const product of ['Kentucky Bucket','Colonel Burger','Zinger Burger']) await expect(features.filter({hasText:product})).toHaveCount(1);
+ const bucket=features.filter({hasText:'Kentucky Bucket'});
+ await expect(bucket.locator('img')).toHaveAttribute('src',/cdn\\.sanity\\.io/);
+ await bucket.click();
+ await expect(page.getByRole('heading',{name:'Kentucky Bucket'})).toBeVisible();
  await expect(page.getByRole('button',{name:/Choose a branch first/i})).toBeVisible();
 });
 
