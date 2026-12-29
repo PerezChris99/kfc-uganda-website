@@ -77,9 +77,15 @@ function branchIcon(selected) {
   });
 }
 
+const branchIcons = {
+  normal: branchIcon(false),
+  selected: branchIcon(true)
+};
+
 export default function BranchMap({branches, selectedBranchId, onSelectBranch, directoryCount = branches.length}) {
   const mapElement = useRef(null);
   const mapState = useRef({map: null, markers: new Map(), routeLayers: [], userLayers: []});
+  const selectedMarkerRef = useRef(null);
   const requestRef = useRef(null);
   const routedBranchRef = useRef(null);
   const isLocatingRef = useRef(false);
@@ -124,14 +130,22 @@ export default function BranchMap({branches, selectedBranchId, onSelectBranch, d
       keepBuffer: 2
     }).addTo(map);
     mapState.current.map = map;
-    requestAnimationFrame(() => map.invalidateSize());
-    const resize = () => map.invalidateSize();
-    const resizeObserver = typeof ResizeObserver!=='undefined' ? new ResizeObserver(resize) : null;
-    if(resizeObserver && mapElement.current)resizeObserver.observe(mapElement.current);
-    window.addEventListener('resize', resize);
+    let resizeFrame = 0;
+    const resize = () => {
+      if (resizeFrame) return;
+      resizeFrame = window.requestAnimationFrame(() => {
+        resizeFrame = 0;
+        map.invalidateSize({pan: false});
+      });
+    };
+    resize();
+    const resizeObserver = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(resize) : null;
+    if (resizeObserver && mapElement.current) resizeObserver.observe(mapElement.current);
+    window.addEventListener('resize', resize, {passive: true});
     return () => {
       window.removeEventListener('resize', resize);
       resizeObserver?.disconnect();
+      if (resizeFrame) window.cancelAnimationFrame(resizeFrame);
       requestRef.current?.abort();
       map.remove();
       mapState.current = {map: null, markers: new Map(), routeLayers: [], userLayers: []};
@@ -168,11 +182,17 @@ export default function BranchMap({branches, selectedBranchId, onSelectBranch, d
     const map = mapState.current.map;
     if (!map) return;
     map.stop();
-    mapState.current.markers.forEach((marker, id) => {
-      marker.setIcon(branchIcon(id === selectedBranchId));
-    });
+    const previousSelection = selectedMarkerRef.current;
+    if (previousSelection && previousSelection.id !== selectedBranchId) {
+      previousSelection.marker.setIcon(branchIcons.normal);
+      selectedMarkerRef.current = null;
+    }
     if (selectedBranch) {
       const marker = mapState.current.markers.get(selectedBranch.id);
+      if (marker && previousSelection?.id !== selectedBranch.id) {
+        marker.setIcon(branchIcons.selected);
+        selectedMarkerRef.current = {id: selectedBranch.id, marker};
+      }
       const point = marker?.getLatLng();
       if (point) {
         const bounds = map.getBounds();
@@ -185,6 +205,7 @@ export default function BranchMap({branches, selectedBranchId, onSelectBranch, d
       }
       return;
     }
+    selectedMarkerRef.current = null;
     if (!origin) {
       const bounds = L.latLngBounds(branches.map(branch => [branch.lat, branch.lon]));
       map.fitBounds(bounds, {padding: [34, 34], maxZoom: 12, animate: false});
@@ -232,7 +253,7 @@ export default function BranchMap({branches, selectedBranchId, onSelectBranch, d
     destinationMarker?.openPopup();
     const bounds = L.latLngBounds([[point.lat, point.lon], [destination.lat, destination.lon]]);
     if (routeGeometry?.coordinates?.length) bounds.extend(routeGeometry.coordinates);
-    map.fitBounds(bounds, {padding: [42, 42], maxZoom: 15});
+    map.fitBounds(bounds, {padding: [42, 42], maxZoom: 15, animate: false});
   }, [clearRouteLayers, clearUserLayers]);
 
   const routeToBranch = useCallback(async (point, branch, signal) => {
