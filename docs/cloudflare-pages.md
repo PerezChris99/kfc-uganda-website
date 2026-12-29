@@ -75,7 +75,8 @@ Do not assume `kfc.ug` or any other KFC-branded domain is available or authorise
 The repo is prepared for Pages, but a Cloudflare project has not been created or linked from this session. Before production promotion, run `npm run check:all`, inspect the production preview on real iOS Safari and Android Chrome, run Lighthouse and axe, verify all media permissions, and obtain franchise approval for the brand assets, menu feed, exact branch list, payments, delivery, legal policies and domain.
 
 Cloudflare references:
-- [Git integration and branch controls](https://developers.cloudflare.com/pages/configuration/git-integration/)
+- [Git integration](https://developers.cloudflare.com/pages/configuration/git-integration/)
+- [Branch deployment controls](https://developers.cloudflare.com/pages/configuration/branch-build-controls/)
 - [Build settings](https://developers.cloudflare.com/pages/configuration/build-configuration/)
 - [Build image and Node version pinning](https://developers.cloudflare.com/pages/configuration/build-image/)
 - [Wrangler Pages configuration](https://developers.cloudflare.com/pages/functions/wrangler-configuration/)
