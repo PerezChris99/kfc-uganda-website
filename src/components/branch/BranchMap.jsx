@@ -87,6 +87,7 @@ export default function BranchMap({branches, selectedBranchId, onSelectBranch, d
   const mapState = useRef({map: null, markers: new Map(), routeLayers: [], userLayers: []});
   const selectedMarkerRef = useRef(null);
   const requestRef = useRef(null);
+  const geocodeRequestRef = useRef(null);
   const routedBranchRef = useRef(null);
   const isLocatingRef = useRef(false);
   const gpsWatchRef = useRef(null);
@@ -109,6 +110,8 @@ export default function BranchMap({branches, selectedBranchId, onSelectBranch, d
   useEffect(() => () => {
     if (gpsWatchRef.current !== null && navigator.geolocation) navigator.geolocation.clearWatch(gpsWatchRef.current);
     if (gpsTimeoutRef.current !== null) window.clearTimeout(gpsTimeoutRef.current);
+    geocodeRequestRef.current?.abort();
+    requestRef.current?.abort();
   }, []);
 
   useEffect(() => {
@@ -127,7 +130,7 @@ export default function BranchMap({branches, selectedBranchId, onSelectBranch, d
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
       referrerPolicy: 'strict-origin-when-cross-origin',
       updateWhenIdle: true,
-      keepBuffer: 2
+      keepBuffer: 1
     }).addTo(map);
     mapState.current.map = map;
     let resizeFrame = 0;
@@ -407,13 +410,16 @@ export default function BranchMap({branches, selectedBranchId, onSelectBranch, d
       setError('Enter at least three characters to search for a place.');
       return;
     }
+    geocodeRequestRef.current?.abort();
+    const controller = new AbortController();
+    geocodeRequestRef.current = controller;
     setGeocodeBusy(true);
     setBusy(true);
     setError('');
     setLocationMessage('Finding that place on OpenStreetMap…');
     try {
       const params = new URLSearchParams({format: 'jsonv2', limit: '1', countrycodes: 'ug', q: query.trim()});
-      const response = await fetch(`${GEOCODER_URL}?${params.toString()}`, {headers: {Accept: 'application/json'}});
+      const response = await fetch(`${GEOCODER_URL}?${params.toString()}`, {signal: controller.signal, headers: {Accept: 'application/json'}});
       if (!response.ok) throw new Error('OpenStreetMap search is temporarily unavailable.');
       const results = await response.json();
       if (!results.length) throw new Error('No Ugandan place matched that search. Try a neighbourhood, road or landmark.');
@@ -421,11 +427,16 @@ export default function BranchMap({branches, selectedBranchId, onSelectBranch, d
       const label = result.display_name.split(',').slice(0, 3).join(', ');
       await locateFrom({lat: Number(result.lat), lon: Number(result.lon), label, source: "place-search"}, label)
     } catch (searchError) {
-      setError(searchError.message || 'Unable to search for that location.');
-      setLocationMessage('Search did not return a location.');
-      setBusy(false);
+      if (!controller.signal.aborted) {
+        setError(searchError.message || 'Unable to search for that location.');
+        setLocationMessage('Search did not return a location.');
+        setBusy(false);
+      }
     } finally {
-      setGeocodeBusy(false);
+      if (geocodeRequestRef.current === controller) {
+        geocodeRequestRef.current = null;
+        setGeocodeBusy(false);
+      }
     }
   };
 
