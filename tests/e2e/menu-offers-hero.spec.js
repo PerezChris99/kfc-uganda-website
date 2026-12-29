@@ -27,6 +27,7 @@ test('offers shows all image-backed, sourced menu references',async({page})=>{
  for(const card of await cards.all()){
   await expect(card.locator('h3')).toBeVisible();
   await expect(card.locator('.menu-card-image img')).toHaveAttribute('src',/glovo\.dhmedia\.io/);
+  await expect.poll(()=>card.locator('.menu-card-image img').evaluate(image=>image.complete&&image.naturalWidth>0)).toBe(true);
   await expect(card.locator('.price-chip strong')).toBeVisible();
   await expect(card.getByRole('link',{name:/View menu item/i})).toBeVisible();
  }
