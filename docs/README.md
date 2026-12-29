@@ -12,4 +12,4 @@
 - Architecture decisions — decisions.md
 - Problems and audit register — problems.md
 - Backlog — backlog.md
-- Cloudflare Pages deployment — cloudflare-pages.md
+- Netlify deployment — netlify-deployment.md
