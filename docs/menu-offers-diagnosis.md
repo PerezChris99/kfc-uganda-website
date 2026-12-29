@@ -323,3 +323,17 @@ The CI/build/browser checks are green, but this does not manufacture assets that
 - **External live-site browser capture:** Playwright verified the built app and route behaviors in CI; the external web retrieval tool could not open the Netlify preview or production URLs in this session. Netlify's successful build/deploy status and the automated browser run are recorded separately; no manual live-site HTTP/image status counts are claimed.
 
 The Glovo host being permitted by CSP is a technical loading fix, not a grant of commercial image rights. Confirm usage rights before public commercial publication.
+
+## Subsequent UI redesign — 29 December 2026
+
+The following changes are on the existing perez development branch and supersede the previous one-page catalogue layout described in this historical diagnosis:
+
+- Menu browsing now uses 12 products per page, with price order preserved across all eight pages for 95 records (the last page contains 11).
+- Generated static menu documents, English and partial Luganda routes, canonical/previous/next metadata and sitemap entries follow the same pagination; the static verifier checks that every product appears exactly once.
+- Interior page titles and short subheadings use a centred, single-line treatment. The home page keeps its editorial composition.
+- The mobile header is compacted to separate the KFC/UGANDA brand lockup from language and theme controls.
+- Menu filter controls are not sticky on mobile. The five-destination More navigation is moved into normal document flow rather than floating above page content; the More dialog is activated separately.
+- Rewards uses a shorter one-line heading and more compact top panel. The Story introduction and transition into the Corbin, Kentucky origin scene use shorter original copy and reduced section spacing.
+- Product photo availability remains unchanged: 68 of 95 catalogue entries have image URLs and 27 retain a deliberate photo-pending state. No unrelated image has been substituted.
+
+The work is not accepted until the newest perez revision passes ESLint, Stylelint, Vitest, production build, static catalogue verification and Playwright at mobile, tablet and desktop widths. A previous green run predates these changes and is not evidence for this redesign. The Netlify Deploy Preview is a review target; do not publish to production before the current checks pass.
