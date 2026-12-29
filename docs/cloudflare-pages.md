@@ -14,7 +14,8 @@ Use **Cloudflare Pages with Git integration**. Choose Git integration up front; 
 | Root directory | `/` (repository root) |
 | Build command | `npm run build` |
 | Build output directory | `dist` |
-| Node.js | `22.23.4` (pinned in `.node-version`) |
+| Toolchain | Vite `8.4.6`, React plugin `6.4.0`, Vitest `5.1.2`, Playwright `1.66.1` |
+| Node.js | `22.23.4` (pinned in `.node-version` and `.nvmrc`) |
 
 If Cloudflare reports that the project name is unavailable, choose another unique Pages project name and update the `name` in `wrangler.jsonc` and the fallback URL in `vite.config.js` / `scripts/generate-pages-metadata.mjs`.
 
@@ -72,10 +73,11 @@ Do not assume `kfc.ug` or any other KFC-branded domain is available or authorise
 
 ## Release gate
 
-The repo is prepared for Pages, but a Cloudflare project has not been created or linked from this session. Before production promotion, run `npm run check:all`, inspect the production preview on real iOS Safari and Android Chrome, run Lighthouse and axe, verify all media permissions, and obtain franchise approval for the brand assets, menu feed, exact branch list, payments, delivery, legal policies and domain.
+The repo is prepared for Pages, but a Cloudflare project has not been created or linked from this session. There is currently no committed `package-lock.json`; create it with `npm install` on a networked Node 22.23.4 environment and commit it before relying on reproducible CI-style installs. After the lockfile is committed, use `npm ci` for local clean installs. Before production promotion, run `npm run check:all`, inspect the production preview on real iOS Safari and Android Chrome, run Lighthouse and axe, verify all media permissions, and obtain franchise approval for the brand assets, menu feed, exact branch list, payments, delivery, legal policies and domain.
 
 Cloudflare references:
-- [Git integration and branch controls](https://developers.cloudflare.com/pages/configuration/git-integration/)
+- [Git integration](https://developers.cloudflare.com/pages/configuration/git-integration/)
+- [Branch deployment controls](https://developers.cloudflare.com/pages/configuration/branch-build-controls/)
 - [Build settings](https://developers.cloudflare.com/pages/configuration/build-configuration/)
 - [Build image and Node version pinning](https://developers.cloudflare.com/pages/configuration/build-image/)
 - [Wrangler Pages configuration](https://developers.cloudflare.com/pages/functions/wrangler-configuration/)

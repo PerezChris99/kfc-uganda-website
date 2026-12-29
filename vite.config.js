@@ -22,12 +22,7 @@ export default defineConfig(({mode})=>{
   ],
   build:{
    target:'es2022',
-   sourcemap:false,
-   rollupOptions:{output:{manualChunks:{
-    react:['react','react-dom','react-router-dom'],
-    state:['zustand'],
-    i18n:['i18next','react-i18next']
-   }}}
+   sourcemap:false
   },
   server:{host:'0.0.0.0'},
   preview:{host:'0.0.0.0'}
