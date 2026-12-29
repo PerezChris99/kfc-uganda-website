@@ -14,6 +14,5 @@ export default function BranchCard({branch,compact=false}){
    {branch.phone&&<a href={'tel:'+branch.phone.replace(/\s/g,'')}>Call {branch.phone}</a>}
    <a href={'https://www.openstreetmap.org/search?query='+encodeURIComponent(branch.mapQuery)} target="_blank" rel="noreferrer">{hasPin?'Map ↗':'Search map ↗'}</a>
   </div>
-  {!compact&&<p className="muted">Delivery fee, minimum order and ETA are not available in this demo. They must be quoted from the live ordering service.</p>}
  </article>;
 }
