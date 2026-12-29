@@ -3,13 +3,13 @@
 | Decision | Rationale | Current status |
 |---|---|---|
 | Work in `PerezChris99/kfc-uganda-website` | This is the accessible repository connected to the Netlify project. | Confirmed |
-| Isolate changes on `perez` | Production `main` must remain stable until the user approves the release. | Followed; PR #10 open |
+| Isolate changes on `perez` | Production `main` must remain stable until the user approves the release. | Existing perez branch reset to main before redesign; current work remains isolated on perez |
 | React 18 + JSX + Vite + React Router 6 | Existing project stack and SPA route model. | Implemented |
 | Hand-written CSS and semantic design tokens | Avoid framework bloat and keep design decisions auditable. | Implemented; theme and legacy token cleanup still need QA |
 | Barlow Condensed + Source Sans 3 | Licensed Kentucky Fried Serif/Sans font files were not supplied; avoid generic Inter-only typography. | Temporary pairing |
 | Current official KFC primary logo + separate wordmark from KFC Global Brand Assets | Keep the Colonel portrait, red stripes and wordmark as supplied; do not redraw. | Referenced from official media assets; reversed wordmark treatment uses CSS; written brand approval still required |
 | Legacy 1978 KFC logo only in the historical story chapter | Distinguish heritage chapter from the current brand mark. | Implemented |
-| System / Light / Dark appearance control | Explicit user override must win over OS preference and survive reload/cross-tab. | Implemented in PR #10; visual/contrast QA outstanding |
+| System / Light / Dark appearance control | Explicit user override must win over OS preference and survive reload/cross-tab. | Implemented; contrast and accessibility certification remain outstanding |
 | Pre-paint theme restoration | Avoid a visible default-theme flash after reload. | Implemented in `index.html`; browser QA outstanding |
 | One site taxonomy: Buckets, Streetwise, Chicken Pieces, Box Meals, Burgers, Wings, Snacks, Drinks | Keep home and menu category navigation consistent. | Implemented |
 | Keep all catalogue records reachable without misleading photography | Use the matched product image when a distinct source exists; otherwise show a restrained photo-pending state. | 95 records; 68 image URLs and 27 photo-pending fallbacks |
@@ -26,7 +26,7 @@
 | Page-aware `/lg/*` route skeleton | Keep the user's current route when switching to Luganda. | Routing implemented; dictionaries are incomplete and native-speaker review is a hard release gate |
 | Draft legal pages | Do not invent franchise operator details, policies or legal claims. | Draft only; legal/franchise approval required |
 | Production indexable, PR previews noindex | Make the intended Netlify production hostname crawlable while preventing preview duplicate indexing. | Configured in `netlify.toml`; verify live headers/meta before public launch |
-| Netlify Git deploys, not Wrangler | User selected Netlify after Cloudflare Pages deploy was blocked by API token permissions. | Main production deploy exists; PR #10 Deploy Preview is ready |
+| Netlify Git deploys, not Wrangler | User selected Netlify after Cloudflare Pages deploy was blocked by API token permissions. | Main production deploy remains unchanged while redesign is validated |
 | Validation workflow | Run ESLint, Stylelint, Vitest, static catalogue verification, build and Playwright before release. | `.github/workflows/validation.yml` runs on pushes to `perez` and PRs to `main` |
 | Do not claim production readiness before complete test evidence | Netlify build success is not equivalent to ESLint, Vitest, Playwright, axe, Lighthouse, WCAG or Core Web Vitals pass. | Release gate held |
 
