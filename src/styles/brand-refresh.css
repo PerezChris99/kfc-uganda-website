@@ -1217,3 +1217,32 @@
  .menu-card { border-radius:8px; }
  .menu-toolbar { margin-block:6px 9px; }
 }
+
+
+/* One search-field treatment across the menu, branch directory and map. */
+.field input[type="search"] {
+ min-height:46px;
+ padding-inline:14px;
+ border:1px solid var(--border-strong);
+ border-radius:8px;
+ background:var(--surface-raised);
+ color:var(--text);
+ box-shadow:0 1px 3px rgba(10,10,10,.035);
+ transition:border-color 140ms ease,box-shadow 140ms ease;
+}
+.field:focus-within input[type="search"] {
+ border-color:var(--action);
+ box-shadow:0 0 0 3px var(--action-tint);
+}
+.field input[type="search"]::-webkit-search-cancel-button {
+ cursor:pointer;
+}
+.branch-map-search .field,.branch-directory-tools .field {
+ min-width:0;
+}
+.branch-directory-tools .field input[type="search"] {
+ width:100%;
+}
+@media(prefers-reduced-motion:reduce) {
+ .field input[type="search"] { transition:none; }
+}
