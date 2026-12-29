@@ -12,10 +12,10 @@
 | System / Light / Dark appearance control | Explicit user override must win over OS preference and survive reload/cross-tab. | Implemented in PR #10; visual/contrast QA outstanding |
 | Pre-paint theme restoration | Avoid a visible default-theme flash after reload. | Implemented in `index.html`; browser QA outstanding |
 | One site taxonomy: Buckets, Streetwise, Chicken Pieces, Box Meals, Burgers, Wings, Snacks, Drinks | Keep home and menu category navigation consistent. | Implemented |
-| Hide products without matching imagery from the menu grid | Never show placeholder art, a wrong food photo or duplicated food imagery. | Implemented; only 4 of 23 records currently have matching photo keys |
+| Keep all catalogue records reachable without misleading photography | Use the matched product image when a distinct source exists; otherwise show a restrained photo-pending state. | 95 records; 68 image URLs and 27 photo-pending fallbacks |
 | Keep one product record per SKU/meal | Standalone Colonel Burger (USh20,000) and Colonel Burger Meal (USh27,000) are distinct; Chicken Lunch Box (USh37,000) and Lunchbox 2pc (USh26,000) are distinct. | Implemented |
 | Unknown public prices are null, not guessed | Preserve only the user-supplied price references until POS confirmation. | Implemented for unsupported catalogue entries |
-| Offers page is an evergreen menu-reference collection, not a fake promo feed | No discount/countdown without an official source, date and terms. | Three featured references; active promo feed not connected |
+| Menu pagination is 12 products per page | Preserve price order, deep links and no-JavaScript access to every item. | Eight generated pages for 95 records; last page contains 11 |\n| Interior-page alignment is centred and editorial | Centre page titles and short intros; keep home editorial composition distinct. | Implemented in shared page styles |\n| Mobile navigation and filters stay in normal document flow | Do not cover page content with a fixed dock or sticky filter rail on small screens. | Mobile navigation row follows the header; menu toolbar is static on mobile |\n| Offers page is an evergreen menu-reference collection, not a fake promo feed | No discount/countdown without an official source, date and terms. | Five sourced menu references; active promo feed not connected |
 | Poster-first four-image slideshow | Load the first image with high priority, crossfade other approved assets, provide pause and reduced-motion/data-saving paths. | Implemented; hero video intentionally omitted until approved footage exists |
 | AVIF/WebP srcsets for KFC Global Sanity assets | Reduce hero and offer image transfer while retaining original asset source. | Partial; Tictuk/local restaurant images still need responsive modern-format variants |
 | Keep story history anchored to sources | First franchise 1952; Uganda first restaurant 10 Dec 2013, Village Mall Bugolobi; do not regress to 1954/2014. | Implemented in story copy; source and rights approval still required |
@@ -27,7 +27,7 @@
 | Draft legal pages | Do not invent franchise operator details, policies or legal claims. | Draft only; legal/franchise approval required |
 | Production indexable, PR previews noindex | Make the intended Netlify production hostname crawlable while preventing preview duplicate indexing. | Configured in `netlify.toml`; verify live headers/meta before public launch |
 | Netlify Git deploys, not Wrangler | User selected Netlify after Cloudflare Pages deploy was blocked by API token permissions. | Main production deploy exists; PR #10 Deploy Preview is ready |
-| No CI workflow files | Original project constraints excluded GitHub Actions. | Followed |
+| Validation workflow | Run ESLint, Stylelint, Vitest, static catalogue verification, build and Playwright before release. | `.github/workflows/validation.yml` runs on pushes to `perez` and PRs to `main` |
 | Do not claim production readiness before complete test evidence | Netlify build success is not equivalent to ESLint, Vitest, Playwright, axe, Lighthouse, WCAG or Core Web Vitals pass. | Release gate held |
 
 ## Current release boundary
