@@ -107,17 +107,26 @@ test('menu category and search state do not produce an accidental blank result',
  await expect(page.locator('.menu-grid > .menu-card')).toHaveCount(12);
 });
 
-test('offers shows all image-backed, sourced menu references',async({page})=>{
+test('offers uses the same catalogue cards, filters and search as the menu',async({page})=>{
  await page.goto('/offers/');
- const cards=page.locator('.offer-card');
+ const cards=page.locator('.menu-grid > .menu-card.offer-card');
+ await expect(page.getByRole('navigation',{name:'Offer categories'})).toBeVisible();
+ await expect(page.getByRole('search').getByRole('searchbox')).toBeVisible();
+ await expect(page.locator('.menu-toolbar')).toHaveClass(/menu-toolbar/);
+ await expect(page.getByRole('button',{name:/Buckets \(2\)/})).toBeVisible();
  await expect(cards).toHaveCount(5);
  for(const card of await cards.all()){
   await expect(card.locator('h3')).toBeVisible();
   await expect(card.locator('.menu-card-image img')).toHaveAttribute('src',/glovo\.dhmedia\.io/);
   await expect.poll(()=>card.locator('.menu-card-image img').evaluate(image=>image.complete&&image.naturalWidth>0)).toBe(true);
   await expect(card.locator('.price-chip strong')).toBeVisible();
-  await expect(card.getByRole('link',{name:/View menu item/i})).toBeVisible();
+  await expect(card.getByRole('link',{name:/View item/i})).toBeVisible();
  }
+ await page.getByRole('button',{name:/Sharing \(3\)/}).click();
+ await expect(cards).toHaveCount(3);
+ await page.getByRole('search').getByRole('searchbox').fill('Kyamusa Bucket');
+ await expect(cards).toHaveCount(1);
+ await expect(cards.first().getByRole('heading',{name:'Kyamusa Bucket'})).toBeVisible();
 });
 
 test('hero automatically advances every five seconds without visible manual controls',async({page})=>{
@@ -158,6 +167,26 @@ test('menu toolbar wraps filters and avoids horizontal overflow on mobile',async
  await context.close();
 });
 
+test('menu and offers search panels never stick over product images while scrolling',async({browser})=>{
+ for(const width of [320,360,375,390,430,768,1024,1440]){
+  const context=await browser.newContext({viewport:{width,height:900}});
+  const page=await context.newPage();
+  for(const route of ['/menu/','/offers/']){
+   await page.goto(route);
+   const toolbar=page.locator('.menu-toolbar');
+   await expect(toolbar).toBeVisible();
+   expect(await toolbar.evaluate(node=>getComputedStyle(node).position)).toBe('static');
+   const before=await toolbar.evaluate(node=>node.getBoundingClientRect().top);
+   await page.evaluate(()=>window.scrollTo(0,700));
+   await expect.poll(()=>toolbar.evaluate(node=>node.getBoundingClientRect().top)).toBeLessThan(before);
+   expect(await toolbar.evaluate(node=>getComputedStyle(node).position)).toBe('static');
+   const scrollWidth=await page.evaluate(()=>document.documentElement.scrollWidth);
+   expect(scrollWidth).toBeLessThanOrEqual(width);
+  }
+  await context.close();
+ }
+});
+
 test('menu toolbar keeps desktop search wide and filters wrapped',async({browser})=>{
  const context=await browser.newContext({viewport:{width:1440,height:900}});
  const page=await context.newPage();
@@ -174,15 +203,21 @@ test('menu toolbar keeps desktop search wide and filters wrapped',async({browser
 });
 
 
-test('menu and offers remain visible after switching between light and dark themes',async({page})=>{
+test('menu and offers photos remain bright and fully loaded in dark mode',async({page})=>{
  for(const route of ['/menu/','/offers/']){
   await page.goto(route);
   const theme=page.getByRole('group',{name:'Colour theme'});
-  await theme.getByRole('button',{name:'Light'}).click();
-  await expect(page.locator('html')).toHaveAttribute('data-theme','light');
-  await expect(page.locator(route==='/menu/'?'.menu-card':'.offer-card').first()).toBeVisible();
   await theme.getByRole('button',{name:'Dark'}).click();
   await expect(page.locator('html')).toHaveAttribute('data-theme','dark');
-  await expect(page.locator(route==='/menu/'?'.menu-card':'.offer-card').first()).toBeVisible();
+  const photos=page.locator('.menu-card-image img');
+  await expect(photos.first()).toBeVisible();
+  await expect.poll(()=>photos.evaluateAll(images=>images.filter(image=>image.complete&&image.naturalWidth>0).length)).toBeGreaterThan(0);
+  const imageStyle=await photos.first().evaluate(image=>{
+   const style=getComputedStyle(image);
+   return {mixBlendMode:style.mixBlendMode,filter:style.filter,opacity:style.opacity};
+  });
+  expect(imageStyle.mixBlendMode).toBe('normal');
+  expect(imageStyle.filter).toBe('none');
+  expect(imageStyle.opacity).toBe('1');
  }
 });
