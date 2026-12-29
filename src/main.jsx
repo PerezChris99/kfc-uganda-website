@@ -18,6 +18,7 @@ import './styles/menu-experience.css';
 import './styles/brand-refresh.css';
 import './styles/theme-system.css';
 import './styles/mobile-first.css';
+import './styles/refined-surfaces.css';
 
 createRoot(document.getElementById('root')).render(
  <React.StrictMode>
