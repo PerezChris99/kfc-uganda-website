@@ -39,7 +39,7 @@ export default function Story(){
    <div className="stack">
     <p className="story-year">1939 · Corbin, Kentucky</p>
     <h2 id="spice-title">11 herbs.<br/>One guarded recipe.</h2>
-    <p>Sanders began serving fried chicken to travellers in 1930. KFC’s official history says he perfected the blend of 11 herbs and spices in 1939. The exact recipe remains a trade secret.</p>
+    <p>Sanders began serving fried chicken to travellers in 1930. KFC’s official history says he perfected the blend of 11 herbs and spices in 1939. The exact recipe remains a trade secret, protected at KFC headquarters in Kentucky.</p>
     <p className="muted">A cooking method, a recipe and years of repetition became the standard people recognise today.</p>
    </div>
    <div className="stack">
@@ -62,8 +62,8 @@ export default function Story(){
    <div className="stack">
     <p className="story-year">10 December 2013 · Bugolobi, Kampala</p>
     <h2 id="uganda-title">The story reaches Uganda.</h2>
-    <p>KFC’s first Ugandan restaurant opened at Village Mall in Bugolobi in December 2013, through Kuku Foods. The Entebbe Victoria Mall branch followed in July 2014 as the chain’s third Ugandan outlet.</p>
-    <p>From that first Kampala address, KFC became part of the country’s fast-food landscape. A Business Daily report on 6 November 2026 described 28 branches in Uganda; this is a dated media-reported count, not a live franchise directory.</p>
+    <p>KFC’s first Ugandan restaurant opened at Village Mall in Bugolobi in December 2013, through Kuku Foods East Africa. The Entebbe Victoria Mall branch followed in July 2014 as the chain’s third Ugandan outlet.</p>
+    <p>From that first Kampala address, KFC became part of the country’s fast-food landscape, expanding across Kampala, Entebbe, Jinja and Mukono. Local menu touches include spicy rice and the Nyama Nyama burger. A Business Daily report on 6 November 2026 described 28 branches in Uganda; this is a dated media-reported count, not a live franchise directory.</p>
     <div className="story-local-facts"><span>Village Mall · Bugolobi</span><span>Entebbe · Victoria Mall, 2014</span><span>28 branches reported · Nov 2026</span></div>
    </div>
    <figure>
@@ -77,7 +77,7 @@ export default function Story(){
     <p className="story-year">Today · Uganda and beyond</p>
     <h2 id="today-title">A global inheritance. A local table.</h2>
     <p>Yum! Brands reported 35,421 restaurants in its KFC division in its third-quarter 2026 results. In Uganda, the branch count cited above gives a dated snapshot of a network that keeps changing.</p>
-    <p>This concept uses a current KFC logo lockup for the present-day chapter. Local menu items, branch locations and pricing still require confirmation from the franchise before launch.</p>
+    <p>This concept uses a current KFC logo lockup for the present-day chapter. The Colonel’s familiar line, “It’s finger-lickin’ good,” remains part of the brand’s vocabulary. Local menu items, branch locations and pricing still require confirmation from the franchise before launch.</p>
     <Link className="button" to="/locations">Find your nearest KFC</Link>
    </div>
    <div className="stack story-today-mark">
