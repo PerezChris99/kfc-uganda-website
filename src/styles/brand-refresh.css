@@ -1086,6 +1086,6 @@
  .catalogue-page .section-heading h1 { font-size:clamp(1.08rem,5.4vw,1.45rem); }
 }
 @media(prefers-reduced-motion:reduce) {
- .story-page .story-parallax,.story-page .story-scene-reveal { animation:none!important; transform:none!important; }
- .reward-tier,.menu-card,.menu-card-image img { transition:none!important; }
+ .story-page .story-parallax,.story-page .story-scene-reveal { animation:none; transform:none; }
+ .reward-tier,.menu-card,.menu-card-image img { transition:none; }
 }
