@@ -28,8 +28,10 @@ const fixedRoutes=[
  '/accessibility',
  '/legal-notice'
 ];
-const productRoutes=(menuFile.items||[]).map(item=>'/menu/'+encodeURIComponent(item.slug));
-const routes=[...new Set([...fixedRoutes,...productRoutes])];
+const productRoutes=(menuFile.items||[]).filter(item=>item.photo).map(item=>'/menu/'+encodeURIComponent(item.slug));
+const englishRoutes=[...new Set([...fixedRoutes,...productRoutes])];
+const localizedRoutes=englishRoutes.map(route=>route==='/'?'/lg':'/lg'+route);
+const routes=[...new Set([...englishRoutes,...localizedRoutes])];
 const escapeXml=value=>String(value)
  .replaceAll('&','&amp;')
  .replaceAll('<','&lt;')
