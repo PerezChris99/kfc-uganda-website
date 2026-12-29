@@ -29,6 +29,28 @@ If Cloudflare reports that the project name is unavailable, choose another uniqu
 6. Under **Settings → Build → Branch control**, confirm `main` is the production branch. For previews, select **Custom branches**, include `perez`, and leave the exclude list empty. This limits automatic preview deployments to the development branch instead of deploying every branch.
 7. Save and deploy. Cloudflare will build `main` as the production branch and `perez` as a preview; preview commits do not replace production.
 
+## Fixing the deploy-command error in the supplied build log
+
+The log shows that `npm run build` completed successfully, then Cloudflare ran `npx wrangler deploy`. Wrangler recognised that the target is a **Pages project** and refused to deploy it as a Worker. This is a deploy-command configuration error, not a Vite build failure.
+
+The repository now provides this exact Pages command:
+
+```bash
+npm run deploy:pages
+```
+
+It runs:
+
+```bash
+wrangler pages deploy dist --project-name=kfc-uganda-web
+```
+
+In the Cloudflare dashboard, open the connected project's **Settings → Builds** (or **Settings → Build → Deploy command**, depending on the dashboard view) and replace `npx wrangler deploy` with `npm run deploy:pages`. Keep the build command as `npm run build` and the output folder as `dist`. Do not change the Vite build command.
+
+If the project is configured through the classic Cloudflare Pages Git integration UI and has no separate Deploy command field, leave that field absent: Pages publishes the configured build output directory automatically after a successful build. Do not add `wrangler deploy` to a Pages build.
+
+The CLI command explicitly names the Pages project. In a connected Git workspace, Wrangler detects the current branch and creates a production or preview Pages deployment accordingly. The command requires the Cloudflare build environment's authenticated Pages deployment context.
+
 ## Environment variables
 
 Add these in **Settings → Variables and Secrets** for the relevant deployment environments.
