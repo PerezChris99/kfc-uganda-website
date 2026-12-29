@@ -24,7 +24,7 @@ test('home page puts food discovery and ordering first',async({page})=>{
  await page.goto('/');
  await expect(page.getByRole('heading',{name:/Finger Lickin’ Good/i})).toBeVisible();
  await expect(page.getByRole('heading',{name:/What are you craving/i})).toBeVisible();
- for(const product of ['Colonel Burger','Lunchbox — 2pc Original Recipe','12 Piece Chicken Bucket']) await expect(page.getByRole('link',{name:new RegExp(product,'i')})).first()).toBeVisible();
+ for(const product of ['Colonel Burger','Lunchbox — 2pc Original Recipe','12 Piece Chicken Bucket']) await expect(page.getByRole('link',{name:new RegExp(product,'i')}).first()).toBeVisible();
  await expect(page.getByRole('link',{name:/Find your KFC/i})).toBeVisible();
 });
 
