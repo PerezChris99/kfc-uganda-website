@@ -1,5 +1,7 @@
 # Accessibility
 
-Target: WCAG 2.2 AA. Foundation includes a skip link, semantic landmarks, native controls, visible focus treatment, keyboard-reachable navigation, labelled form controls and reduced-motion support.
+Target: WCAG 2.2 AA.
 
-Before production, run axe-core and manual keyboard/screen-reader checks on each route and the entire checkout. Verify contrast ratios against final colours and imagery.
+Current foundation: skip link, semantic header/nav/main/footer landmarks, keyboard-reachable navigation, visible focus styles, native input/fieldset/legend/select semantics, labelled controls, role=status/alert messaging, reduced-motion handling and responsive layouts.
+
+Known limitations: manual keyboard checkout, screen-reader, contrast, reduced-motion and cross-browser tests remain to be run on a deployed preview. Branch map results currently open a text-based map search; no user location permission is requested. No WCAG conformance claim is made.

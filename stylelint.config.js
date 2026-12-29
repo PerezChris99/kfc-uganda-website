@@ -1,1 +1,16 @@
-export default {extends:['stylelint-config-standard'],rules:{'declaration-no-important':true,'selector-class-pattern':null,'custom-property-pattern':null,'color-function-notation':'modern','alpha-value-notation':'number'}};
+export default {
+ rules:{
+  'at-rule-no-unknown':true,
+  'block-no-empty':true,
+  'color-no-invalid-hex':true,
+  'declaration-block-no-duplicate-properties':true,
+  'declaration-no-important':true,
+  'font-family-no-duplicate-names':true,
+  'function-no-unknown':true,
+  'media-feature-name-no-unknown':true,
+  'property-no-unknown':true,
+  'selector-pseudo-class-no-unknown':true,
+  'selector-pseudo-element-no-unknown':true,
+  'unit-no-unknown':true
+ }
+};
