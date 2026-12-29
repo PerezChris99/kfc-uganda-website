@@ -54,11 +54,11 @@ test('footer route navigation resets to the destination top on desktop and mobil
 
 test('hash navigation still scrolls to its fragment target',async({page})=>{
  await page.goto('/story/');
- const target=page.locator('#story-chapter-2');
+ const target=page.locator('#uganda-story');
  if(await target.count()){
   await page.evaluate(()=>window.scrollTo(0,0));
-  await page.evaluate(()=>{location.hash='#story-chapter-2';});
+  await page.evaluate(()=>{location.hash='#uganda-story';});
   await expect.poll(()=>page.evaluate(()=>window.scrollY)).toBeGreaterThan(0);
-  await expect(page).toHaveURL(/#story-chapter-2$/);
+  await expect(page).toHaveURL(/#uganda-story$/);
  }
 });
