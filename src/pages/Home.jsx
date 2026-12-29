@@ -16,7 +16,7 @@ export default function Home(){
    <div className="hero-content">
     <p className="hero-edition-label">KFC UGANDA <span aria-hidden="true">/</span> SINCE 2013</p>
     <h1 className="hero-title" id="home-title">Original Recipe.<br/><em>Uganda’s table.</em></h1>
-    <p className="hero-copy">From Bugolobi to the places we meet today, there is room at the table for one more piece.</p>
+    <p className="hero-copy">Good food. Good company. Uganda’s table.</p>
     <div className="hero-actions"><Button to="/menu">Explore the menu</Button><Button to="/locations" variant="secondary">Find your KFC</Button></div>
     <p className="hero-note">Concept experience · live ordering and branch pricing are not connected.</p>
    </div>

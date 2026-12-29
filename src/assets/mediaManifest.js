@@ -13,14 +13,14 @@ export const kfcMedia={
  heroAvifSrcSet:srcSet(heroAsset,'avif'),
  heroWebpSrcSet:srcSet(heroAsset,'webp'),
  heroSlides:[
-  {src:heroAsset+'?auto=format&w=1920&q=76',avifSrcSet:srcSet(heroAsset,'avif'),webpSrcSet:srcSet(heroAsset,'webp'),alt:'KFC Original Recipe chicken enjoyed in a close-up dining moment'},
-  {src:heroSauce+'?auto=format&w=1600&q=76',avifSrcSet:srcSet(heroSauce,'avif'),webpSrcSet:srcSet(heroSauce,'webp'),alt:'KFC crispy chicken dipped in sauce'},
-  {src:heroChicken+'?auto=format&w=1600&q=76',avifSrcSet:srcSet(heroChicken,'avif'),webpSrcSet:srcSet(heroChicken,'webp'),alt:'Close-up of freshly pulled crispy KFC chicken'},
-  {src:heroCar+'?auto=format&w=1920&q=76',avifSrcSet:srcSet(heroCar,'avif'),webpSrcSet:srcSet(heroCar,'webp'),alt:'Friends sharing KFC chicken during a night drive'}
+  {src:heroAsset+'?fm=jpg&w=1920&q=76',avifSrcSet:srcSet(heroAsset,'avif'),webpSrcSet:srcSet(heroAsset,'webp'),alt:'KFC Original Recipe chicken enjoyed in a close-up dining moment',objectPosition:'center 48%',transformOrigin:'55% 50%'},
+  {src:heroSauce+'?fm=jpg&w=1920&q=76',avifSrcSet:srcSet(heroSauce,'avif'),webpSrcSet:srcSet(heroSauce,'webp'),alt:'KFC crispy chicken dipped in sauce',objectPosition:'center 54%',transformOrigin:'50% 55%'},
+  {src:heroChicken+'?fm=jpg&w=1920&q=76',avifSrcSet:srcSet(heroChicken,'avif'),webpSrcSet:srcSet(heroChicken,'webp'),alt:'Close-up of freshly pulled crispy KFC chicken',objectPosition:'center 50%',transformOrigin:'45% 50%'},
+  {src:heroCar+'?fm=jpg&w=1920&q=76',avifSrcSet:srcSet(heroCar,'avif'),webpSrcSet:srcSet(heroCar,'webp'),alt:'Friends sharing KFC chicken during a night drive',objectPosition:'center 52%',transformOrigin:'50% 50%'}
  ],
- offerBurger:offerBurger+'?auto=format&fit=crop&w=1200&q=78',
- offerBucket:offerBucket+'?auto=format&fit=crop&w=1200&q=78',
- offerZinger:offerZinger+'?auto=format&fit=crop&w=1200&q=78',
+ offerBurger:offerBurger+'?fm=jpg&fit=crop&w=1200&q=78',
+ offerBucket:offerBucket+'?fm=jpg&fit=crop&w=1200&q=78',
+ offerZinger:offerZinger+'?fm=jpg&fit=crop&w=1200&q=78',
  offerBurgerAvifSrcSet:srcSet(offerBurger,'avif'),
  offerBurgerWebpSrcSet:srcSet(offerBurger,'webp'),
  offerBucketAvifSrcSet:srcSet(offerBucket,'avif'),
