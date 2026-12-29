@@ -1,0 +1,47 @@
+name: KFC Uganda validation
+
+on:
+  push:
+    branches:
+      - perez
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Lint, tests, build and browser checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.23.4
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: ESLint
+        run: npm run lint
+
+      - name: Stylelint
+        run: npm run lint:css
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Production build
+        run: npm run build
+
+      - name: Verify static no-JavaScript catalogue output
+        run: node scripts/verify-static-catalogue.mjs
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Complete Playwright suite
+        run: npm run test:e2e

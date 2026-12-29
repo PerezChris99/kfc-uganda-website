@@ -5,14 +5,18 @@ const money=value=>'USh '+Number(value).toLocaleString('en-UG');
 export default function MenuCard({item,priority=false}){
  const [failed,setFailed]=useState(false);
  const location=useLocation();
- if(!item.imageUrl||failed)return null;
  const base=item.priceRange&&item.priceRange[0]!==item.priceRange[1]?money(item.priceRange[0])+'–'+money(item.priceRange[1]):money(item.price);
  const meal=item.mealPrice!==undefined?money(item.mealPrice):null;
  const delta=item.mealPrice!==undefined?(item.mealPriceRange&&item.priceRange?item.mealPriceRange[0]-item.priceRange[0]:item.mealPrice-item.price):null;
  const mealText=item.mealPriceRange?money(item.mealPriceRange[0])+'–'+money(item.mealPriceRange[1]):meal;
  const root=location.pathname.startsWith('/lg')?'/lg':'';
+ const hasImage=Boolean(item.imageUrl)&&!failed;
  return <article className="card menu-card">
-  <Link className="menu-card-image-link" to={root+'/menu/'+item.slug} aria-label={'View '+item.name}><div className="menu-card-image"><Picture src={item.imageUrl} alt={'KFC '+item.name+' product photograph'} width={320} height={320} className="product-image" loading={priority?'eager':'lazy'} priority={priority} onError={()=>setFailed(true)}/></div></Link>
+  <Link className="menu-card-image-link" to={root+'/menu/'+item.slug} aria-label={'View '+item.name}>
+   <div className="menu-card-image">
+    {hasImage?<Picture src={item.imageUrl} alt={'KFC '+item.name+' product photograph'} width={320} height={320} className="product-image" loading={priority?'eager':'lazy'} priority={priority} onError={()=>setFailed(true)}/>:<div className="menu-card-image-fallback" role="img" aria-label={item.name+' product photograph unavailable'}><span>Product photo unavailable</span></div>}
+   </div>
+  </Link>
   <div className="menu-card-content">
    <div className="menu-card-meta"><span>{item.category}</span>{item.source?.status==='merchant_marketplace_listing'&&<span className="source-tag">Kampala listing</span>}</div>
    <h3><Link to={root+'/menu/'+item.slug}>{item.name}</Link></h3>

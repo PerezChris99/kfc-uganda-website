@@ -215,6 +215,7 @@
   .hero-title { font-size:clamp(3.8rem,15vw,6.2rem); }
   .hero-side-note { display:none; }
   .mobile-menu-toggle { display:inline-flex; align-items:center; justify-content:center; }
+  /* stylelint-disable-next-line declaration-no-important -- mobile navigation must override the desktop CTA display declaration. */
   .header-cta { display:none!important; }
   .primary-nav { display:none; position:fixed; inset:76px 0 0; z-index:90; padding:28px var(--gutter) 120px; overflow-y:auto; background:rgba(10,10,10,.97); -webkit-backdrop-filter:blur(22px); backdrop-filter:blur(22px); }
   .primary-nav.is-open { display:grid; align-content:start; gap:6px; }
@@ -251,6 +252,7 @@
   .hero-media--poster-only .hero-poster { animation:none; }
   .hero-media video { display:none; }
   .primary-nav a::after,.chicken-top,.reward-tier { transition:none; }
+  /* stylelint-disable-next-line declaration-no-important -- reduced motion must override view-timeline animation declarations. */
   .story-parallax,.story-scene-reveal,.scroll-reveal,.product-visual .product-image,.offer-visual .offer-photo { animation:none!important; }
   .reward-tier:hover,.chicken-top:hover { transform:none; }
  }
@@ -301,7 +303,6 @@
 @keyframes hero-slide-in { from { opacity:0; } to { opacity:1; } }
 @keyframes hero-slide-out { from { opacity:1; } to { opacity:0; } }
 .hero-slideshow--static .hero-slideshow__slide--active img { animation:hero-drift 28s ease-in-out infinite alternate; }
-.hero-slideshow__control { z-index:4; }
 .hero::after { background:linear-gradient(180deg,rgba(0,0,0,.2),rgba(0,0,0,.6)); }
 .menu-grid--balanced { display:grid; grid-template-columns:repeat(4,minmax(0,260px)); justify-content:center; gap:14px; }
 .menu-card .product-image,.offer-photo,.item-hero-image { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; background:transparent; }
@@ -430,8 +431,6 @@
  @keyframes hero-ken-burns { from { transform:scale(1); } to { transform:scale(1.08); } }
  .hero-slideshow--static .hero-slideshow__slide--active { animation:none; }
  .hero-slideshow--static .hero-slideshow__slide--active img { animation:none; transform:none; }
- .hero-slideshow__control { z-index:3; pointer-events:auto; }
- .hero-video-control.hero-slideshow__control { right:clamp(16px,3vw,28px); bottom:clamp(16px,3vw,28px); }
 
  .catalogue-page.container { width:100%; max-width:none; margin-inline:0; padding-inline:clamp(16px,4vw,48px); }
  .catalogue-page.section { padding-block:24px 64px; }
@@ -660,8 +659,29 @@
   .hero-actions .button { flex:1 1 140px; }
  }
  @media(prefers-reduced-motion:reduce) {
+  /* stylelint-disable-next-line declaration-no-important -- reduced motion must disable slide crossfades regardless of component animation rules. */
   .hero-slideshow__slide--active,.hero-slideshow__slide--previous { animation:none!important; }
+  /* stylelint-disable-next-line declaration-no-important -- reduced motion must disable the hero Ken Burns transform and animation. */
   .hero-slideshow__slide--active img { animation:none!important; transform:none!important; }
+  /* stylelint-disable-next-line declaration-no-important -- reduced motion must override hover and image motion transitions. */
   .menu-card:hover,.offer-tile:hover,.menu-card .product-image,.offer-photo { transform:none!important; transition:none!important; }
  }
 }
+
+
+@media(max-width:420px){
+ .site-header .header-inner{gap:8px}
+ .site-header .header-actions{gap:4px;min-width:0}
+ .site-header .theme-switcher{gap:1px;padding:2px}
+ .site-header .theme-switcher button{min-width:0;min-height:32px;padding:4px 6px;font-size:.64rem}
+ .site-header .language-switcher{gap:0;padding:1px}
+ .site-header .language-switcher button{min-width:28px;min-height:32px;padding:3px 5px;font-size:.65rem}
+ .site-header .mobile-menu-toggle{width:36px;min-width:36px;min-height:36px;padding:0}
+}
+
+/* Keep story sections within the available grid track; the timeline scrolls internally. */
+.story-page{grid-template-columns:minmax(0,1fr);min-width:0}
+.story-page>*{min-width:0;max-width:100%}
+.story-timeline{width:100%;max-width:100%;min-width:0}
+
+@media(max-width:760px){.site-header .mobile-menu-toggle{display:none}}
