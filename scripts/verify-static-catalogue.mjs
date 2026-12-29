@@ -9,19 +9,31 @@ const offers=JSON.parse(await readFile(join(root,'src/data/offers.json'),'utf8')
 const items=menu.items||[];
 const photographed=items.filter(item=>item.imageUrl).length;
 const missing=items.length-photographed;
-const pages=1;
-const routeFor=()=>join(dist,'menu','index.html');
+const PAGE_SIZE=12;
+const pages=Math.max(1,Math.ceil(items.length/PAGE_SIZE));
+const routeFor=page=>page===1?join(dist,'menu','index.html'):join(dist,'menu','page',String(page),'index.html');
 let totalCards=0,totalImages=0,totalFallbacks=0;
+const seenSlugs=new Set();
 for(let page=1;page<=pages;page++){
  const html=await readFile(routeFor(page),'utf8');
  const cards=(html.match(/<article class="card menu-card">/g)||[]).length;
  const images=(html.match(/<img src=/g)||[]).length;
  const fallbacks=(html.match(/class="menu-card-image-fallback"/g)||[]).length;
+ const expected=Math.min(PAGE_SIZE,items.length-(page-1)*PAGE_SIZE);
+ if(cards!==expected)throw new Error('Static menu page '+page+' card mismatch: expected '+expected+', found '+cards+'.');
  if(!html.includes('JavaScript is disabled'))throw new Error('Static menu page '+page+' is missing its no-JavaScript notice.');
  if(!html.includes('rel="canonical"'))throw new Error('Static menu page '+page+' is missing canonical metadata.');
+ const linkedSlugs=[...html.matchAll(/href="\/menu\/([^"/]+)\//g)].map(match=>decodeURIComponent(match[1]));
+ const uniqueSlugs=new Set(linkedSlugs);
+ if(uniqueSlugs.size!==cards)throw new Error('Static menu page '+page+' has missing or duplicate product links.');
+ for(const slug of uniqueSlugs){
+  if(seenSlugs.has(slug))throw new Error('Product '+slug+' appears on more than one static menu page.');
+  seenSlugs.add(slug);
+ }
  totalCards+=cards;totalImages+=images;totalFallbacks+=fallbacks;
 }
 if(totalCards!==items.length)throw new Error('Static menu cards mismatch: expected '+items.length+', found '+totalCards+'.');
+if(seenSlugs.size!==items.length)throw new Error('Static menu links do not cover every product exactly once.');
 if(totalImages!==photographed)throw new Error('Static menu image count mismatch: expected '+photographed+', found '+totalImages+'.');
 if(totalFallbacks!==missing)throw new Error('Static menu fallback count mismatch: expected '+missing+', found '+totalFallbacks+'.');
 for(const item of items){
@@ -39,4 +51,5 @@ for(const item of items){
  const route='/menu/'+encodeURIComponent(item.slug)+'/';
  if(!sitemap.includes(route))throw new Error('Sitemap is missing product route '+route+'.');
 }
-process.stdout.write('Static catalogue verification passed: '+items.length+' menu cards on one complete page; '+totalImages+' product images; '+totalFallbacks+' explicit photo fallbacks; '+items.length+' product detail documents; '+offerCards+' image-backed offer cards; sitemap route coverage verified.');
+for(let page=2;page<=pages;page++)if(!sitemap.includes('/menu/page/'+page+'/'))throw new Error('Sitemap is missing menu page '+page+'.');
+process.stdout.write('Static catalogue verification passed: '+items.length+' unique menu cards across '+pages+' pages ('+PAGE_SIZE+' per page, last page '+(items.length%PAGE_SIZE||PAGE_SIZE)+'); '+totalImages+' product images; '+totalFallbacks+' explicit photo fallbacks; '+items.length+' product detail documents; '+offerCards+' image-backed offer cards; sitemap route coverage verified.');
