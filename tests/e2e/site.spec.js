@@ -115,7 +115,7 @@ test('locations overview is concise and leaves the main workspace to map and dir
  const copy=await page.evaluate(()=>{
   const left=document.querySelector('.locator-overview-copy > p:last-child').textContent;
   const right=Array.from(document.querySelectorAll('.locator-overview-facts p')).map(node=>node.textContent).join(' ');
-  const count=text=>(text.match(/[.!?](?:\\s|$)/g)||[]).length;
+  const count=text=>(text.match(/[.!?](?:\s|$)/g)||[]).length;
   const header=document.querySelector('.locator-overview').getBoundingClientRect();
   const workspace=document.querySelector('.locator-workspace').getBoundingClientRect();
   return {leftSentences:count(left),rightSentences:count(right),headerBottom:header.bottom,workspaceTop:workspace.top};
