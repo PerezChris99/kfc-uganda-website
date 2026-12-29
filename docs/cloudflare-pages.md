@@ -51,6 +51,27 @@ If the project is configured through the classic Cloudflare Pages Git integratio
 
 The CLI command explicitly names the Pages project. In a connected Git workspace, Wrangler detects the current branch and creates a production or preview Pages deployment accordingly. The command requires the Cloudflare build environment's authenticated Pages deployment context.
 
+## Troubleshooting: Wrangler authentication error 10000
+
+If the Vite build succeeds but `wrangler pages deploy` fails with Cloudflare API error `10000` and reports that it is using `CLOUDFLARE_API_TOKEN`, the deployment token is not authorized for the Pages API operation or is scoped to the wrong account. The Cloudflare account's user membership role does not replace API-token permissions.
+
+1. In Cloudflare, open **Manage Account → Account API tokens → Create Token → Create Custom Token**.
+2. Add the permission **Account → Cloudflare Pages → Edit**. Cloudflare's current Pages API documentation specifies this permission for deploy automation.
+3. Under **Account Resources**, select **Include → Specific account → Kweeziperez712@gmail.com's Account** (the account shown in the supplied log). Confirm the account ID matches the ID used by the build environment.
+4. Create the token and copy it once. In the build environment, replace the existing secret named exactly `CLOUDFLARE_API_TOKEN` with the new token. Do not use a `VITE_` variable, commit the token, or paste it into logs/issues/chat. If the platform supports it, keep it as a secret and restrict it to deployment environments.
+5. Set `CLOUDFLARE_ACCOUNT_ID` to the account ID shown by Wrangler if the account is not already selected explicitly. This is an account identifier, not a secret.
+6. Rerun the deployment. Do not print the token to verify it; use the deployment result.
+
+Do not substitute a Global API key or a token scoped only to DNS/zone access or unrelated Workers permissions. If the account selection or permission cannot be changed by you, the account administrator who owns token creation must do it.
+
+### Pick one deployment flow
+
+- **Native Cloudflare Pages Git integration:** keep the build command `npm run build` and output directory `dist`. Remove a custom Wrangler deploy command from that workflow and let Pages publish the build output automatically. No separate CLI deployment token is needed for the normal Git integration flow.
+- **A custom build pipeline that explicitly runs a deploy command:** keep `npm run deploy:pages` and configure the scoped Pages Edit token above. This produces an explicit Pages deployment through Wrangler.
+
+Avoid configuring two competing deployment mechanisms for the same build unless a second manual deployment is intentional.
+
+
 ## Environment variables
 
 Add these in **Settings → Variables and Secrets** for the relevant deployment environments.
