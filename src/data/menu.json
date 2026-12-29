@@ -139,7 +139,8 @@
         "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
         "retrievedAt": "2026-12-29",
         "status": "marketplace_product_image"
-      }
+      },
+      "description": "20 Zinger wings, one family chips and a 2L soda."
     },
     {
       "slug": "bargain-bucket",
@@ -175,7 +176,8 @@
         "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
         "retrievedAt": "2026-12-29",
         "status": "marketplace_product_image"
-      }
+      },
+      "description": "10 pieces of chicken seasoned with the Colonel’s 11 herbs and spices."
     },
     {
       "slug": "kentucky-bucket",
@@ -193,7 +195,7 @@
         74500,
         75000
       ],
-      "description": "11 pieces of chicken and one family chips.",
+      "description": "11 chicken pieces and one family chips.",
       "alternativePriceSources": [
         {
           "source": {
@@ -248,7 +250,8 @@
         "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
         "retrievedAt": "2026-12-29",
         "status": "marketplace_product_image"
-      }
+      },
+      "description": "9 chicken pieces, family chips, large coleslaw and a 2L soda."
     },
     {
       "slug": "bucket-for-us",
@@ -262,7 +265,7 @@
         "retrievedAt": "2026-12-29",
         "status": "merchant_marketplace_listing"
       },
-      "description": "9 pieces of chicken, three buns, family chips and a 2L soda.",
+      "description": "9 chicken pieces, three 5-inch buns, family chips and a 2L soda.",
       "imageUrl": "https://glovo.dhmedia.io/image/menus-glovo/products/7cb1ec9b9926c2da305d5abb40b0d685d1ef8d28675689b41340cf3ba5fc9915?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
       "imageSource": {
         "name": "Glovo merchant product image",
@@ -284,7 +287,7 @@
         "retrievedAt": "2026-12-29",
         "status": "merchant_marketplace_listing"
       },
-      "description": "15 pieces of chicken, four buns, family chips and a 2L soda.",
+      "description": "15 chicken pieces, four 4-inch buns, family chips and a 2L soda.",
       "imageUrl": "https://glovo.dhmedia.io/image/menus-glovo/products/016b1ff5aa20c88e255aa64d62e86834ca795fea90aa5562f605f6046640341c?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
       "imageSource": {
         "name": "Glovo merchant product image",
@@ -306,7 +309,7 @@
         "retrievedAt": "2026-12-29",
         "status": "merchant_marketplace_listing"
       },
-      "description": "21 pieces of chicken, two family chips and a 2L soda.",
+      "description": "21 chicken pieces, two family chips and a 2L soda.",
       "imageUrl": "https://glovo.dhmedia.io/image/menus-glovo/products/835003b78a9821abaafc68d496bf92e2dc4c52920174092ec04d1f5cbe5a2e11?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
       "imageSource": {
         "name": "Glovo merchant product image",
@@ -335,7 +338,8 @@
         "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
         "retrievedAt": "2026-12-29",
         "status": "marketplace_product_image"
-      }
+      },
+      "description": "One chicken piece seasoned with the Colonel’s blend of 11 herbs and spices."
     },
     {
       "slug": "5-piece-chicken",
@@ -356,7 +360,8 @@
         "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
         "retrievedAt": "2026-12-29",
         "status": "marketplace_product_image"
-      }
+      },
+      "description": "Five pieces seasoned with the Colonel’s blend of 11 herbs and spices."
     },
     {
       "slug": "9-piece-chicken-bucket",
@@ -395,7 +400,8 @@
         }
       ],
       "imageUrl": null,
-      "imageStatus": "No distinct verified product image located in the reviewed sources; withheld from the photo grid."
+      "imageStatus": "No distinct verified product image located in the reviewed sources; withheld from the photo grid.",
+      "description": "9 chicken pieces seasoned with the Colonel’s blend of 11 herbs and spices."
     },
     {
       "slug": "12-piece-bucket",
@@ -431,7 +437,8 @@
         "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
         "retrievedAt": "2026-12-29",
         "status": "marketplace_product_image"
-      }
+      },
+      "description": "12 chicken pieces seasoned with the Colonel’s blend of 11 herbs and spices."
     },
     {
       "slug": "15-piece-bucket",
@@ -467,7 +474,8 @@
         "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
         "retrievedAt": "2026-12-29",
         "status": "marketplace_product_image"
-      }
+      },
+      "description": "15 chicken pieces seasoned with the Colonel’s blend of 11 herbs and spices."
     },
     {
       "slug": "18-piece-bucket",
@@ -503,7 +511,8 @@
         "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
         "retrievedAt": "2026-12-29",
         "status": "marketplace_product_image"
-      }
+      },
+      "description": "Chicken served Original Recipe or Hot & Crispy, seasoned with the Colonel’s blend."
     },
     {
       "slug": "21-piece-bucket",
@@ -524,7 +533,8 @@
         "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
         "retrievedAt": "2026-12-29",
         "status": "marketplace_product_image"
-      }
+      },
+      "description": "21 chicken pieces seasoned with the Colonel’s blend of 11 herbs and spices."
     },
     {
       "slug": "lunchbox-2pc-reg-chip",
@@ -578,7 +588,8 @@
         "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
         "retrievedAt": "2026-12-29",
         "status": "marketplace_product_image"
-      }
+      },
+      "description": "Five wings, regular chips, regular coleslaw and a 330ml soda."
     },
     {
       "slug": "mega-wing-box",
@@ -624,7 +635,8 @@
         "status": "merchant_marketplace_listing"
       },
       "imageUrl": null,
-      "imageStatus": "No distinct verified product image located in the reviewed sources; withheld from the photo grid."
+      "imageStatus": "No distinct verified product image located in the reviewed sources; withheld from the photo grid.",
+      "description": "Three chicken pieces, four hot wings, large chips and a 330ml soda."
     },
     {
       "slug": "fully-loaded",
@@ -645,7 +657,8 @@
         "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
         "retrievedAt": "2026-12-29",
         "status": "marketplace_product_image"
-      }
+      },
+      "description": "Colonel Burger, one chicken piece, regular coleslaw, regular chips and a 330ml soda."
     },
     {
       "slug": "chicken-lunch-box",
@@ -681,7 +694,8 @@
         "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
         "retrievedAt": "2026-12-29",
         "status": "marketplace_product_image"
-      }
+      },
+      "description": "Two chicken pieces, regular chips, regular coleslaw and a 330ml soda."
     },
     {
       "slug": "big-6",
@@ -702,7 +716,8 @@
         "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
         "retrievedAt": "2026-12-29",
         "status": "marketplace_product_image"
-      }
+      },
+      "description": "Six chicken pieces, one rice, large chips, a 1L Coke and large coleslaw."
     },
     {
       "slug": "hash-col-burger",
@@ -740,7 +755,8 @@
         "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
         "retrievedAt": "2026-12-29",
         "status": "marketplace_product_image"
-      }
+      },
+      "description": "Crispy hash brown patty, lettuce, tomato and Colonel or Zinger dressing."
     },
     {
       "slug": "colonel-burger",
@@ -774,7 +790,8 @@
         "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
         "retrievedAt": "2026-12-29",
         "status": "marketplace_product_image"
-      }
+      },
+      "description": "Original Recipe fillet, lettuce, tomato and Colonel dressing."
     },
     {
       "slug": "zinger-burger",
@@ -808,7 +825,8 @@
         "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
         "retrievedAt": "2026-12-29",
         "status": "marketplace_product_image"
-      }
+      },
+      "description": "Chicken fillet with lettuce, tomato and Zinger dressing."
     },
     {
       "slug": "tower-burger",
@@ -842,7 +860,8 @@
         "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
         "retrievedAt": "2026-12-29",
         "status": "marketplace_product_image"
-      }
+      },
+      "description": "Chicken fillet, cheese, lettuce and a golden hash brown."
     },
     {
       "slug": "nyama-nyama-burger",
@@ -884,7 +903,8 @@
         "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
         "retrievedAt": "2026-12-29",
         "status": "marketplace_product_image"
-      }
+      },
+      "description": "Two chicken fillets, cheese and hash brown with Colonel dressing."
     },
     {
       "slug": "big-boss-burger",
@@ -906,7 +926,8 @@
         "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
         "retrievedAt": "2026-12-29",
         "status": "marketplace_product_image"
-      }
+      },
+      "description": "Two crispy chicken fillets, cheese, lettuce, tomato and signature sauces."
     },
     {
       "slug": "classic-twister",
@@ -940,7 +961,8 @@
         "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
         "retrievedAt": "2026-12-29",
         "status": "marketplace_product_image"
-      }
+      },
+      "description": "Warm tortilla wrap with crispy chicken strips, lettuce, tomato and cheese."
     },
     {
       "slug": "zinger-twister",
@@ -974,7 +996,8 @@
         "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
         "retrievedAt": "2026-12-29",
         "status": "marketplace_product_image"
-      }
+      },
+      "description": "Warm tortilla wrap with crispy chicken strips, lettuce, tomato and Zinger sauce."
     },
     {
       "slug": "boxmaster",
@@ -983,10 +1006,10 @@
       "price": 24500,
       "currency": "UGX",
       "source": {
-        "name": "KFC Uganda on Glovo (Kampala)",
-        "url": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
+        "name": "VibenCare — KFC Victoria Mall menu",
+        "url": "https://vibencare.com/explore/uganda-places/kfc-victoria-mall-entebbe-wakiso",
         "retrievedAt": "2026-12-29",
-        "status": "merchant_marketplace_listing"
+        "status": "third_party_branch_reference"
       },
       "mealPrice": 31500,
       "alternativePriceSources": [
@@ -1011,27 +1034,6 @@
         30000,
         31500
       ]
-    },
-    {
-      "slug": "classic-twister-meal-minute-maid",
-      "name": "Classic Twister Meal with Minute Maid",
-      "category": "Twisters",
-      "price": 25000,
-      "currency": "UGX",
-      "source": {
-        "name": "KFC Uganda on Glovo (Kampala)",
-        "url": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
-        "retrievedAt": "2026-12-29",
-        "status": "merchant_marketplace_listing"
-      },
-      "imageUrl": "https://glovo.dhmedia.io/image/menus-glovo/products/69a47eeb5ef8b5cbcd52743029ad3c4cb46eea6403da61eb7bf56c036cba3d65?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
-      "imageSource": {
-        "name": "Glovo merchant product image",
-        "url": "https://glovo.dhmedia.io/image/menus-glovo/products/69a47eeb5ef8b5cbcd52743029ad3c4cb46eea6403da61eb7bf56c036cba3d65?t=W3sicmVzaXplIjp7Im1vZGUiOiJmaXQiLCJ3aWR0aCI6MzIwLCJoZWlnaHQiOjMyMH19XQ%3D%3D",
-        "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
-        "retrievedAt": "2026-12-29",
-        "status": "marketplace_product_image"
-      }
     },
     {
       "slug": "streetwise-1",
@@ -1533,7 +1535,8 @@
         "status": "merchant_marketplace_listing"
       },
       "imageUrl": null,
-      "imageStatus": "No distinct verified product image located in the reviewed sources; withheld from the photo grid."
+      "imageStatus": "No distinct verified product image located in the reviewed sources; withheld from the photo grid.",
+      "description": "Four Zinger wings dunked in honey, ginger and soy sauce."
     },
     {
       "slug": "4-maple-dunked-wings",
@@ -1635,7 +1638,8 @@
         "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
         "retrievedAt": "2026-12-29",
         "status": "marketplace_product_image"
-      }
+      },
+      "description": "Five wings with regular chips and a 330ml soda."
     },
     {
       "slug": "wingman-sticky",
@@ -1827,7 +1831,8 @@
         "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
         "retrievedAt": "2026-12-29",
         "status": "marketplace_product_image"
-      }
+      },
+      "description": "Three crispy fillets, regular chips and a 330ml soda."
     },
     {
       "slug": "3-crispy-fillets",
@@ -1848,7 +1853,8 @@
         "listingUrl": "https://glovoapp.com/en/ug/kampala/stores/kfc-kpa1",
         "retrievedAt": "2026-12-29",
         "status": "marketplace_product_image"
-      }
+      },
+      "description": "Three crispy fillets served with a Colonel sauce dip."
     },
     {
       "slug": "spicy-rice",
