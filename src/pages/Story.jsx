@@ -28,9 +28,9 @@ export default function Story(){
    <div className="story-opening-media"><Picture src={kfcMedia.colonelArchival} alt="Archival photograph of Colonel Harland Sanders preparing food" width={938} height={694} className="story-parallax" loading="eager"/></div>
    <div className="story-opening-copy stack story-scene-reveal">
     <p className="story-year">1890 — 1980</p>
-    <h1 id="story-title">A cook in Indiana. A table around the world.</h1>
-    <p>Harland Sanders was born on a farm near Henryville, Indiana. After his father died, he was raised by his mother. At 6, he was already cooking for his younger siblings.</p>
-    <p className="muted">The Colonel’s story began long before the white suit or the red bucket.</p>
+    <h1 id="story-title">A Kentucky kitchen.</h1>
+    <p>Harland Sanders learned to cook early and spent decades serving travellers. The restaurant he ran in Corbin, Kentucky became the starting point for a much larger story.</p>
+    <p className="muted">His early years were shaped by practical work, steady service and a recipe refined over time.</p>
     <a className="button button--secondary" href="#uganda-story">KFC in Uganda</a>
    </div>
   </section>
@@ -38,9 +38,9 @@ export default function Story(){
   <section className="spice-scene story-scene-reveal" aria-labelledby="spice-title">
    <div className="stack">
     <p className="story-year">1939 · Corbin, Kentucky</p>
-    <h2 id="spice-title">11 herbs.<br/>One guarded recipe.</h2>
-    <p>Sanders began serving fried chicken to travellers in 1930. KFC’s official history says he perfected the blend of 11 herbs and spices in 1939. The exact recipe remains a trade secret, protected at KFC headquarters in Kentucky.</p>
-    <p className="muted">A cooking method, a recipe and years of repetition became the standard people recognise today.</p>
+    <h2 id="spice-title">Eleven herbs. One recipe.</h2>
+    <p>By 1930, Sanders was serving travellers from his service station in Corbin, Kentucky. KFC dates the perfected blend of 11 herbs and spices to 1939; the recipe remains a trade secret.</p>
+    <p className="muted">A local restaurant, a consistent method and a distinctive seasoning became the foundations of the brand.</p>
    </div>
    <div className="stack">
     <Picture src={kfcMedia.sandersRestaurant} alt="Archival photograph of the Harland Sanders restaurant in Kentucky" width={938} height={694} className="story-parallax"/>
