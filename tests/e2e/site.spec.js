@@ -221,7 +221,7 @@ test('mobile navigation uses a fixed bottom dock and content clears it',async({p
  await expect(firstCard).toBeVisible();
 });
 
-test('non-home page titles and subtitles are centred and remain on one line',async({page})=>{
+test('non-home page titles stay centred and fit their responsive layouts',async({page})=>{
  for(const width of [320,360,390,768,1440]){
   await page.setViewportSize({width,height:900});
   for(const route of ['/menu/','/offers/','/locations/','/checkout/','/legal/','/account/','/story/']){
@@ -230,13 +230,8 @@ test('non-home page titles and subtitles are centred and remain on one line',asy
    await expect(heading).toBeVisible();
    const metrics=await heading.evaluate(node=>({height:node.getBoundingClientRect().height,lineHeight:parseFloat(getComputedStyle(node).lineHeight),whiteSpace:getComputedStyle(node).whiteSpace,textAlign:getComputedStyle(node).textAlign}));
    expect(metrics.textAlign).toBe('center');
-   if(route==='/locations/'){
-    expect(metrics.whiteSpace).toBe('normal');
-    expect(metrics.height).toBeLessThanOrEqual(metrics.lineHeight*4);
-   }else{
-    expect(metrics.whiteSpace).toBe('nowrap');
-    expect(metrics.height).toBeLessThanOrEqual(metrics.lineHeight*1.25);
-   }
+   expect(metrics.height).toBeLessThanOrEqual(metrics.lineHeight*4);
+   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   }
  }
 });

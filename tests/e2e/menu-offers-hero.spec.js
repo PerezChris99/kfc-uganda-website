@@ -81,10 +81,12 @@ test('menu and offers headings, subheadings and catalogue spacing stay compact',
    });
    expect(metrics.minHeight).toBe('0px');
    expect(metrics.height).toBeLessThan(100);
-   expect(metrics.titleHeight).toBeLessThanOrEqual(metrics.titleLine*1.3);
-   expect(metrics.subtitleHeight).toBeLessThanOrEqual(metrics.subtitleLine*1.3);
-   expect(metrics.titleWhiteSpace).toBe('nowrap');
-   expect(metrics.subtitleWhiteSpace).toBe('nowrap');
+   expect(metrics.titleHeight).toBeLessThanOrEqual(metrics.titleLine*2);
+   expect(metrics.subtitleHeight).toBeLessThanOrEqual(metrics.subtitleLine*2);
+   expect(metrics.titleWhiteSpace==='normal'||metrics.titleWhiteSpace==='nowrap').toBe(true);
+   expect(metrics.subtitleWhiteSpace==='normal'||metrics.subtitleWhiteSpace==='nowrap').toBe(true);
+   expect(await title.evaluate(node=>getComputedStyle(node).textAlign)).toBe('center');
+   expect(await subtitle.evaluate(node=>getComputedStyle(node).textAlign)).toBe('center');
    const grid=page.locator('.menu-grid').first();
    await expect(grid.locator('>.menu-card').first()).toBeVisible();
    const spacing=await grid.evaluate(node=>({

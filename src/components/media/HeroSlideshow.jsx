@@ -132,7 +132,11 @@ export default function HeroSlideshow({slides,interval=5000}){
  },[active,slides]);
 
  if(!slide)return null;
- return <div ref={root} className={'hero-media hero-slideshow '+(reduced?'hero-slideshow--static ':'')+(previous!==null?'is-transitioning':'')}>
+ return <div
+  ref={root}
+  className={'hero-media hero-slideshow '+(reduced?'hero-slideshow--static ':'')+(previous!==null?'is-transitioning':'')}
+  style={{backgroundImage:`url("${candidate(slide)}")`,backgroundPosition:slide.objectPosition||'center'}}
+ >
   {previous!==null&&slides[previous]&&<div className="hero-slideshow__slide hero-slideshow__slide--previous" aria-hidden="true" style={{'--slide-position':slides[previous].objectPosition||'center','--slide-origin':slides[previous].transformOrigin||'center'}}>
    <Picture src={slides[previous].src} width={1920} height={1080} alt="" loading="eager" sizes="100vw" avifSrcSet={slides[previous].avifSrcSet} webpSrcSet={slides[previous].webpSrcSet}/>
   </div>}
