@@ -588,3 +588,360 @@
 }
 
 
+
+
+/* Locations: aligned map and directory panels, with tight section spacing. */
+.locations-page {
+ width:calc(100% - clamp(24px,2.2vw,40px));
+ max-width:none;
+ padding-inline:0;
+}
+.locations-page .locator-hero {
+ margin-bottom:clamp(18px,2.4vh,28px);
+}
+.locations-page .locator-progress>p {
+ display:none;
+}
+.locations-page .locator-intro {
+ width:min(100%,900px);
+ margin:0 auto 16px;
+ padding:0 8px;
+}
+.locations-page .locator-intro h2,
+.locations-page .locator-intro p {
+ text-align:center;
+}
+.locations-page .locator-workspace {
+ display:grid;
+ grid-template-columns:minmax(0,1.15fr) minmax(340px,.85fr);
+ grid-template-rows:clamp(660px,76vh,860px);
+ align-items:stretch;
+ gap:clamp(14px,1.5vw,22px);
+ width:100%;
+ height:clamp(660px,76vh,860px);
+ min-width:0;
+ margin:0 0 3rem;
+}
+.locations-page .locator-map-column,
+.locations-page .locator-directory {
+ box-sizing:border-box;
+ height:100%;
+ min-width:0;
+ min-height:0;
+ padding:clamp(12px,1.3vw,18px);
+ overflow:hidden;
+ border:1px solid var(--border-subtle);
+ border-radius:12px;
+ background:var(--surface-raised);
+ box-shadow:var(--shadow);
+}
+.locations-page .locator-map-column {
+ display:flex;
+ flex-direction:column;
+}
+.locations-page .locator-map-column .branch-map-shell {
+ display:flex;
+ flex:1;
+ flex-direction:column;
+ gap:10px;
+ height:100%;
+ min-height:0;
+}
+.locations-page .locator-map-column .branch-map-toolbar {
+ display:grid;
+ flex:0 0 auto;
+ grid-template-columns:minmax(0,1fr) auto;
+ align-items:end;
+ gap:9px;
+}
+.locations-page .locator-map-column .branch-map-search {
+ display:grid;
+ grid-template-columns:minmax(0,1fr) auto;
+ align-items:end;
+ gap:8px;
+ min-width:0;
+}
+.locations-page .locator-map-column .branch-map-search .field {
+ min-width:0;
+}
+.locations-page .locator-map-column .branch-map-search input {
+ min-height:44px;
+ font-size:16px;
+}
+.locations-page .locator-map-column .branch-map-search .button,
+.locations-page .locator-map-column .map-location-button {
+ min-height:44px;
+ white-space:nowrap;
+}
+.locations-page .locator-map-column .branch-map-status {
+ flex:0 0 auto;
+ min-height:24px;
+ margin:0;
+ font-size:.76rem;
+}
+.locations-page .locator-map-column .nearest-branch-card {
+ flex:0 0 auto;
+ gap:12px;
+ padding:11px 13px;
+}
+.locations-page .locator-map-column .nearest-branch-copy h3 {
+ font-size:1.12rem;
+}
+.locations-page .locator-map-column .branch-map-frame {
+ flex:1 1 auto;
+ width:100%;
+ min-height:260px;
+ height:auto;
+}
+.locations-page .locator-map-column .branch-map-canvas {
+ min-height:0;
+ height:100%;
+}
+.locations-page .locator-map-column .branch-map-legend {
+ bottom:9px;
+ left:9px;
+ gap:8px;
+ padding:7px 9px;
+}
+.locations-page .locator-map-column .branch-map-footer {
+ flex:0 0 auto;
+ gap:8px;
+ font-size:.72rem;
+}
+.locations-page .locator-map-column .map-accuracy-note,
+.locations-page .locator-map-column .map-provider-note {
+ flex:0 0 auto;
+ margin:0;
+ font-size:.68rem;
+ line-height:1.35;
+}
+.locations-page .locator-directory {
+ display:flex;
+ flex-direction:column;
+ gap:12px;
+}
+.locations-page .locator-directory>.section-heading {
+ display:grid;
+ flex:0 0 auto;
+ justify-items:center;
+ gap:5px;
+ margin:0;
+ padding:0;
+ text-align:center;
+}
+.locations-page .locator-directory>.section-heading .story-scene-heading {
+ display:grid;
+ justify-items:center;
+ gap:5px;
+ text-align:center;
+}
+.locations-page .locator-directory>.section-heading h2,
+.locations-page .locator-directory>.section-heading p {
+ margin:0;
+ text-align:center;
+}
+.locations-page .locator-directory>.section-heading .muted {
+ margin:0;
+ font-size:.74rem;
+}
+.locations-page .locator-directory-tools {
+ display:grid;
+ flex:0 0 auto;
+ grid-template-columns:minmax(0,1fr);
+ gap:3px;
+ width:100%;
+ margin:0;
+}
+.locations-page .locator-directory-tools .field {
+ min-width:0;
+}
+.locations-page .locator-directory-tools .field input {
+ min-height:44px;
+ font-size:16px;
+}
+.locations-page .locator-directory-tools>p {
+ margin:0;
+ text-align:left;
+ font-size:.74rem;
+}
+.locations-page .locator-branch-grid {
+ display:grid;
+ flex:1 1 auto;
+ grid-template-columns:minmax(0,1fr);
+ align-content:start;
+ gap:8px;
+ min-height:0;
+ padding:1px 5px 2px 1px;
+ overflow-x:hidden;
+ overflow-y:auto;
+ overscroll-behavior:contain;
+ scrollbar-gutter:stable;
+}
+.locations-page .locator-directory .branch-card {
+ display:grid;
+ gap:7px;
+ min-width:0;
+ padding:11px 12px;
+}
+.locations-page .locator-directory .branch-card h3 {
+ margin:0;
+ font-size:1rem;
+}
+.locations-page .locator-directory .branch-card p,
+.locations-page .locator-directory .branch-card small {
+ margin:0;
+ font-size:.76rem;
+ line-height:1.4;
+}
+.locations-page .locator-directory .branch-card .cluster {
+ display:flex;
+ flex-wrap:wrap;
+ align-items:center;
+ gap:6px 9px;
+}
+.locations-page .locator-directory .branch-card .button {
+ min-height:34px;
+ padding:7px 10px;
+ font-size:.74rem;
+}
+.locations-page .locator-data-note {
+ display:none;
+}
+
+/* Keep Menu and Offers introductions visually centred, not left-anchored. */
+.catalogue-page>.section-heading {
+ display:grid;
+ justify-items:center;
+ align-content:center;
+ min-height:clamp(150px,22vh,220px);
+ text-align:center;
+}
+.catalogue-page>.section-heading>.stack {
+ display:grid;
+ justify-items:center;
+ width:min(100%,900px);
+ margin-inline:auto;
+ text-align:center;
+}
+.catalogue-page>.section-heading .eyebrow,
+.catalogue-page>.section-heading h1,
+.catalogue-page>.section-heading .muted {
+ width:100%;
+ margin-inline:auto;
+ text-align:center;
+}
+.catalogue-page>.section-heading h1 {
+ max-width:none;
+}
+.catalogue-page>.section-heading .muted {
+ max-width:70ch;
+}
+
+@media(max-width:980px) {
+ .locations-page .locator-workspace {
+  grid-template-columns:minmax(0,1fr);
+  grid-template-rows:auto auto;
+  height:auto;
+  gap:16px;
+ }
+ .locations-page .locator-map-column {
+  height:clamp(570px,76vh,720px);
+ }
+ .locations-page .locator-directory {
+  height:auto;
+  max-height:none;
+  min-height:500px;
+  overflow:visible;
+ }
+ .locations-page .locator-branch-grid {
+  flex:none;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  overflow:visible;
+ }
+}
+@media(max-width:760px) {
+ .locations-page {
+  width:calc(100% - 28px);
+ }
+ .locations-page .locator-hero {
+  margin-bottom:20px;
+ }
+ .locations-page .locator-intro {
+  margin-bottom:14px;
+  padding-inline:0;
+ }
+ .locations-page .locator-map-column {
+  height:clamp(540px,72vh,680px);
+  padding:11px;
+ }
+ .locations-page .locator-map-column .branch-map-toolbar {
+  grid-template-columns:minmax(0,1fr);
+ }
+ .locations-page .locator-map-column .map-location-button {
+  justify-self:stretch;
+  width:100%;
+ }
+ .locations-page .locator-map-column .branch-map-search {
+  grid-template-columns:minmax(0,1fr) auto;
+ }
+ .locations-page .locator-directory {
+  padding:12px;
+ }
+ .locations-page .locator-branch-grid {
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:9px;
+ }
+ .locations-page .locator-map-column .branch-map-legend {
+  right:8px;
+  justify-content:center;
+  font-size:.66rem;
+ }
+ .catalogue-page>.section-heading {
+  min-height:clamp(130px,20vh,185px);
+  padding-block:18px;
+ }
+ .catalogue-page>.section-heading h1 {
+  font-size:clamp(1.9rem,8vw,3rem);
+ }
+}
+@media(max-width:560px) {
+ .locations-page {
+  width:calc(100% - 24px);
+ }
+ .locations-page .locator-map-column {
+  height:590px;
+  padding:10px;
+ }
+ .locations-page .locator-map-column .branch-map-search {
+  grid-template-columns:minmax(0,1fr);
+ }
+ .locations-page .locator-map-column .branch-map-search .button {
+  width:100%;
+ }
+ .locations-page .locator-map-column .map-location-button {
+  width:100%;
+ }
+ .locations-page .locator-map-column .branch-map-frame {
+  min-height:280px;
+ }
+ .locations-page .locator-directory {
+  min-height:0;
+ }
+ .locations-page .locator-branch-grid {
+  grid-template-columns:minmax(0,1fr);
+ }
+ .locations-page .locator-directory .branch-card {
+  padding:12px;
+ }
+ .catalogue-page>.section-heading {
+  min-height:0;
+  padding-block:18px 16px;
+ }
+ .catalogue-page>.section-heading h1 {
+  font-size:clamp(1.8rem,9vw,2.6rem);
+ }
+ .catalogue-page>.section-heading .muted {
+  font-size:.9rem;
+  line-height:1.45;
+ }
+}
