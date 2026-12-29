@@ -2,13 +2,16 @@
 
 Target: WCAG 2.2 AA.
 
-Current implementation includes semantic landmarks, a skip link, visible keyboard focus, labelled controls, native form semantics, reduced-motion styles, a responsive branch directory and an interactive map with keyboard-enabled pins/popups and visible OpenStreetMap attribution.
+Current implementation includes semantic landmarks, a skip link, visible keyboard focus, labelled controls, native form semantics, reduced-motion styles, responsive layouts, a bottom navigation dock, a native modal More sheet, and a separate semantic branch directory.
 
-Map accessibility:
-- Browser geolocation is opt-in, not automatic.
+## Map accessibility
+- Browser geolocation is opt-in and never requested automatically.
 - Permission denied, timeout and unavailable-location states have explanatory alternatives.
-- The branch list remains available independently of the map.
-- Markers have titles and keyboard activation; each popup exposes the branch name, address and call link.
-- The map includes a textual status and the nearest branch/route summary.
+- Branch names and addresses remain available in a directory independent of the map.
+- The interactive map contains 22 currently mapped pins from a 28-entry public working directory. Six additional entries remain visible in the directory but are excluded from nearest-branch routing until coordinates are confirmed.
+- Nearest-branch output compares mapped pins only. Some mapped pins are host-premises or area approximations and are visibly marked.
+- Markers have titles and keyboard activation; popups expose branch name, address and a call link when a verified public phone is available.
+- The map includes a textual status, nearest-mapped-branch summary and OpenStreetMap attribution.
 
-Not yet certified: automated axe checks, manual keyboard navigation, screen-reader testing, map popup focus order, contrast measurement and full checkout testing must run against the preview. Leaflet's interactive map is an enhancement; all branch names and phone numbers remain exposed in the adjacent semantic directory.
+## Not yet certified
+Automated axe checks, manual keyboard navigation, VoiceOver/TalkBack, bottom-sheet focus return, map popup focus order, colour contrast measurement, reflow/zoom and checkout testing must run against a browser preview. Leaflet is an enhancement; the semantic directory remains usable independently of the map. No WCAG conformance claim is made before that testing.

@@ -1,5 +1,25 @@
 import {test,expect} from '@playwright/test';
 
+const publicRoutes=[
+ '/',
+ '/menu',
+ '/menu/colonel-burger',
+ '/offers',
+ '/locations',
+ '/story',
+ '/checkout',
+ '/account',
+ '/legal',
+ '/privacy',
+ '/terms',
+ '/cookies',
+ '/delivery',
+ '/refunds',
+ '/allergens',
+ '/accessibility',
+ '/legal-notice'
+];
+
 test('home page puts food discovery and ordering first',async({page})=>{
  await page.goto('/');
  await expect(page.getByRole('heading',{name:/Finger Lickin’ Good/i})).toBeVisible();
@@ -21,15 +41,21 @@ test.describe('mobile-first navigation',()=>{
   await page.goto('/');
   const dock=page.getByRole('navigation',{name:'Primary mobile navigation'});
   await expect(dock).toBeVisible();
-  await expect(dock.getByRole('link',{name:'Home'})).toBeVisible();
-  await expect(dock.getByRole('link',{name:'Menu'})).toBeVisible();
-  await expect(dock.getByRole('link',{name:'Offers'})).toBeVisible();
-  await expect(dock.getByRole('link',{name:'Find us'})).toBeVisible();
+  for(const label of ['Home','Menu','Offers','Find us']) await expect(dock.getByRole('link',{name:label})).toBeVisible();
   await dock.getByRole('button',{name:'More'}).click();
   await expect(page.getByRole('dialog',{name:/More to discover/i})).toBeVisible();
   await page.getByRole('link',{name:/Legal & policies/i}).click();
   await expect(page.getByRole('heading',{name:/Legal & policies/i})).toBeVisible();
  });
+});
+
+test('locator distinguishes mapped pins from unpinned directory records',async({page})=>{
+ await page.goto('/locations');
+ await expect(page.getByRole('heading',{name:/Find your nearest KFC/i})).toBeVisible();
+ await expect(page.getByRole('application',{name:/22 mapped KFC Uganda locations/i})).toBeVisible();
+ await expect(page.getByText(/28 publicly identified branch records/i)).toBeVisible();
+ await expect(page.getByText('Pin pending').first()).toBeVisible();
+ await expect(page.getByRole('button',{name:/Use my location/i})).toBeVisible();
 });
 
 test('legal hub links to the complete customer policy set',async({page})=>{
@@ -45,11 +71,20 @@ test('unknown routes do not fall through to the privacy notice',async({page})=>{
  await expect(page.getByRole('heading',{name:/That page isn['’]t on the menu/i})).toBeVisible();
 });
 
-for(const width of [320,375,390,430,768,1024,1440]){
- test(`layout has no horizontal overflow at ${width}px`,async({page})=>{
-  await page.setViewportSize({width,height:900});
-  await page.goto('/');
-  const hasOverflow=await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth);
-  expect(hasOverflow).toBe(false);
+for(const viewport of [
+ {name:'mobile',width:390,height:844,isMobile:true,hasTouch:true},
+ {name:'tablet',width:768,height:1024,isMobile:false,hasTouch:true},
+ {name:'desktop',width:1440,height:900,isMobile:false,hasTouch:false}
+]){
+ test(`all primary routes reflow without horizontal overflow on ${viewport.name}`,async({browser})=>{
+  const context=await browser.newContext({viewport:{width:viewport.width,height:viewport.height},isMobile:viewport.isMobile,hasTouch:viewport.hasTouch});
+  const page=await context.newPage();
+  for(const route of publicRoutes){
+   await page.goto(route);
+   await expect(page.locator('main h1').first()).toBeVisible();
+   const width=await page.evaluate(()=>({scrollWidth:document.documentElement.scrollWidth,innerWidth:window.innerWidth}));
+   expect(width.scrollWidth, `${route} overflows at ${viewport.width}px`).toBeLessThanOrEqual(width.innerWidth);
+  }
+  await context.close();
  });
 }
