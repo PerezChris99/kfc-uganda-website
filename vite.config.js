@@ -1,7 +1,7 @@
 import {defineConfig,loadEnv} from 'vite';
 import react from '@vitejs/plugin-react';
 
-const defaultSiteUrl='https://kfc-uganda-web.pages.dev';
+const defaultSiteUrl='https://kfc-uganda-web.netlify.app';
 
 export default defineConfig(({mode})=>{
  const env=loadEnv(mode,process.cwd(),'VITE_');
@@ -12,7 +12,7 @@ export default defineConfig(({mode})=>{
   plugins:[
    react(),
    {
-    name:'kfc-pages-document-metadata',
+    name:'kfc-site-document-metadata',
     transformIndexHtml(html){
      return html
       .replaceAll('__KFC_SITE_URL__',siteUrl)
