@@ -2,7 +2,7 @@ import {test,expect} from '@playwright/test';
 
 test('menu renders the complete catalogue page with cards that survive missing photography',async({page})=>{
  await page.goto('/menu/');
- await expect(page.locator('.menu-grid')).toHaveCount(1);
+ await expect(page.locator('.menu-section > .menu-grid')).toHaveCount(1);
  await expect(page.locator('.menu-grid--inner .menu-card')).toHaveCount(12);
  const cards=page.locator('.menu-grid--inner .menu-card');
  await expect(cards.first().locator('h3 a')).toBeVisible();
@@ -15,7 +15,7 @@ test('menu category and search state do not produce an accidental blank result',
  await expect(page.locator('.menu-grid--inner .menu-card')).toHaveCount(12);
  await page.getByRole('search').getByRole('searchbox').fill('a query with no matching menu item');
  await expect(page.getByRole('heading',{name:/Nothing matches/i})).toBeVisible();
- await expect(page.locator('.menu-grid')).toHaveCount(1);
+ await expect(page.locator('.menu-section > .menu-grid')).toHaveCount(1);
  await page.getByRole('button',{name:/Reset filters/i}).click();
  await expect(page.locator('.menu-grid--inner .menu-card')).toHaveCount(12);
 });
@@ -73,4 +73,18 @@ test('menu toolbar keeps desktop search wide and filters wrapped',async({browser
  const documentWidth=await page.evaluate(()=>document.documentElement.scrollWidth);
  expect(documentWidth).toBeLessThanOrEqual(1440);
  await context.close();
+});
+
+
+test('menu and offers remain visible after switching between light and dark themes',async({page})=>{
+ for(const route of ['/menu/','/offers/']){
+  await page.goto(route);
+  const theme=page.getByRole('group',{name:'Colour theme'});
+  await theme.getByRole('button',{name:'Light'}).click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme','light');
+  await expect(page.locator(route==='/menu/'?'.menu-card':'.offer-card').first()).toBeVisible();
+  await theme.getByRole('button',{name:'Dark'}).click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme','dark');
+  await expect(page.locator(route==='/menu/'?'.menu-card':'.offer-card').first()).toBeVisible();
+ }
 });
