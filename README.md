@@ -51,7 +51,7 @@ React 18 + JSX, Vite, React Router 6, Leaflet/OpenStreetMap, hand-written CSS, Z
 
 ## Cloudflare Pages deployment
 
-Cloudflare Pages configuration is included. Use Git integration with `main` as production and `perez` as preview. Build command: `npm run build`; output directory: `dist`; Node.js: `22.23.4` (kept consistent in `.node-version`, `.nvmrc` and `package.json`). Follow [Cloudflare Pages deployment](docs/cloudflare-pages.md) for dashboard values, environment variables, preview indexing and custom-domain setup.
+Cloudflare Pages configuration is included. Use Git integration with `main` as production and `perez` as preview. Build command: `npm run build`; output directory: `dist`; Node.js: `22.23.4` (kept consistent in `.node-version`, `.nvmrc` and `package.json`). Vite 8 and current test/lint tools are pinned in `package.json`. Follow [Cloudflare Pages deployment](docs/cloudflare-pages.md) for dashboard values, environment variables, preview indexing and custom-domain setup.
 
 ## Local development
 
