@@ -253,6 +253,12 @@
  .card-body { color:var(--text); }
  .muted,.product-description,.product-category { color:var(--text-muted); }
  .price { color:var(--text); }
+ .story-year,.eyebrow { color:var(--text-muted); }
+ .tag { background:var(--action-tint); color:var(--text); border:1px solid var(--border-subtle); }
+ .tag--sage { background:var(--surface-sunken); color:var(--text); border-color:var(--border-subtle); }
+ .branch-card[data-selected="true"] { background:var(--action-tint); border-color:var(--action); color:var(--text); }
+ .branch-card[data-selected="true"] :is(h2,h3,p,small,a) { color:var(--text); }
+ .mobile-dock-link:focus-visible { outline:2px solid var(--focus); outline-offset:2px; }
  .notice { background:var(--notice-surface); color:var(--notice-text); border-left-color:var(--notice-border); }
  .notice a { color:inherit; }
  .filter-pill,.category-rail a {
