@@ -678,3 +678,8 @@
  .site-header .language-switcher button{min-width:28px;min-height:32px;padding:3px 5px;font-size:.65rem}
  .site-header .mobile-menu-toggle{width:36px;min-width:36px;min-height:36px;padding:0}
 }
+
+/* Keep story sections within the available grid track; the timeline scrolls internally. */
+.story-page{grid-template-columns:minmax(0,1fr);min-width:0}
+.story-page>*{min-width:0;max-width:100%}
+.story-timeline{width:100%;max-width:100%;min-width:0}
