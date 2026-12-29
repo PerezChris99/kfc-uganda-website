@@ -243,6 +243,7 @@ No live integration, approval, licence, or operational commitment is implied by 
 - [Project licence and third-party rights](LICENSE)
 - [Menu catalogue provenance](docs/menu-catalogue-provenance.md)
 - [Media and map strategy](docs/media-strategy.md)
+- [Language toggle diagnosis and fix](docs/language-toggle-diagnosis.md)
 
 ---
 
