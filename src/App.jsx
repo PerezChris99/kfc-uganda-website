@@ -34,6 +34,13 @@ function LocaleSync(){
   i18n.changeLanguage(activeLocale);
   document.documentElement.lang=activeLocale==='lg'?'lg-UG':'en-UG';
  },[location.pathname,locale,navigate,setLocale]);
+ useEffect(()=>{
+  const onStorage=event=>{
+   if(event.key==='kfc-locale')setLocale(event.newValue==='lg'?'lg':'en');
+  };
+  window.addEventListener('storage',onStorage);
+  return()=>window.removeEventListener('storage',onStorage);
+ },[setLocale]);
  return null;
 }
 
