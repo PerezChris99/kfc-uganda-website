@@ -685,3 +685,407 @@
 .story-timeline{width:100%;max-width:100%;min-width:0}
 
 @media(max-width:760px){.site-header .mobile-menu-toggle{display:none}}
+
+
+/* KFC editorial refinement: clear hierarchy, useful spacing and restrained surfaces. */
+.site-header {
+ background:var(--surface);
+ border-bottom:1px solid var(--border-subtle);
+ -webkit-backdrop-filter:none;
+ backdrop-filter:none;
+}
+.site-header .header-inner { min-width:0; }
+.site-header .brand { min-width:0; gap:8px; }
+.site-header .brand-location { white-space:nowrap; }
+.site-header .header-actions { min-width:0; flex:0 0 auto; gap:7px; }
+.site-header .language-switcher,.site-header .theme-switcher {
+ border-radius:5px;
+ background:var(--surface-raised);
+ border-color:var(--border-subtle);
+ box-shadow:none;
+}
+.site-header .language-switcher button,.site-header .theme-switcher button {
+ border-radius:3px;
+}
+.site-header .language-switcher button { min-width:30px; min-height:34px; }
+.site-header .theme-switcher button { min-width:40px; min-height:34px; font-size:.68rem; }
+.site-header .primary-nav { backdrop-filter:none; -webkit-backdrop-filter:none; }
+
+/* Non-home page headers share one centred, single-line title treatment. */
+.page-shell > .section-heading {
+ display:grid;
+ min-height:0;
+ align-content:center;
+ justify-items:center;
+ gap:7px;
+ margin:0 auto clamp(16px,2.2vw,26px);
+ padding-block:clamp(8px,1.5vw,16px);
+ text-align:center;
+}
+.page-shell > .section-heading > .stack {
+ display:grid;
+ width:100%;
+ justify-items:center;
+ gap:6px;
+ text-align:center;
+}
+.page-shell > .section-heading .eyebrow {
+ margin:0;
+ font-size:.66rem;
+ letter-spacing:.13em;
+}
+.page-shell > .section-heading h1 {
+ width:100%;
+ max-width:none;
+ margin:0;
+ font-size:clamp(1.18rem,3.4vw,2.7rem);
+ line-height:1.04;
+ letter-spacing:-.01em;
+ white-space:nowrap;
+}
+.page-shell > .section-heading .muted {
+ width:100%;
+ max-width:72ch;
+ margin:0;
+ font-size:clamp(.76rem,1.15vw,.96rem);
+ line-height:1.3;
+ text-align:center;
+ white-space:nowrap;
+ overflow:hidden;
+ text-overflow:ellipsis;
+}
+.page-shell .story-scene-heading,.page-shell .section-heading--centered {
+ justify-items:center;
+ text-align:center;
+}
+.page-shell .story-scene-heading h2 {
+ max-width:100%;
+ font-size:clamp(1rem,2.8vw,2rem);
+ line-height:1.08;
+ white-space:nowrap;
+}
+
+/* Catalogue controls stay in the document flow; filters never sit over products. */
+.catalogue-page.section { padding-block:18px 52px; }
+.catalogue-page .section-heading { min-height:0; padding-block:8px 14px; }
+.catalogue-page .section-heading h1 {
+ max-width:none;
+ font-size:clamp(1.25rem,3.7vw,2.8rem);
+ white-space:nowrap;
+}
+.catalogue-page .section-heading .muted {
+ max-width:100%;
+ font-size:clamp(.78rem,1.1vw,.96rem);
+ white-space:nowrap;
+}
+.menu-toolbar { z-index:auto; }
+.menu-toolbar .filter-pill,.menu-filters .filter-pill {
+ border-radius:5px;
+}
+.menu-filters .filter-pill {
+ min-height:36px;
+ height:36px;
+ padding-inline:12px;
+ font-size:.78rem;
+}
+.menu-filters .filter-pill[aria-current=true] {
+ background:var(--action);
+ color:var(--action-text);
+}
+.menu-grid { gap:14px; }
+.menu-card { border-radius:7px; box-shadow:none; }
+.menu-card-content { padding:13px; }
+.catalogue-pagination { gap:9px; margin:24px auto 12px; }
+.pagination-pages a,.pagination-pages span,.pagination-step {
+ min-width:40px;
+ min-height:40px;
+ border-radius:5px;
+}
+.pagination-pages a[aria-current=page] {
+ border-color:var(--action);
+ background:var(--action);
+ color:var(--action-text);
+}
+.catalogue-result-bar { justify-content:center; text-align:center; }
+.catalogue-result-bar p { margin:0; }
+.catalogue-source-note { border-radius:5px; }
+
+/* Story pages read like an editorial timeline, not an oversized landing-page hero. */
+.story-page {
+ gap:clamp(26px,4vw,52px);
+ padding-block:16px 64px;
+}
+.story-opening {
+ min-height:0;
+ gap:clamp(18px,4vw,44px);
+}
+.story-opening-media,.story-opening-media img {
+ min-height:clamp(250px,28vw,370px);
+}
+.story-opening-copy {
+ justify-items:center;
+ text-align:center;
+ gap:12px;
+}
+.story-opening-copy h1 {
+ max-width:none;
+ margin:0;
+ font-size:clamp(1.55rem,4.2vw,3.25rem);
+ line-height:1.04;
+ white-space:nowrap;
+}
+.story-opening-copy p {
+ max-width:48ch;
+ margin:0;
+ text-align:center;
+}
+.story-year {
+ margin:0;
+ font-size:.82rem;
+ font-weight:700;
+ letter-spacing:.04em;
+}
+.story-page .spice-scene {
+ gap:clamp(18px,3vw,36px);
+ padding:clamp(18px,3vw,34px);
+}
+.spice-scene > .stack:first-child {
+ justify-items:center;
+ text-align:center;
+}
+.spice-scene h2 {
+ max-width:none;
+ margin:0;
+ font-size:clamp(1.2rem,3vw,2.25rem);
+ line-height:1.06;
+ white-space:nowrap;
+}
+.spice-scene p { text-align:center; }
+.story-scene-heading {
+ justify-items:center;
+ gap:8px;
+ margin-bottom:16px;
+ text-align:center;
+}
+.story-scene-heading h2,.story-page > section h2 {
+ max-width:100%;
+ margin:0;
+ font-size:clamp(1.05rem,2.6vw,2rem);
+ line-height:1.08;
+ white-space:nowrap;
+}
+.story-scene-heading .muted { margin:0; text-align:center; }
+.story-uganda > .stack { justify-items:center; text-align:center; }
+.story-uganda > .stack p { text-align:center; }
+.story-uganda h2 { white-space:nowrap; font-size:clamp(1.1rem,2.8vw,2.1rem); }
+.story-today > .stack { justify-items:center; text-align:center; }
+.story-today > .stack p { text-align:center; }
+.story-source-list { justify-content:center; }
+.story-page .story-legacy-logo { margin-inline:auto; }
+
+/* Rewards: concise introduction, compact status and clean programme cards. */
+.rewards-page { padding-block:16px 64px; }
+.reward-hero {
+ min-height:0;
+ align-items:center;
+ gap:clamp(16px,3vw,32px);
+ padding:clamp(16px,2.8vw,32px);
+ border-radius:6px;
+ box-shadow:none;
+}
+.reward-hero > .stack {
+ justify-items:center;
+ gap:10px;
+ text-align:center;
+}
+.reward-hero .story-year {
+ margin:0;
+ font-size:.68rem;
+}
+.reward-hero h1 {
+ max-width:none;
+ margin:0;
+ font-size:clamp(1.35rem,3.4vw,2.65rem);
+ line-height:1.05;
+ white-space:nowrap;
+}
+.reward-hero-copy {
+ max-width:48ch;
+ margin:0;
+ font-size:clamp(.82rem,1vw,.94rem);
+ text-align:center;
+}
+.reward-actions { justify-content:center; gap:8px; margin-top:8px; }
+.reward-actions .button { min-height:42px; }
+.reward-progress {
+ justify-items:center;
+ gap:7px;
+ padding:12px;
+ border-radius:5px;
+ box-shadow:none;
+}
+.reward-progress-ring {
+ width:76px;
+ border:1px solid var(--border-strong);
+ border-radius:50%;
+ background:var(--surface);
+}
+.reward-progress-ring::before { display:none; }
+.reward-progress-label {
+ max-width:10ch;
+ font-size:.95rem;
+ font-weight:700;
+ line-height:1.1;
+}
+.reward-progress > strong { font-size:.82rem; }
+.reward-progress p { max-width:30ch; margin:0; font-size:.76rem; }
+.reward-scope-note {
+ max-width:86ch;
+ justify-items:center;
+ gap:6px;
+ margin:14px auto 26px;
+ padding:12px 16px;
+ text-align:center;
+ border:1px solid var(--border-subtle);
+ border-left:3px solid var(--action);
+ border-radius:5px;
+}
+.reward-scope-note a { width:auto; max-width:100%; font-size:.8rem; }
+.rewards-page .story-scene-heading {
+ justify-items:center;
+ gap:6px;
+ margin-bottom:12px;
+ text-align:center;
+}
+.rewards-page .story-scene-heading h2 {
+ max-width:100%;
+ margin:0;
+ font-size:clamp(1.1rem,2.6vw,1.9rem);
+ white-space:nowrap;
+}
+.reward-tiers,.reward-catalogue,.reward-how { gap:12px; }
+.reward-tier,.reward-catalogue article {
+ border:1px solid var(--border-subtle);
+ border-radius:5px;
+ background:var(--surface-raised);
+ box-shadow:none;
+ -webkit-backdrop-filter:none;
+ backdrop-filter:none;
+}
+.reward-tier { border-top:2px solid var(--action); transition:none; }
+.reward-tier[data-level=middle],.reward-tier[data-level=top] {
+ background:var(--surface-raised);
+ border-color:var(--border-subtle);
+ border-top-color:var(--action);
+}
+.reward-tier:hover { transform:none; }
+.reward-tier-label {
+ border-color:var(--border-subtle);
+ border-radius:3px;
+ color:var(--text-muted);
+ letter-spacing:.06em;
+}
+.reward-catalogue article { min-height:112px; }
+.reward-inline-join,.reward-join-panel {
+ border-radius:5px;
+ box-shadow:none;
+ -webkit-backdrop-filter:none;
+ backdrop-filter:none;
+}
+.reward-mobile-join { display:none; }
+
+/* Mobile header: retain the UGANDA lockup and give each control its own space. */
+@media(max-width:760px) {
+ .site-header .header-inner { min-height:56px; gap:6px; }
+ .site-header .brand { gap:5px; }
+ .site-header .kfc-lockup { gap:4px; }
+ .site-header .kfc-lockup-portrait { width:29px; height:28px; }
+ .site-header .kfc-lockup-wordmark { width:46px; }
+ .site-header .brand-location {
+  padding-left:6px;
+  font-size:.54rem;
+  letter-spacing:.09em;
+ }
+ .site-header .header-actions { gap:5px; }
+ .site-header .language-switcher { padding:2px; gap:1px; }
+ .site-header .language-switcher button { min-width:26px; min-height:30px; padding:3px 5px; font-size:.64rem; }
+ .site-header .theme-switcher { padding:2px; gap:1px; }
+ .site-header .theme-switcher button { min-width:30px; min-height:30px; padding:3px 4px; font-size:.62rem; }
+ .mobile-dock {
+  position:static;
+  z-index:auto;
+  border-bottom:1px solid var(--border-subtle);
+  background:var(--surface-raised);
+  box-shadow:none;
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
+ }
+ .menu-toolbar {
+  position:static;
+  top:auto;
+  margin-inline:0;
+  padding:8px 0;
+  border:0;
+  background:transparent;
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
+ }
+ .menu-filters { justify-content:center; gap:6px; }
+ .menu-filters .filter-pill { min-height:34px; height:34px; padding-inline:10px; font-size:.74rem; }
+ .menu-search,.menu-toolbar--search-only .menu-search { width:100%; min-width:0; max-width:none; }
+ .menu-search-control { min-height:42px; }
+ .menu-search-control input { min-height:42px; }
+ .story-opening { gap:16px; }
+ .story-opening-copy h1 { font-size:clamp(1.45rem,5.5vw,2.2rem); }
+ .story-opening-media,.story-opening-media img { min-height:250px; }
+ .story-page { gap:24px; padding-block:12px 48px; }
+ .story-page .spice-scene { padding:18px; }
+ .story-page .spice-scene h2 { font-size:clamp(1.05rem,4.5vw,1.65rem); }
+ .story-scene-heading h2,.story-page > section h2 { font-size:clamp(.96rem,4.4vw,1.45rem); }
+ .reward-hero { grid-template-columns:minmax(0,1fr); padding:16px; }
+ .reward-hero h1 { font-size:clamp(1.3rem,5vw,1.8rem); }
+ .reward-progress { grid-template-columns:auto 1fr; justify-items:start; text-align:left; padding:8px 10px; }
+ .reward-progress-ring { grid-row:span 2; width:58px; }
+ .reward-progress p { max-width:none; }
+ .reward-mobile-join { position:static; display:none; }
+ .chicken-top { right:12px; bottom:12px; width:44px; height:44px; border-radius:5px; }
+ .cart-sticky { bottom:10px; }
+}
+@media(max-width:420px) {
+ .site-header .header-inner { padding-inline:14px; }
+ .site-header .brand { gap:4px; }
+ .site-header .kfc-lockup { gap:3px; }
+ .site-header .kfc-lockup-portrait { width:27px; height:26px; }
+ .site-header .kfc-lockup-wordmark { width:42px; }
+ .site-header .brand-location {
+  padding-left:5px;
+  font-size:.49rem;
+  letter-spacing:.065em;
+ }
+ .site-header .header-actions { gap:4px; }
+ .site-header .language-switcher button { min-width:24px; min-height:28px; padding:2px 4px; font-size:.6rem; }
+ .site-header .theme-switcher button {
+  min-width:22px;
+  min-height:28px;
+  padding:2px;
+  font-size:0;
+ }
+ .site-header .theme-switcher button::after {
+  display:block;
+  font-size:.67rem;
+  line-height:1;
+ }
+ .site-header .theme-switcher button:nth-child(1)::after { content:'S'; }
+ .site-header .theme-switcher button:nth-child(2)::after { content:'L'; }
+ .site-header .theme-switcher button:nth-child(3)::after { content:'D'; }
+ .site-header .theme-switcher button.is-selected { color:var(--action-text); }
+ .mobile-dock { padding-inline:6px; }
+ .mobile-dock-link span { font-size:.6rem; }
+ .page-shell > .section-heading h1 { font-size:clamp(1.05rem,5.2vw,1.35rem); }
+ .page-shell > .section-heading .muted { font-size:.72rem; }
+ .catalogue-page .section-heading h1 { font-size:clamp(1.08rem,5.4vw,1.45rem); }
+}
+@media(prefers-reduced-motion:reduce) {
+ .story-page .story-parallax,.story-page .story-scene-reveal { animation:none!important; transform:none!important; }
+ .reward-tier,.menu-card,.menu-card-image img { transition:none!important; }
+}
