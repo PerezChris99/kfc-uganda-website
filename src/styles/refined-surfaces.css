@@ -782,3 +782,51 @@
     transition: none !important;
   }
 }
+
+/* Bring the remaining catalogue, detail and notice panels into the same system. */
+:is(
+  .menu-toolbar,
+  .catalogue-empty,
+  .catalogue-source-note,
+  .catalogue-missing-photos,
+  .item-detail-page .item-purchase-panel,
+  .static-item-page .item-purchase-panel,
+  .item-detail-page .item-hero-image,
+  .static-item-page .item-detail-grid > img,
+  .story-photo,
+  .map-accuracy-note,
+  .reward-scope-note,
+  .reward-inline-join,
+  .reward-join-panel,
+  .story-local-facts span,
+  .story-strip-mark,
+  .payment-mark,
+  .menu-search-control
+) {
+  border-radius: 2px !important;
+  box-shadow: none !important;
+}
+
+:is(
+  .menu-toolbar,
+  .catalogue-empty,
+  .catalogue-source-note,
+  .catalogue-missing-photos,
+  .item-detail-page .item-purchase-panel,
+  .static-item-page .item-purchase-panel,
+  .map-accuracy-note,
+  .reward-scope-note
+) {
+  border-color: var(--border-subtle);
+  border-left-color: var(--border-subtle);
+  background: var(--surface-raised);
+}
+
+:is(
+  .item-detail-page .item-hero-image,
+  .static-item-page .item-detail-grid > img,
+  .story-photo
+) {
+  border: 0;
+}
+
