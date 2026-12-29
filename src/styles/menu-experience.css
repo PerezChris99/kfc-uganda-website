@@ -80,7 +80,7 @@
 @media(max-width:900px){.menu-toolbar{grid-template-columns:minmax(0,1fr)}.menu-toolbar-spacer,.menu-toolbar--search-only>div:nth-child(2){display:none}.menu-filters{grid-column:1;justify-content:flex-start;max-width:100%;width:100%}.menu-search,.menu-toolbar--search-only .menu-search{grid-column:1;justify-self:stretch;width:100%;min-width:0;max-width:none}}
 @media(max-width:639px){.catalogue-page>.section-heading h1{font-size:clamp(2.2rem,11vw,3.2rem)}.menu-grid{gap:12px}.menu-card-content{padding:12px}.menu-card h3{font-size:.96rem}.catalogue-missing-photos ul{grid-template-columns:1fr}.menu-section-heading{align-items:flex-start;flex-direction:column}}
 @media(max-width:479px){.menu-grid{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){.menu-card,.menu-card-image img,.hero-slideshow__slide--active,.hero-slideshow__slide--previous,.hero-slideshow__slide--active img{animation:none!important;transition:none!important;transform:none!important}}
+@media(prefers-reduced-motion:reduce){.menu-card,.menu-card-image img,.hero-slideshow__slide--active,.hero-slideshow__slide--previous,.hero-slideshow__slide--active img{animation:none;transition:none;transform:none}}
 
 
 /* Static HTML generated at build time keeps menu pagination available without JavaScript. */
