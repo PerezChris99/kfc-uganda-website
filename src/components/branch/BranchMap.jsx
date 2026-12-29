@@ -174,7 +174,7 @@ export default function BranchMap({branches, selectedBranchId, onSelectBranch}) 
     clearUserLayers();
     clearRouteLayers();
     const user = L.circleMarker([point.lat, point.lon], {radius: 9, color: '#fff', weight: 3, fillColor: '#1677d2', fillOpacity: 1, pane: 'markerPane'}).addTo(map);
-    user.bindTooltip('Your location', {direction: 'top', offset: [0, -8]});
+    user.bindTooltip(point.label === 'Your current location' ? 'Your location' : 'Search location', {direction: 'top', offset: [0, -8]});
     mapState.current.userLayers.push(user);
     if (Number.isFinite(point.accuracy) && point.accuracy > 0) {
       const accuracy = L.circle([point.lat, point.lon], {radius: Math.min(point.accuracy, 1500), color: '#1677d2', weight: 1, opacity: 0.45, fillColor: '#1677d2', fillOpacity: 0.07}).addTo(map);
