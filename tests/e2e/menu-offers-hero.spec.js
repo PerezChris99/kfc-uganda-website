@@ -3,8 +3,8 @@ import {test,expect} from '@playwright/test';
 test('menu renders the complete catalogue page with cards that survive missing photography',async({page})=>{
  await page.goto('/menu/');
  await expect(page.locator('.menu-section > .menu-grid')).toHaveCount(1);
- await expect(page.locator('.menu-grid--inner .menu-card')).toHaveCount(12);
- const cards=page.locator('.menu-grid--inner .menu-card');
+ await expect(page.locator('.menu-grid > .menu-card')).toHaveCount(95);
+ const cards=page.locator('.menu-grid > .menu-card');
  await expect(cards.first().locator('h3 a')).toBeVisible();
  await expect(cards.first().locator('.price-chip strong').first()).toBeVisible();
  await expect(cards.first().getByRole('link',{name:/View item/i})).toBeVisible();
@@ -12,7 +12,7 @@ test('menu renders the complete catalogue page with cards that survive missing p
 
 test('menu category and search state do not produce an accidental blank result',async({page})=>{
  await page.goto('/menu/?category=not-a-real-category');
- await expect(page.locator('.menu-grid--inner .menu-card')).toHaveCount(12);
+ await expect(page.locator('.menu-grid > .menu-card')).toHaveCount(95);
  await page.getByRole('search').getByRole('searchbox').fill('a query with no matching menu item');
  await expect(page.getByRole('heading',{name:/Nothing matches/i})).toBeVisible();
  await expect(page.locator('.menu-section > .menu-grid')).toHaveCount(1);
