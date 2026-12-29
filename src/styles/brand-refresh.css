@@ -1148,3 +1148,17 @@
   font-size:1.15rem;
  }
 }
+
+
+/* Prefer crisp QSR controls over ornamental pill styling. */
+.menu-card-cta,.menu-search-control,.price-chip,.catalogue-pagination .pagination-step,.catalogue-pagination .pagination-pages a,.catalogue-pagination .pagination-pages span {
+ border-radius:4px;
+}
+.menu-filters .filter-pill,.menu-toolbar .filter-pill {
+ border-radius:4px;
+}
+.legal-policy-card h2 {
+ font-size:clamp(1rem,1.5vw,1.3rem);
+ line-height:1.08;
+ text-align:center;
+}
