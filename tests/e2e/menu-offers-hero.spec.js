@@ -57,6 +57,27 @@ test('menu and offers use compact single-line page headings without disclaimers'
  }
 });
 
+
+test('menu and offers eyebrow, title and subheading are centred on the page',async({page})=>{
+ for(const viewport of [{width:1440,height:900},{width:1024,height:900},{width:390,height:844},{width:320,height:740}]){
+  await page.setViewportSize(viewport);
+  for(const route of ['/menu/','/offers/']){
+   await page.goto(route);
+   const heading=page.locator('.catalogue-page>.section-heading');
+   const parts=[heading.locator('.eyebrow'),heading.locator('h1'),heading.locator('.muted')];
+   for(const part of parts){
+    await expect(part).toBeVisible();
+    const geometry=await part.evaluate(node=>{
+     const rect=node.getBoundingClientRect();
+     return {center:rect.left+rect.width/2,align:getComputedStyle(node).textAlign};
+    });
+    expect(geometry.align).toBe('center');
+    expect(Math.abs(geometry.center-viewport.width/2)).toBeLessThanOrEqual(3);
+   }
+   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(viewport.width);
+  }
+ }
+});
 test('menu and offers headings, subheadings and catalogue spacing stay compact',async({page})=>{
  for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
   await page.setViewportSize(viewport);
