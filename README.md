@@ -130,7 +130,7 @@ Some referenced assets originate from KFC Global media resources, product/CDN so
 
 ## Location accuracy and branch data
 
-The working branch dataset in **src/data/branches.json** contains 28 records. Twenty-six have map coordinates; two have no coordinates and cannot appear as map pins. Seven of the mapped records are explicitly marked as approximate. These values are a research working set, not a franchise-certified store directory or surveyed entrance dataset.
+The working branch dataset in **src/data/branches.json** contains 28 records. Twenty-six have map coordinates; two have no coordinates and cannot appear as map pins. Eight of the mapped records are explicitly marked as approximate. These values are a research working set, not a franchise-certified store directory or surveyed entrance dataset.
 
 The device-location control:
 
