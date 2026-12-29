@@ -6,9 +6,9 @@ import CartBar from '../components/menu/CartBar.jsx';
 import menuData from '../data/menu.json';
 
 const CATEGORIES=menuData.categoryOrder;
-const slugify=value=>value.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const slugify=value=>value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const categoryFor=value=>CATEGORIES.find(category=>slugify(category)===value)||'All';
-const normalize=value=>String(value||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase();
+const normalize=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const money=value=>'USh '+Number(value).toLocaleString('en-UG');
 const rangeText=(range,value)=>range&&range[0]!==range[1]?money(range[0])+'–'+money(range[1]):money(value);
 const totalPages=count=>{if(!count)return 1;const pages=Math.ceil(count/12);const rem=count%12;return pages>1&&rem>0&&rem<3?pages-1:pages;};

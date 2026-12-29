@@ -4,7 +4,7 @@ import PageShell from '../components/layout/PageShell.jsx';
 import offers from '../data/offers.json';
 import menuData from '../data/menu.json';
 import Picture from '../components/media/Picture.jsx';
-const normalize=value=>String(value||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase();
+const normalize=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const money=value=>'USh '+Number(value).toLocaleString('en-UG');
 const pageCount=n=>n<=12?1:(n%12>0&&n%12<3?Math.ceil(n/12)-1:Math.ceil(n/12));
 const pageSlice=(items,page)=>{if(items.length<=12)return items;const pages=pageCount(items.length),rem=items.length%12;return items.slice((page-1)*12,(page-1)*12+(page===pages&&pages<Math.ceil(items.length/12)?12+rem:12));};
