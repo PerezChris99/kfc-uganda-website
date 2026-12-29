@@ -33,7 +33,7 @@ export default function ThemeControl(){
 
  useEffect(()=>{
   applyPreference(preference);
-  try{window.localStorage.setItem(KEY,preference);}catch{}
+  try{window.localStorage.setItem(KEY,preference);}catch{/* Storage can be unavailable; keep the selection in memory. */}
  },[preference]);
 
  useEffect(()=>{
