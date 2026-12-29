@@ -78,12 +78,13 @@ export default function BranchMap({branches, selectedBranchId, onSelectBranch}) 
   const mapElement = useRef(null);
   const mapState = useRef({map: null, markers: new Map(), routeLayers: [], userLayers: []});
   const requestRef = useRef(null);
+  const routedBranchRef = useRef(null);
+  const isLocatingRef = useRef(false);
   const onSelectRef = useRef(onSelectBranch);
   const [query, setQuery] = useState('');
   const [origin, setOrigin] = useState(null);
   const [originLabel, setOriginLabel] = useState('');
   const [nearest, setNearest] = useState(null);
-  const [route, setRoute] = useState(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [locationMessage, setLocationMessage] = useState('Use your location to find the closest KFC and get a road route.');
@@ -195,16 +196,15 @@ export default function BranchMap({branches, selectedBranchId, onSelectBranch}) 
     setBusy(true);
     setError('');
     setLocationMessage(`Finding a road route to ${branch.name}…`);
+    routedBranchRef.current = branch.id;
     setNearest(prev => prev ? {...prev, branch} : {branch, selectionMethod: 'selected-branch'});
     try {
       const geometry = await fetchRoadRoute(point, branch, signal);
       if (signal.aborted) return;
-      setRoute(geometry);
       drawUserAndRoute(point, branch, geometry);
       setLocationMessage(`Road route ready to ${branch.name}.`);
     } catch (routeError) {
       if (signal.aborted) return;
-      setRoute(null);
       drawUserAndRoute(point, branch, null);
       setError(`${routeError.message} You can still open turn-by-turn directions in OpenStreetMap.`);
       setLocationMessage(`Selected branch: ${branch.name}.`);
@@ -213,14 +213,42 @@ export default function BranchMap({branches, selectedBranchId, onSelectBranch}) 
     }
   }, [drawUserAndRoute]);
 
+  useEffect(() => {
+    if (!origin || !selectedBranch || isLocatingRef.current || routedBranchRef.current === selectedBranch.id) return undefined;
+    const controller = new AbortController();
+    requestRef.current?.abort();
+    requestRef.current = controller;
+    routedBranchRef.current = selectedBranch.id;
+    setBusy(true);
+    setError('');
+    setNearest(prev => prev ? {...prev, branch: selectedBranch, selectionMethod: 'selected-branch', duration: undefined, distance: undefined} : {branch: selectedBranch, selectionMethod: 'selected-branch'});
+    setLocationMessage(`Updating route to ${selectedBranch.name}…`);
+    fetchRoadRoute(origin, selectedBranch, controller.signal).then(geometry => {
+      if (controller.signal.aborted) return;
+      setNearest(prev => prev ? {...prev, branch: selectedBranch, duration: geometry.duration, distance: geometry.distance, selectionMethod: 'selected-branch'} : {branch: selectedBranch, duration: geometry.duration, distance: geometry.distance, selectionMethod: 'selected-branch'});
+      drawUserAndRoute(origin, selectedBranch, geometry);
+      setLocationMessage(`Road route ready to ${selectedBranch.name}.`);
+    }).catch(routeError => {
+      if (controller.signal.aborted) return;
+      setNearest(prev => prev ? {...prev, branch: selectedBranch, selectionMethod: 'selected-branch', duration: undefined, distance: undefined} : {branch: selectedBranch, selectionMethod: 'selected-branch'});
+      drawUserAndRoute(origin, selectedBranch, null);
+      setError(`${routeError.message} You can still open turn-by-turn directions in OpenStreetMap.`);
+      setLocationMessage(`Selected branch: ${selectedBranch.name}.`);
+    }).finally(() => {
+      if (!controller.signal.aborted) setBusy(false);
+    });
+    return () => controller.abort();
+  }, [origin, selectedBranch, drawUserAndRoute]);
+
   const locateFrom = useCallback(async (point, label) => {
     requestRef.current?.abort();
+    isLocatingRef.current = true;
+    routedBranchRef.current = null;
     const controller = new AbortController();
     requestRef.current = controller;
-    setOrigin(point);
+    setOrigin({...point, label});
     setOriginLabel(label);
     setNearest(null);
-    setRoute(null);
     setError('');
     setBusy(true);
     setLocationMessage('Checking road travel times to the KFC branches…');
@@ -228,13 +256,14 @@ export default function BranchMap({branches, selectedBranchId, onSelectBranch}) 
       let best;
       try {
         best = await closestByDrive(point, branches, controller.signal);
-      } catch (tableError) {
+      } catch {
         if (controller.signal.aborted) return;
         best = branches.map(branch => ({branch, distance: distanceKm(point, branch) * 1000})).sort((a, b) => a.distance - b.distance)[0];
         best.selectionMethod = 'straight-line-fallback';
       }
       if (controller.signal.aborted) return;
       setNearest(best);
+      routedBranchRef.current = best.branch.id;
       onSelectRef.current?.(best.branch.id);
       await routeToBranch(point, best.branch, controller.signal);
       if (best.selectionMethod === 'straight-line-fallback' && !controller.signal.aborted) {
@@ -243,20 +272,21 @@ export default function BranchMap({branches, selectedBranchId, onSelectBranch}) 
     } catch (lookupError) {
       if (!controller.signal.aborted) setError(lookupError.message || 'Unable to find the closest KFC.');
     } finally {
+      isLocatingRef.current = false;
       if (!controller.signal.aborted) setBusy(false);
     }
   }, [branches, routeToBranch]);
 
   const locateMe = () => {
-    if (!navigator.geolocation) {
-      setError('This browser does not support location access. Search for a nearby area instead.');
+    if (!window.isSecureContext || !navigator.geolocation) {
+      setError('Location access requires a secure HTTPS connection and a browser that supports geolocation. Search for a nearby area instead.');
       return;
     }
     setError('');
     setBusy(true);
     setLocationMessage('Requesting permission to use your location…');
     navigator.geolocation.getCurrentPosition(
-      position => locateFrom({lat: position.coords.latitude, lon: position.coords.longitude, accuracy: position.coords.accuracy}, 'Your current location'),
+      position => locateFrom({lat: position.coords.latitude, lon: position.coords.longitude, accuracy: position.coords.accuracy, label: 'Your current location'}, 'Your current location'),
       locationError => {
         setBusy(false);
         const messages = {
@@ -288,7 +318,8 @@ export default function BranchMap({branches, selectedBranchId, onSelectBranch}) 
       const results = await response.json();
       if (!results.length) throw new Error('No Ugandan place matched that search. Try a neighbourhood, road or landmark.');
       const result = results[0];
-      await locateFrom({lat: Number(result.lat), lon: Number(result.lon)}, result.display_name.split(',').slice(0, 3).join(', '));
+      const label = result.display_name.split(',').slice(0, 3).join(', ');
+      await locateFrom({lat: Number(result.lat), lon: Number(result.lon), label}, label);
     } catch (searchError) {
       setError(searchError.message || 'Unable to search for that location.');
       setLocationMessage('Search did not return a location.');
@@ -318,12 +349,12 @@ export default function BranchMap({branches, selectedBranchId, onSelectBranch}) 
     </div>
     <div className="branch-map-status" aria-live="polite" role="status">
       <span className={busy ? 'map-status-dot is-loading' : 'map-status-dot'} aria-hidden="true" />
-      <span>{locationMessage}</span>
+      <span>{originLabel ? `From ${originLabel}: ` : ''}{locationMessage}</span>
     </div>
     {error && <p className="notice map-error" role="alert">{error}</p>}
     {nearest?.branch && <div className="nearest-branch-card">
       <div className="nearest-branch-copy">
-        <p className="eyebrow">Closest KFC for this location</p>
+        <p className="eyebrow">{nearest.selectionMethod === 'selected-branch' ? 'Selected KFC branch' : 'Closest KFC for this location'}</p>
         <h3>{nearest.branch.name}</h3>
         <p>{nearest.branch.address}</p>
         {Number.isFinite(nearest.duration) && Number.isFinite(nearest.distance) && <p className="nearest-metrics"><strong>{formatDuration(nearest.duration)}</strong><span>{formatDistance(nearest.distance)} by road</span></p>}
