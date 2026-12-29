@@ -1,4 +1,4 @@
-import {useMemo,useState} from 'react';
+import {useEffect,useMemo,useState} from 'react';
 import {useLocation} from 'react-router-dom';
 import {usePageMeta} from '../hooks/usePageMeta.js';
 import BranchCard from '../components/branch/BranchCard.jsx';
@@ -9,8 +9,10 @@ import {useBranchStore} from '../store/useBranchStore.js';
 export default function Locations(){
  const location=useLocation();
  const [query,setQuery]=useState('');
+ const [mobileLocatorView,setMobileLocatorView]=useState('map');
  const selected=useBranchStore(state=>state.selectedBranchId);
  const setBranch=useBranchStore(state=>state.setBranch);
+ useEffect(()=>{if(selected)setMobileLocatorView('map');},[selected]);
  const branches=useMemo(()=>branchesData.branches.filter(branch=>`${branch.name} ${branch.area} ${branch.address}`.toLowerCase().includes(query.toLowerCase())),[query]);
  const mappedBranches=useMemo(()=>branchesData.branches.filter(branch=>Number.isFinite(branch.lat)&&Number.isFinite(branch.lon)),[]);
  const unpinnedCount=branchesData.branches.length-mappedBranches.length;
@@ -43,7 +45,11 @@ export default function Locations(){
   {location.state?.notice&&<p className="notice locator-status" role="status">{location.state.notice}</p>}
   {selectedBranchNeedsPin&&<p className="notice locator-status" role="status">{selectedBranch.name} is selected for this demo, but its exact map pin is still being confirmed. We cannot calculate a reliable route to this branch yet.</p>}
 
-  <section id="branch-map-panel" className="locator-workspace" aria-label="KFC Uganda map and branch directory">
+  <div className="locator-view-switch" role="group" aria-label="Choose locator view">
+   <button type="button" aria-pressed={mobileLocatorView==='map'} onClick={()=>setMobileLocatorView('map')}>Map</button>
+   <button type="button" aria-pressed={mobileLocatorView==='branches'} onClick={()=>setMobileLocatorView('branches')}>Branches</button>
+  </div>
+  <section id="branch-map-panel" className="locator-workspace" data-mobile-view={mobileLocatorView} aria-label="KFC Uganda map and branch directory">
    <div className="locator-map-column">
     <div className="locator-intro story-scene-heading">
      <p className="story-year">Find us</p><h2 id="locator-intro-title">Find your nearest KFC.</h2>
