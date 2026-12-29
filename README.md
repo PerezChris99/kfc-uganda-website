@@ -49,13 +49,17 @@ flowchart LR
 
 React 18 + JSX, Vite, React Router 6, Leaflet/OpenStreetMap, hand-written CSS, Zustand, i18next, Vitest, React Testing Library, Playwright, ESLint and Stylelint. No TypeScript, Tailwind, Redux, UI framework, CSS-in-JS or CI workflows.
 
+## Cloudflare Pages deployment
+
+Cloudflare Pages configuration is included. Use Git integration with `main` as production and `perez` as preview. Build command: `npm run build`; output directory: `dist`; Node.js: `22.23.4`. Follow [Cloudflare Pages deployment](docs/cloudflare-pages.md) for dashboard values, environment variables, preview indexing and custom-domain setup.
+
 ## Local development
 
 ```bash
 npm install
 npm run dev
-npm run check
-npm run test:e2e
+npm run check:all
+npm run pages:dev
 ```
 
 Copy .env.example only for approved media or integrations. Never put secrets in VITE_* variables.
@@ -80,7 +84,7 @@ Copy .env.example only for approved media or integrations. Never put secrets in 
 
 ## Documentation
 
-See docs for brand, colour, layout, motion, media, accessibility, performance, SEO, security, decisions, problems and backlog. See [mobile and product thinking](docs/mobile-and-product-thinking.md) for navigation and product UX decisions.
+See docs for brand, colour, layout, motion, media, accessibility, performance, SEO, security, decisions, problems and backlog. See [mobile and product thinking](docs/mobile-and-product-thinking.md) for navigation and product UX decisions, and [Cloudflare Pages deployment](docs/cloudflare-pages.md) for hosting setup.
 
 ## License
 

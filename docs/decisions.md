@@ -20,4 +20,5 @@
 | Do not display live delivery fee, minimum order or ETA | No approved delivery/order quote API exists. | Demo |
 | Mock API only | No KFC ordering/payment/account API contract or credentials. | Demo |
 | No CI workflows | Explicitly prohibited by brief. | Followed |
+| Cloudflare Pages + Git integration | User selected Cloudflare Pages; Git integration preserves main as production and perez as preview, with no GitHub Actions workflow. | Repository prepared; dashboard project pending |
 | No merge/tag until audits pass | Browser tests, visual device checks, Lighthouse, axe and franchise data validation must be evidenced first. | Gate held

@@ -1,0 +1,47 @@
+import {access,readFile,writeFile} from 'node:fs/promises';
+import {resolve} from 'node:path';
+import {loadEnv} from 'vite';
+
+const env=loadEnv('production',process.cwd(),'VITE_');
+const siteUrl=(env.VITE_SITE_URL||'https://kfc-uganda-web.pages.dev').replace(/\/+$/,'');
+const indexable=env.VITE_SITE_INDEXABLE!=='false';
+const outputDirectory=resolve(process.cwd(),'dist');
+await access(resolve(outputDirectory,'index.html'));
+
+const menuFile=JSON.parse(await readFile(resolve(process.cwd(),'src/data/menu.json'),'utf8'));
+const fixedRoutes=[
+ '/',
+ '/menu',
+ '/offers',
+ '/locations',
+ '/story',
+ '/account',
+ '/legal',
+ '/privacy',
+ '/terms',
+ '/cookies',
+ '/delivery',
+ '/refunds',
+ '/allergens',
+ '/accessibility',
+ '/legal-notice'
+];
+const productRoutes=(menuFile.items||[]).map(item=>'/menu/'+encodeURIComponent(item.slug));
+const routes=[...new Set([...fixedRoutes,...productRoutes])];
+const escapeXml=value=>String(value)
+ .replaceAll('&','&amp;')
+ .replaceAll('<','&lt;')
+ .replaceAll('>','&gt;')
+ .replaceAll('"','&quot;')
+ .replaceAll("'","&apos;");
+const entries=routes.map(route=>'  <url><loc>'+escapeXml(siteUrl+route)+'</loc></url>').join('\\n');
+const sitemap='<?xml version="1.0" encoding="UTF-8"?>\\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\\n'+entries+'\\n</urlset>\\n';
+const robots=indexable
+ ? 'User-agent: *\\nAllow: /\\nSitemap: '+siteUrl+'/sitemap.xml\\n'
+ : 'User-agent: *\\nDisallow: /\\n';
+
+await Promise.all([
+ writeFile(resolve(outputDirectory,'sitemap.xml'),sitemap,'utf8'),
+ writeFile(resolve(outputDirectory,'robots.txt'),robots,'utf8')
+]);
+process.stdout.write('Generated sitemap for '+routes.length+' routes at '+siteUrl+'; indexing '+(indexable?'enabled':'disabled')+'.\\n');
