@@ -351,3 +351,14 @@
  .hero-slideshow--static .hero-slideshow__slide--active img { animation:none; }
  .menu-card:hover,.offer-tile:hover,.menu-card .product-image,.offer-photo { transform:none; transition:none; }
 }
+
+/* Directory and offer layouts avoid orphaned final rows at common breakpoints. */
+.branch-directory > .grid-auto { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
+.offers-grid { display:grid; grid-template-columns:repeat(3,minmax(0,260px)); justify-content:center; gap:14px; }
+@media (max-width:1023px) {
+ .branch-directory > .grid-auto { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .offers-grid { grid-template-columns:minmax(0,1fr); max-width:620px; margin-inline:auto; }
+}
+@media (max-width:479px) {
+ .branch-directory > .grid-auto { grid-template-columns:minmax(0,1fr); }
+}
