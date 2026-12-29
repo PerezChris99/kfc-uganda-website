@@ -12,7 +12,9 @@ test('menu renders the complete catalogue page with cards that survive missing p
 
 test('full menu is price sorted from lowest to highest',async({page})=>{
  await page.goto('/menu/');
- const prices=await page.locator('.menu-grid > .menu-card').evaluateAll(cards=>cards.map(card=>Number(card.querySelector('.price-chip strong')?.textContent.replace(/\\D/g,'')||0)));
+ const menuCards=page.locator('.menu-grid > .menu-card');
+ await expect(menuCards).toHaveCount(95);
+ const prices=await menuCards.evaluateAll(cards=>cards.map(card=>Number(card.querySelector('.price-chip strong')?.textContent.replace(/\\D/g,'')||0)));
  expect(prices).toHaveLength(95);
  expect(prices).toEqual([...prices].sort((a,b)=>a-b));
  await page.getByRole('button',{name:/Buckets/}).click();
