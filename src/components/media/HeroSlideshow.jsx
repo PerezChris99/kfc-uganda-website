@@ -15,7 +15,7 @@ function decodeImage(source){
   if(!source||typeof Image==='undefined'){resolve();return;}
   const image=new Image();
   image.decoding='async';
-  image.onload=()=>image.decode?.().catch(()=>{}).finally(resolve);
+  image.onload=()=>{const decoded=typeof image.decode==='function'?image.decode():Promise.resolve();decoded.catch(()=>{}).finally(resolve);};
   image.onerror=resolve;
   image.src=source;
   if(image.complete)image.decode?.().catch(()=>{}).finally(resolve);
@@ -90,8 +90,8 @@ export default function HeroSlideshow({slides,interval=7000}){
   };
  },[active,slides]);
 
- return <div ref={rootRef} className={`hero-media hero-slideshow ${posterOnly?'hero-slideshow--static':''}`}>
-  {previous!==null&&slides[previous]&&<div className="hero-slideshow__slide hero-slideshow__slide--previous" aria-hidden="true" style={{'--slide-position':slides[previous].objectPosition||'center','--slide-origin':slides[previous].transformOrigin||'center'}}><Picture src={slides[previous].src} width={1920} height={1080} alt="" loading="eager" sizes="100vw"/></div>}
+ return <div ref={rootRef} className={`hero-media hero-slideshow ${posterOnly?'hero-slideshow--static':''} ${previous!==null?'is-transitioning':''}`}>
+  {previous!==null&&slides[previous]&&<div className="hero-slideshow__slide hero-slideshow__slide--previous" aria-hidden="true" style={{'--slide-position':slides[previous].objectPosition||'center','--slide-origin':slides[previous].transformOrigin||'center'}}><Picture src={slides[previous].src} width={1920} height={1080} alt="" loading="eager" sizes="100vw" avifSrcSet={slides[previous].avifSrcSet} webpSrcSet={slides[previous].webpSrcSet}/></div>}
   <div className="hero-slideshow__slide hero-slideshow__slide--active" key={active} style={{'--slide-position':slide.objectPosition||'center','--slide-origin':slide.transformOrigin||'center'}}>
    <Picture src={slide.src} alt={slide.alt} width={1920} height={1080} priority={active===0} loading="eager" sizes="100vw" avifSrcSet={slide.avifSrcSet} webpSrcSet={slide.webpSrcSet}/>
   </div>
