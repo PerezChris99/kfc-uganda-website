@@ -46,11 +46,6 @@ export default function Menu(){
   navigate(basePath+(next.toString()?'?'+next.toString():''),{replace:true});
  },[basePath,debounced,navigate,query,queryString]);
  useEffect(()=>{
-  if(routePage&&Number.parseInt(routePage,10)!==currentPage){
-   navigate(hrefForPage(currentPage),{replace:true});
-  }
- },[currentPage,hrefForPage,navigate,routePage]);
- useEffect(()=>{
   if(rawCategory&&active==='All'&&slugify(rawCategory)!=='all'){
    const next=new URLSearchParams(queryString);
    next.delete('category');
@@ -70,6 +65,11 @@ export default function Menu(){
   const path=page<=1?basePath:(localized?'/lg/menu/page/'+page+'/':'/menu/page/'+page+'/');
   return path+(queryString?'?'+queryString:'');
  };
+ useEffect(()=>{
+  if(routePage&&Number.parseInt(routePage,10)!==currentPage){
+   navigate(hrefForPage(currentPage),{replace:true});
+  }
+ },[currentPage,hrefForPage,navigate,routePage]);
  const setCategory=category=>{
   const next=new URLSearchParams(queryString);
   if(category==='All')next.delete('category');else next.set('category',slugify(category));
