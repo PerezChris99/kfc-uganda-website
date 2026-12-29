@@ -14,7 +14,7 @@ export default function MenuCard({item,priority=false,className=''}){
  return <article className={'card menu-card'+(className?' '+className:'')}>
   <Link className="menu-card-image-link" to={root+'/menu/'+item.slug} aria-label={'View '+item.name}>
    <div className="menu-card-image">
-    {hasImage?<Picture src={item.imageUrl} alt={'KFC '+item.name+' product photograph'} width={960} height={960} sizes="(max-width: 479px) 100vw, (max-width: 760px) 50vw, (max-width: 1200px) 33vw, 25vw" className="product-image" loading={priority?'eager':'lazy'} priority={priority} onError={()=>setFailed(true)}/>:<div className="menu-card-image-fallback" role="img" aria-label={item.name+' product photograph unavailable'}><span>Product photo unavailable</span></div>}
+    {hasImage?<Picture src={item.imageUrl} alt={'KFC '+item.name+' product photograph'} width={960} height={720} sizes="(max-width: 479px) 100vw, (max-width: 760px) 50vw, (max-width: 1200px) 33vw, 25vw" className="product-image" loading={priority?'eager':'lazy'} priority={priority} onError={()=>setFailed(true)}/>:<div className="menu-card-image-fallback" role="img" aria-label={item.name+' product photograph unavailable'}><span>Product photo unavailable</span></div>}
    </div>
   </Link>
   <div className="menu-card-content">
