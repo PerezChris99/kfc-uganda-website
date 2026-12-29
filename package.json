@@ -14,9 +14,7 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "check": "npm run lint && npm run lint:css && npm run test && npm run build",
-    "pages:dev": "npm run build && wrangler pages dev dist --port 8788",
-    "check:all": "npm run check && npm run test:e2e",
-    "deploy:pages": "wrangler pages deploy dist --project-name=kfc-uganda-web"
+    "check:all": "npm run check && npm run test:e2e"
   },
   "dependencies": {
     "i18next": "^25.5.2",
@@ -41,8 +39,7 @@
     "jsdom": "^26.1.0",
     "stylelint": "18.3.0",
     "vite": "8.4.6",
-    "vitest": "5.1.2",
-    "wrangler": "4.177.0"
+    "vitest": "5.1.2"
   },
   "engines": {
     "node": ">=22.12.0 <23",
