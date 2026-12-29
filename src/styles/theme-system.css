@@ -189,7 +189,7 @@
   z-index:2;
   inset:0;
   pointer-events:none;
-  background:linear-gradient(180deg,rgba(0,0,0,.2),rgba(0,0,0,.6));
+  background:linear-gradient(90deg,rgba(0,0,0,.34) 0%,rgba(0,0,0,.14) 38%,transparent 72%);
  }
  .hero-slideshow__control { z-index:3; }
 
