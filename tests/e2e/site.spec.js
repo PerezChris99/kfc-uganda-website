@@ -40,7 +40,9 @@ test('menu is searchable and renders product actions',async({page})=>{
  await expect(page.getByRole('heading',{name:/The menu, category by category/i})).toBeVisible();
  await page.getByLabel('Search the menu').fill('Kyamusa Bucket');
  await expect(page.locator('.menu-card h3 a',{hasText:'Kyamusa Bucket'})).toBeVisible();
- const viewItem=page.getByRole('link',{name:/View item/i}).first();
+ const kyamusaCard=page.locator('.menu-card').filter({has:page.getByRole('heading',{name:'Kyamusa Bucket'})});
+ await expect(kyamusaCard).toHaveCount(1);
+ const viewItem=kyamusaCard.getByRole('link',{name:/View item/i});
  await expect(viewItem).toBeVisible();
  await viewItem.click();
  await expect(page.locator('main h1')).toHaveText('Kyamusa Bucket');
