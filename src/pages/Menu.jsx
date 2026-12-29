@@ -98,7 +98,6 @@ export default function Menu(){
      <div className="menu-search-control"><span aria-hidden="true">⌕</span><input ref={searchInputRef} id="menu-search-input" type="search" aria-label="Search the menu" value={searchInput} onChange={event=>setSearchInput(event.target.value)} placeholder="Search chicken, burgers, sides…"/>{searchInput&&<button type="button" className="search-clear" aria-label="Clear menu search" onClick={clearSearch}>×</button>}</div>
     </form>
    </div>
-   <noscript><p className="catalogue-source-note">JavaScript is disabled. Search and category filters are unavailable; static menu pages and numbered pagination remain accessible.</p></noscript>
    <div className="catalogue-result-bar"><p aria-live="polite">{filtered.length?('Showing '+(startIndex+1)+'–'+Math.min(startIndex+PAGE_SIZE,filtered.length)+' of '+filtered.length+' menu items'):'No menu items found'}</p>{query&&<button type="button" className="text-reset" onClick={clearSearch}>Clear search</button>}</div>
    <section className="menu-section" aria-label="Complete KFC Uganda menu">
     <div className="menu-grid">{visible.map((item,index)=><MenuCard item={item} key={item.slug} priority={index<4}/>)}</div>
