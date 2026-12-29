@@ -34,18 +34,20 @@ test('footer layout stays aligned and usable from desktop to compact phones',asy
   expect(geometry.grid.left).toBeGreaterThanOrEqual(geometry.footer.left);
   expect(geometry.grid.right).toBeLessThanOrEqual(geometry.footer.right);
   expect(geometry.bottom.width).toBeGreaterThan(0);
-  if(viewport.width<=760)expect(geometry.legal.top).toBeGreaterThan(geometry.explore.top);
+  if(viewport.width<=960)expect(geometry.legal.top).toBeGreaterThan(geometry.explore.top);
   else expect(geometry.legal.left).toBeGreaterThan(geometry.explore.left);
  }
 });
 
 test('footer route navigation resets to the destination top on desktop and mobile',async({page})=>{
- for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
+ for(const viewport of [{width:1440,height:650},{width:390,height:640}]){
   await page.setViewportSize(viewport);
   await page.goto('/story/');
-  await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
-  await expect.poll(()=>page.evaluate(()=>window.scrollY)).toBeGreaterThan(100);
-  await page.locator('.site-footer').getByRole('link',{name:'Find a KFC'}).click();
+  const destinationLink=page.locator('.site-footer').getByRole('link',{name:'Find a KFC'});
+  await destinationLink.scrollIntoViewIfNeeded();
+  const startingScroll=await page.evaluate(()=>window.scrollY);
+  expect(startingScroll).toBeGreaterThan(100);
+  await destinationLink.click();
   await expect(page).toHaveURL(/\/locations\/?$/);
   await expect(page.getByRole('heading',{name:'Find a KFC in Uganda.'})).toBeVisible();
   await expect.poll(()=>page.evaluate(()=>window.scrollY)).toBeLessThanOrEqual(1);
