@@ -77,10 +77,17 @@ function branchIcon(selected) {
   });
 }
 
+const branchIcons = {
+  normal: branchIcon(false),
+  selected: branchIcon(true)
+};
+
 export default function BranchMap({branches, selectedBranchId, onSelectBranch, directoryCount = branches.length}) {
   const mapElement = useRef(null);
   const mapState = useRef({map: null, markers: new Map(), routeLayers: [], userLayers: []});
+  const selectedMarkerRef = useRef(null);
   const requestRef = useRef(null);
+  const geocodeRequestRef = useRef(null);
   const routedBranchRef = useRef(null);
   const isLocatingRef = useRef(false);
   const gpsWatchRef = useRef(null);
@@ -103,6 +110,8 @@ export default function BranchMap({branches, selectedBranchId, onSelectBranch, d
   useEffect(() => () => {
     if (gpsWatchRef.current !== null && navigator.geolocation) navigator.geolocation.clearWatch(gpsWatchRef.current);
     if (gpsTimeoutRef.current !== null) window.clearTimeout(gpsTimeoutRef.current);
+    geocodeRequestRef.current?.abort();
+    requestRef.current?.abort();
   }, []);
 
   useEffect(() => {
@@ -121,17 +130,25 @@ export default function BranchMap({branches, selectedBranchId, onSelectBranch, d
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
       referrerPolicy: 'strict-origin-when-cross-origin',
       updateWhenIdle: true,
-      keepBuffer: 2
+      keepBuffer: 1
     }).addTo(map);
     mapState.current.map = map;
-    requestAnimationFrame(() => map.invalidateSize());
-    const resize = () => map.invalidateSize();
-    const resizeObserver = typeof ResizeObserver!=='undefined' ? new ResizeObserver(resize) : null;
-    if(resizeObserver && mapElement.current)resizeObserver.observe(mapElement.current);
-    window.addEventListener('resize', resize);
+    let resizeFrame = 0;
+    const resize = () => {
+      if (resizeFrame) return;
+      resizeFrame = window.requestAnimationFrame(() => {
+        resizeFrame = 0;
+        map.invalidateSize({pan: false});
+      });
+    };
+    resize();
+    const resizeObserver = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(resize) : null;
+    if (resizeObserver && mapElement.current) resizeObserver.observe(mapElement.current);
+    window.addEventListener('resize', resize, {passive: true});
     return () => {
       window.removeEventListener('resize', resize);
       resizeObserver?.disconnect();
+      if (resizeFrame) window.cancelAnimationFrame(resizeFrame);
       requestRef.current?.abort();
       map.remove();
       mapState.current = {map: null, markers: new Map(), routeLayers: [], userLayers: []};
@@ -148,7 +165,7 @@ export default function BranchMap({branches, selectedBranchId, onSelectBranch, d
       if (marker) {
         marker.setLatLng([branch.lat, branch.lon]);
       } else {
-        marker = L.marker([branch.lat, branch.lon], {icon: branchIcon(false), title: branch.name, keyboard: true}).addTo(map);
+        marker = L.marker([branch.lat, branch.lon], {icon: branchIcons.normal, title: branch.name, keyboard: true}).addTo(map);
         marker.bindPopup(popupContent(branch), {autoPan: false, closeButton: true});
         marker.on('click', () => onSelectRef.current?.(branch.id));
         marker.on('popupopen', () => {
@@ -168,11 +185,17 @@ export default function BranchMap({branches, selectedBranchId, onSelectBranch, d
     const map = mapState.current.map;
     if (!map) return;
     map.stop();
-    mapState.current.markers.forEach((marker, id) => {
-      marker.setIcon(branchIcon(id === selectedBranchId));
-    });
+    const previousSelection = selectedMarkerRef.current;
+    if (previousSelection && previousSelection.id !== selectedBranchId) {
+      previousSelection.marker.setIcon(branchIcons.normal);
+      selectedMarkerRef.current = null;
+    }
     if (selectedBranch) {
       const marker = mapState.current.markers.get(selectedBranch.id);
+      if (marker && previousSelection?.id !== selectedBranch.id) {
+        marker.setIcon(branchIcons.selected);
+        selectedMarkerRef.current = {id: selectedBranch.id, marker};
+      }
       const point = marker?.getLatLng();
       if (point) {
         const bounds = map.getBounds();
@@ -185,6 +208,7 @@ export default function BranchMap({branches, selectedBranchId, onSelectBranch, d
       }
       return;
     }
+    selectedMarkerRef.current = null;
     if (!origin) {
       const bounds = L.latLngBounds(branches.map(branch => [branch.lat, branch.lon]));
       map.fitBounds(bounds, {padding: [34, 34], maxZoom: 12, animate: false});
@@ -232,7 +256,7 @@ export default function BranchMap({branches, selectedBranchId, onSelectBranch, d
     destinationMarker?.openPopup();
     const bounds = L.latLngBounds([[point.lat, point.lon], [destination.lat, destination.lon]]);
     if (routeGeometry?.coordinates?.length) bounds.extend(routeGeometry.coordinates);
-    map.fitBounds(bounds, {padding: [42, 42], maxZoom: 15});
+    map.fitBounds(bounds, {padding: [42, 42], maxZoom: 15, animate: false});
   }, [clearRouteLayers, clearUserLayers]);
 
   const routeToBranch = useCallback(async (point, branch, signal) => {
@@ -386,13 +410,16 @@ export default function BranchMap({branches, selectedBranchId, onSelectBranch, d
       setError('Enter at least three characters to search for a place.');
       return;
     }
+    geocodeRequestRef.current?.abort();
+    const controller = new AbortController();
+    geocodeRequestRef.current = controller;
     setGeocodeBusy(true);
     setBusy(true);
     setError('');
     setLocationMessage('Finding that place on OpenStreetMap…');
     try {
       const params = new URLSearchParams({format: 'jsonv2', limit: '1', countrycodes: 'ug', q: query.trim()});
-      const response = await fetch(`${GEOCODER_URL}?${params.toString()}`, {headers: {Accept: 'application/json'}});
+      const response = await fetch(`${GEOCODER_URL}?${params.toString()}`, {signal: controller.signal, headers: {Accept: 'application/json'}});
       if (!response.ok) throw new Error('OpenStreetMap search is temporarily unavailable.');
       const results = await response.json();
       if (!results.length) throw new Error('No Ugandan place matched that search. Try a neighbourhood, road or landmark.');
@@ -400,11 +427,16 @@ export default function BranchMap({branches, selectedBranchId, onSelectBranch, d
       const label = result.display_name.split(',').slice(0, 3).join(', ');
       await locateFrom({lat: Number(result.lat), lon: Number(result.lon), label, source: "place-search"}, label)
     } catch (searchError) {
-      setError(searchError.message || 'Unable to search for that location.');
-      setLocationMessage('Search did not return a location.');
-      setBusy(false);
+      if (!controller.signal.aborted) {
+        setError(searchError.message || 'Unable to search for that location.');
+        setLocationMessage('Search did not return a location.');
+        setBusy(false);
+      }
     } finally {
-      setGeocodeBusy(false);
+      if (geocodeRequestRef.current === controller) {
+        geocodeRequestRef.current = null;
+        setGeocodeBusy(false);
+      }
     }
   };
 

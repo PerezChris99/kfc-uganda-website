@@ -103,37 +103,32 @@ test.describe('mobile-first navigation',()=>{
  });
 });
 
-test('locations intro is centred above the map with no delivery/pickup panel',async({page})=>{
+test('locations overview is concise and leaves the main workspace to map and directory',async({page})=>{
+ await page.setViewportSize({width:1440,height:1000});
  await page.goto('/locations');
- const pageHeading=page.locator('.locations-page .locator-hero h1');
- const pageIntro=page.locator('.locations-page .locator-hero .reward-hero-copy');
- const nearest=page.getByRole('heading',{name:'Find your nearest KFC.'});
- await expect(pageHeading).toHaveText('A good thing is never far.');
- await expect(pageIntro).toContainText('Explore KFC locations across Uganda');
- await expect(nearest).toBeVisible();
- await expect(page.locator('.branch-map-shell')).toBeVisible();
- const layout=await page.evaluate(()=>{
-  const box=selector=>document.querySelector(selector).getBoundingClientRect();
-  return {
-   title:box('.locations-page .locator-hero h1'),
-   subtitle:box('.locations-page .locator-hero .reward-hero-copy'),
-   nearest:box('.locator-intro h2'),
-   map:box('.branch-map-shell'),
-   titleAlign:getComputedStyle(document.querySelector('.locator-hero h1')).textAlign,
-   introAlign:getComputedStyle(document.querySelector('.locator-intro')).textAlign
-  };
+ const heading=page.getByRole('heading',{name:'Find a KFC in Uganda.'});
+ await expect(heading).toBeVisible();
+ await expect(page.locator('.locator-overview-copy > p:last-child')).toContainText('Search the 28-branch directory');
+ await expect(page.locator('.locator-overview-facts')).toContainText('22 mapped branches');
+ await expect(page.locator('.locator-overview')).toBeVisible();
+ await expect(page.locator('.locator-hero,.locator-progress,.locator-intro')).toHaveCount(0);
+ const copy=await page.evaluate(()=>{
+  const left=document.querySelector('.locator-overview-copy > p:last-child').textContent;
+  const right=Array.from(document.querySelectorAll('.locator-overview-facts p')).map(node=>node.textContent).join(' ');
+  const count=text=>(text.match(/[.!?](?:\s|$)/g)||[]).length;
+  const header=document.querySelector('.locator-overview').getBoundingClientRect();
+  const workspace=document.querySelector('.locator-workspace').getBoundingClientRect();
+  return {leftSentences:count(left),rightSentences:count(right),headerBottom:header.bottom,workspaceTop:workspace.top};
  });
- expect(layout.titleAlign).toBe('center');
- expect(layout.introAlign).toBe('center');
- expect(layout.title.top).toBeLessThan(layout.subtitle.top);
- expect(layout.subtitle.bottom).toBeLessThan(layout.nearest.top);
- expect(layout.nearest.bottom).toBeLessThan(layout.map.top);
+ expect(copy.leftSentences).toBe(2);
+ expect(copy.rightSentences).toBe(2);
+ expect(copy.workspaceTop-copy.headerBottom).toBeLessThanOrEqual(26);
+ await expect(page.locator('.branch-map-shell')).toBeVisible();
+ await expect(page.locator('.branch-directory')).toBeVisible();
  await expect(page.locator('.locator-service-card')).toHaveCount(0);
  await expect(page.getByText(/Delivery or pickup/i)).toHaveCount(0);
  await expect(page.locator('#fulfilment-location')).toHaveCount(0);
  await expect(page.getByRole('application',{name:/22 mapped KFC Uganda locations/i})).toBeVisible();
- await expect(page.locator('.locator-stat')).toHaveCount(3);
- await expect(page.locator('.locator-data-note,.locator-progress > p')).toHaveCount(0);
  await expect(page.getByText('Pin pending').first()).toBeVisible();
  await expect(page.getByRole('button',{name:/Use my location/i})).toBeVisible();
 });
@@ -227,10 +222,10 @@ test('non-home page titles stay centred and fit their responsive layouts',async(
   await page.setViewportSize({width,height:900});
   for(const route of ['/menu/','/offers/','/locations/','/checkout/','/legal/','/account/','/story/']){
    await page.goto(route);
-   const heading=route==='/account/'?page.locator('.reward-hero h1'):route==='/story/'?page.locator('.story-opening-copy h1'):route==='/locations/'?page.locator('.locator-hero h1'):page.locator('.page-shell > .section-heading h1');
+   const heading=route==='/account/'?page.locator('.reward-hero h1'):route==='/story/'?page.locator('.story-opening-copy h1'):route==='/locations/'?page.locator('.locator-overview h1'):page.locator('.page-shell > .section-heading h1');
    await expect(heading).toBeVisible();
    const metrics=await heading.evaluate(node=>({height:node.getBoundingClientRect().height,lineHeight:parseFloat(getComputedStyle(node).lineHeight),whiteSpace:getComputedStyle(node).whiteSpace,textAlign:getComputedStyle(node).textAlign}));
-   expect(metrics.textAlign).toBe('center');
+   expect(metrics.textAlign).toBe(route==='/locations/'?'start':'center');
    expect(metrics.height).toBeLessThanOrEqual(metrics.lineHeight*4);
    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   }
@@ -241,11 +236,11 @@ test('locations search and map remain responsive across small phones and tablets
  for(const width of [320,360,375,390,430,768,1024,1440]){
   await page.setViewportSize({width,height:900});
   await page.goto('/locations/');
-  await expect(page.locator('.locator-intro')).toBeVisible();
+  await expect(page.locator('.locator-overview')).toBeVisible();
   await expect(page.locator('.branch-map-shell')).toBeVisible();
   const dimensions=await page.evaluate(()=>({scrollWidth:document.documentElement.scrollWidth,innerWidth:innerWidth}));
   expect(dimensions.scrollWidth).toBeLessThanOrEqual(dimensions.innerWidth);
-  const search=page.getByRole('searchbox',{name:'Search the store list'});
+  const search=page.getByRole('searchbox',{name:'Search locations'});
   await expect(search).toBeVisible();
   const searchWidth=await search.evaluate(node=>node.getBoundingClientRect().width);
   expect(searchWidth).toBeGreaterThan(180);
@@ -254,7 +249,7 @@ test('locations search and map remain responsive across small phones and tablets
 
 test('branch directory and policy section headings are centred',async({page})=>{
  await page.goto('/locations/');
- for(const selector of ['.locator-intro h2','.branch-directory > .section-heading h2']){
+ for(const selector of ['.locator-directory-heading h2']){
   const heading=page.locator(selector);
   await expect(heading).toBeVisible();
   await expect.poll(()=>heading.evaluate(node=>getComputedStyle(node).textAlign)).toBe('center');
@@ -363,6 +358,48 @@ test('selecting a branch updates its pin without scrolling the page',async({page
  await expect(branch).toHaveAttribute('data-selected','true');
  await expect(page.locator('.kfc-map-pin.is-selected')).toBeVisible();
  await expect.poll(()=>page.evaluate(()=>window.scrollY)).toBe(before);
+});
+
+
+test('selected branch details render below a full-size map without compressing it',async({page})=>{
+ await page.setViewportSize({width:1440,height:1000});
+ await page.goto('/locations/');
+ const map=page.locator('.branch-map-frame');
+ await expect(map).toBeVisible();
+ const originalHeight=await map.evaluate(node=>node.getBoundingClientRect().height);
+ expect(originalHeight).toBeGreaterThanOrEqual(560);
+
+ const branch=page.getByRole('article',{name:'KFC Kitetika'});
+ await branch.getByRole('button',{name:'Choose branch'}).click();
+ const details=page.locator('.nearest-branch-card');
+ await expect(details).toBeVisible();
+ const geometry=await page.evaluate(()=>{
+  const frame=document.querySelector('.branch-map-frame').getBoundingClientRect();
+  const selected=document.querySelector('.nearest-branch-card').getBoundingClientRect();
+  return {mapHeight:frame.height,mapBottom:frame.bottom,detailsTop:selected.top};
+ });
+ expect(geometry.mapHeight).toBe(originalHeight);
+ expect(geometry.detailsTop).toBeGreaterThanOrEqual(geometry.mapBottom);
+ await expect(branch).toHaveAttribute('data-selected','true');
+});
+
+test('shared content surfaces use restrained square corners and no decorative elevation',async({page})=>{
+ await page.goto('/menu/');
+ await expect(page.locator('.menu-card').first()).toBeVisible();
+ await expect(page.locator('.menu-card-cta').first()).toBeVisible();
+ await expect(page.locator('.menu-search-control')).toBeVisible();
+ const metrics=await page.evaluate(()=>{
+  const selectors=['.menu-card','.menu-card-cta','.menu-search-control'];
+  return selectors.map(selector=>{
+   const node=document.querySelector(selector);
+   const style=getComputedStyle(node);
+   return {selector,radius:parseFloat(style.borderTopLeftRadius),shadow:style.boxShadow};
+  });
+ });
+ for(const item of metrics){
+  expect(item.radius, item.selector).toBeLessThanOrEqual(2);
+  expect(item.shadow, item.selector).toBe('none');
+ }
 });
 
 test('map pin popup selection does not auto-pan the map or scroll the document',async({page})=>{

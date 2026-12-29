@@ -244,6 +244,7 @@ No live integration, approval, licence, or operational commitment is implied by 
 - [Menu catalogue provenance](docs/menu-catalogue-provenance.md)
 - [Media and map strategy](docs/media-strategy.md)
 - [Language toggle diagnosis and fix](docs/language-toggle-diagnosis.md)
+- [Locations layout and performance refinement](docs/locations-and-performance-refinement.md)
 
 ---
 
