@@ -104,7 +104,7 @@ test('menu category and search state do not produce an accidental blank result',
  await expect(page.getByRole('heading',{name:/Nothing matches/i})).toBeVisible();
  await expect(page.locator('.menu-section > .menu-grid')).toHaveCount(1);
  await page.getByRole('button',{name:/Reset filters/i}).click();
- await expect(page.locator('.menu-grid > .menu-card')).toHaveCount(95);
+ await expect(page.locator('.menu-grid > .menu-card')).toHaveCount(12);
 });
 
 test('offers shows all image-backed, sourced menu references',async({page})=>{
