@@ -1,4 +1,4 @@
-@layer layout {
+@layer components {
  :root { --mobile-dock-height:76px; --mobile-dock-clearance:112px; }
  @media(max-width:760px) {
   html { scroll-padding-top:76px; }

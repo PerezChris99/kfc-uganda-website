@@ -20,6 +20,8 @@ export default function MobileNav(){
  const [moreOpen,setMoreOpen]=useState(false);
  const dialogRef=useRef(null);
  const location=useLocation();
+ const moreRoutes=['/account','/story','/legal','/privacy','/terms','/cookies','/delivery','/refunds','/allergens','/accessibility','/legal-notice'];
+ const moreActive=moreRoutes.some(path=>location.pathname===path||location.pathname.startsWith(path+'/'));
 
  useEffect(()=>{setMoreOpen(false);},[location.pathname]);
  useEffect(()=>{
@@ -38,7 +40,7 @@ export default function MobileNav(){
    <NavLink to="/menu" className={({isActive})=>`mobile-dock-link${isActive?' is-active':''}`}><Icon name="menu"/><span>Menu</span></NavLink>
    <NavLink to="/offers" className={({isActive})=>`mobile-dock-link${isActive?' is-active':''}`}><Icon name="offers"/><span>Offers</span></NavLink>
    <NavLink to="/locations" className={({isActive})=>`mobile-dock-link${isActive?' is-active':''}`}><Icon name="find"/><span>Find us</span></NavLink>
-   <button type="button" className={`mobile-dock-link${moreOpen?' is-active':''}`} aria-expanded={moreOpen} aria-controls="mobile-more-sheet" onClick={()=>setMoreOpen(true)}><Icon name="more"/><span>More</span></button>
+   <button type="button" className={`mobile-dock-link${moreActive?' is-active':''}`} aria-expanded={moreOpen} aria-controls="mobile-more-sheet" onClick={()=>setMoreOpen(true)}><Icon name="more"/><span>More</span></button>
   </nav>
   <dialog ref={dialogRef} id="mobile-more-sheet" className="mobile-more-sheet" aria-labelledby="mobile-more-title" onClose={()=>setMoreOpen(false)}>
    <div className="mobile-sheet-handle" aria-hidden="true"/>
