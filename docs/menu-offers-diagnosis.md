@@ -277,3 +277,49 @@ Changes committed to the \`perez\` branch:
 - \`tests/e2e/menu-offers-hero.spec.js\`: targeted browser regression tests authored.
 
 Source revision when this report was created: \`3ad4e835bdbe1358a9393c0687245ebbfb070951\`. The report itself is committed separately; consult the branch head for the final documentation commit SHA.
+
+
+## Final verification update — 29 December 2026
+
+This section supersedes the earlier "not run" statements in the first-pass report. The completed results below were captured from GitHub Actions run **52548365458** on branch \`perez\`, commit \`6e0ab000e757a01e3d722b1be6e260009e57d8e2\`.
+
+### Root causes found by the browser regression runs
+
+1. **375px horizontal overflow — header, not catalogue:** Playwright measured \`document.documentElement.scrollWidth = 418\` at a 375px viewport. DOM diagnostics identified \`.header-actions\` (309px wide) and the duplicate header hamburger, which extended to x=418. The language/theme controls were compacted at narrow widths, and the duplicate hamburger was hidden at widths ≤760px because the fixed mobile dock already provides the primary navigation. The final 375px overflow assertion passed.
+2. **768px Story overflow — intrinsic grid track:** Playwright measured the Story route at 1187px wide on a 768px viewport. The Story grid's implicit column expanded to the intrinsic width of its horizontal timeline. The page now uses a single \`minmax(0,1fr)\` grid track; its children and timeline are constrained to the available width, while the timeline keeps its own internal scrolling. The full route-overflow suite passed at the tablet viewport.
+3. **Mobile “More” navigation click intercepted by the hero:** Playwright showed the home hero intercepting clicks to the fixed bottom dock. The dock stacking level was raised above the hero. The mobile navigation test now opens the More sheet and follows a secondary link successfully.
+4. **Stale menu browser assertion:** The earlier test clicked the first "View item" link after searching, which was not necessarily the matched result. The test now scopes the CTA to the card headed "Kyamusa Bucket". This corrected the test rather than changing the catalogue's ordering or search behavior.
+
+### Final CI results
+
+| Check | Result |
+|---|---|
+| Dependency installation | Passed |
+| \`npm run lint\` — full ESLint | Passed |
+| \`npm run lint:css\` — full Stylelint | Passed |
+| \`npm test\` — Vitest | Passed; 3 test files |
+| \`npm run build\` — production build | Passed |
+| Static no-JavaScript catalogue verifier | Passed |
+| Chromium installation | Passed |
+| \`npm run test:e2e\` — full Playwright suite | Passed; **19 passed, 0 failed** |
+
+The build generated **208** static menu, offers and product pages, and the sitemap covers **224** routes. The static-output verifier confirmed **95 menu cards across 8 pages**, **61 product image tags**, **34 explicit missing-photo fallbacks**, **95 product detail documents**, **5 image-backed offer cards**, and the expected sitemap routes. The no-JavaScript path is static HTML with working anchors/pagination; search and category filtering remain JavaScript-dependent.
+
+The successful CI run is [GitHub Actions run 52548365458](https://github.com/PerezChris99/kfc-uganda-website/actions/runs/52548365458). The combined status for commit \`6e0ab000e757a01e3d722b1be6e260009e57d8e2\` reported the Netlify deploy-preview check as **success**.
+
+### Deployment status
+
+- **Netlify preview:** ready, deploy \`6b33cc5ee26bbf990b1b6f4d\`; [open preview](https://deploy-preview-14--kfc-uganda-web.netlify.app/).
+- **Production deployment:** ready, deploy \`6b33ccfa99bc95d9315caf45\`; the current published production deployment follows merge commit \`91a309e7a2b1d6c508914da4c6f260b3ce8690c1\`.
+- **Pull request #14:** GitHub now reports it as merged at \`2026-12-29T15:08:40Z\`. That merge event occurred outside the code-edit and CI actions in this diagnosis session; the merge commit and successful production deployment have been independently checked.
+
+### Remaining acceptance gaps (not CI failures)
+
+The CI/build/browser checks are green, but this does not manufacture assets that are absent from the verified catalogue:
+
+- **Menu:** all 95 records are visible, with 61 matched images and 34 explicit unavailable-photo treatments. The brief's requirement for photography on every menu item remains open for those 34 records.
+- **Offers:** five of the eight named references have distinct, product-matched images and render as offer cards. Streetwise 9, SW3 Large or Coleslaw, and SW3 Crunch or Coleslaw still lack matching source images and are not shown as image cards.
+- **Hero:** the slideshow cycles the seven verified, distinct high-resolution assets. Three additional approved images are still needed to reach the ten-image brief.
+- **External live-site browser capture:** Playwright verified the built app and route behaviors in CI; the external web retrieval tool could not open the Netlify preview or production URLs in this session. Netlify's successful build/deploy status and the automated browser run are recorded separately; no manual live-site HTTP/image status counts are claimed.
+
+The Glovo host being permitted by CSP is a technical loading fix, not a grant of commercial image rights. Confirm usage rights before public commercial publication.
