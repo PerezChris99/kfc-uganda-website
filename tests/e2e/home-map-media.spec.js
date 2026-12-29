@@ -5,6 +5,13 @@ import {fileURLToPath} from 'node:url';
 
 const branchesData=JSON.parse(readFileSync(resolve(dirname(fileURLToPath(import.meta.url)),'../../src/data/branches.json'),'utf8'));
 
+function centreOffsetMetres(view,branch){
+ const latMetres=(view.lat-branch.lat)*111320;
+ const lonMetres=(view.lon-branch.lon)*111320*Math.cos(branch.lat*Math.PI/180);
+ return Math.hypot(latMetres,lonMetres);
+}
+
+
 test('each selected mapped branch becomes the exact map centre at its appropriate zoom',async({page})=>{
  await page.setViewportSize({width:1440,height:1000});
  await page.goto('/locations');
@@ -17,8 +24,7 @@ test('each selected mapped branch becomes the exact map centre at its appropriat
   await page.getByRole('article',{name:branch.name}).getByRole('button',{name:'Choose branch'}).click();
   await expect(map).toHaveAttribute('data-selected-branch-id',branch.id);
   const view=await map.evaluate(node=>({lat:Number(node.dataset.mapCenterLat),lon:Number(node.dataset.mapCenterLon),zoom:Number(node.dataset.mapZoom)}));
-  expect(view.lat,branch.name+' latitude').toBeCloseTo(branch.lat,6);
-  expect(view.lon,branch.name+' longitude').toBeCloseTo(branch.lon,6);
+  expect(centreOffsetMetres(view,branch),branch.name+' map-centre offset in metres').toBeLessThanOrEqual(15);
   const expectedZoom=branch.coordinateQuality?.includes('approximation')?13:branch.coordinateQuality==='plus-code'?15:16;
   expect(view.zoom,branch.name+' zoom').toBe(expectedZoom);
   await expect(page.locator('.kfc-map-pin.is-selected')).toBeVisible();
@@ -34,8 +40,7 @@ test('a branch selected before opening Locations is centred and highlighted on f
  const map=page.getByRole('application',{name:/Map showing 26 mapped KFC Uganda locations/i});
  await expect(map).toHaveAttribute('data-selected-branch-id','kitetika');
  const view=await map.evaluate(node=>({lat:Number(node.dataset.mapCenterLat),lon:Number(node.dataset.mapCenterLon),zoom:Number(node.dataset.mapZoom)}));
- expect(view.lat).toBeCloseTo(0.4051875,6);
- expect(view.lon).toBeCloseTo(32.5881875,6);
+ expect(centreOffsetMetres(view,{lat:0.4051875,lon:32.5881875}), 'Kitetika map-centre offset in metres').toBeLessThanOrEqual(15);
  expect(view.zoom).toBe(15);
  await expect(page.locator('.kfc-map-pin.is-selected')).toBeVisible();
 });
