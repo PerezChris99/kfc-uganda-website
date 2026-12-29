@@ -809,11 +809,12 @@
  display:none;
 }
 
-/* Keep Menu and Offers introductions centred in the full content width. */
+/* Centre the catalogue intro as a single flex column across the full page width. */
 .catalogue-page>.section-heading {
- display:grid;
- justify-items:center;
- align-content:center;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
  width:100%;
  min-height:0;
  margin:0 auto 14px;
@@ -822,9 +823,10 @@
  text-align:center;
 }
 .catalogue-page>.section-heading>.stack {
- display:grid;
- justify-self:stretch;
- justify-items:center;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
  width:100%;
  margin:0;
  gap:4px;
@@ -834,14 +836,12 @@
 .catalogue-page>.section-heading h1,
 .catalogue-page>.section-heading .muted {
  display:block;
- justify-self:center;
  width:auto;
  max-width:100%;
- margin-inline:auto;
+ margin:0 auto;
  text-align:center;
 }
 .catalogue-page>.section-heading h1 {
- max-width:100%;
  white-space:normal;
 }
 .catalogue-page>.section-heading .muted {
