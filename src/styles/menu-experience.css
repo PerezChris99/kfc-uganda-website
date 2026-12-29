@@ -170,3 +170,6 @@
 .static-item-page .item-purchase-panel{gap:8px;padding:14px;border:1px solid var(--border-subtle);border-radius:12px;background:var(--surface-raised)}
 .static-item-page .item-purchase-panel>*{margin-block:0}
 @media(max-width:639px){.static-menu-page>.section-heading h1{font-size:clamp(1.05rem,5vw,1.5rem)}.static-item-page .item-detail-grid{grid-template-columns:1fr;gap:10px}.static-item-page .item-detail-grid>img{max-height:320px}}
+
+.catalogue-page .catalogue-source-note{margin-bottom:0}
+.catalogue-page .catalogue-source-note+.menu-section{margin-top:0;padding-top:0}
