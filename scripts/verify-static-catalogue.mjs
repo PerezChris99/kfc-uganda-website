@@ -23,7 +23,7 @@ for(let page=1;page<=pages;page++){
  if(cards!==expected)throw new Error('Static menu page '+page+' card mismatch: expected '+expected+', found '+cards+'.');
  if(!html.includes('JavaScript is disabled'))throw new Error('Static menu page '+page+' is missing its no-JavaScript notice.');
  if(!html.includes('rel="canonical"'))throw new Error('Static menu page '+page+' is missing canonical metadata.');
- const linkedSlugs=[...html.matchAll(/href="\/menu\/([^"/]+)\//g)].map(match=>decodeURIComponent(match[1]));
+ const linkedSlugs=[...html.matchAll(/<article class="card menu-card">[\s\S]*?href="\/menu\/([^"/]+)\//g)].map(match=>decodeURIComponent(match[1]));
  const uniqueSlugs=new Set(linkedSlugs);
  if(uniqueSlugs.size!==cards)throw new Error('Static menu page '+page+' has missing or duplicate product links.');
  for(const slug of uniqueSlugs){
