@@ -1,6 +1,7 @@
-import {Suspense,lazy,useEffect} from 'react';
+import {Suspense,lazy,useEffect,useRef} from 'react';
 import {Navigate,Route,Routes,useLocation,useNavigate} from 'react-router-dom';
 import {useLocaleStore} from './store/useLocaleStore.js';
+import {toLocalePathname} from './localeRouting.js';
 import i18n from './i18n.js';
 import Header from './components/layout/Header.jsx';
 import Footer from './components/layout/Footer.jsx';
@@ -18,29 +19,53 @@ const Account=lazy(()=>import('./pages/Account.jsx'));
 const Legal=lazy(()=>import('./pages/Legal.jsx'));
 const NotFound=lazy(()=>import('./pages/NotFound.jsx'));
 
+function isLugandaPath(pathname){
+ return pathname==='/lg'||pathname.startsWith('/lg/');
+}
+
 function LocaleSync(){
  const location=useLocation();
  const navigate=useNavigate();
  const locale=useLocaleStore(state=>state.locale);
  const setLocale=useLocaleStore(state=>state.setLocale);
+ const initialPathResolved=useRef(false);
+
  useEffect(()=>{
-  const isLocalized=location.pathname==='/lg'||location.pathname.startsWith('/lg/');
-  if(isLocalized&&locale!=='lg')setLocale('lg');
-  if(!isLocalized&&locale==='lg'){
-   navigate(location.pathname==='/'?'/lg':`/lg${location.pathname}`,{replace:true});
-   return;
+  const pathLocale=isLugandaPath(location.pathname)?'lg':'en';
+
+  // Resolve a saved preference once on first load. After that, the URL is
+  // authoritative so a deliberate language switch cannot be redirected back.
+  if(!initialPathResolved.current){
+   initialPathResolved.current=true;
+   if(locale==='lg'&&pathLocale==='en'){
+    navigate({
+     pathname:toLocalePathname(location.pathname,'lg'),
+     search:location.search,
+     hash:location.hash
+    },{replace:true});
+    return;
+   }
   }
-  const activeLocale=isLocalized?'lg':locale;
-  i18n.changeLanguage(activeLocale);
-  document.documentElement.lang=activeLocale==='lg'?'lg-UG':'en-UG';
- },[location.pathname,locale,navigate,setLocale]);
+
+  if(locale!==pathLocale)setLocale(pathLocale);
+  if(i18n.language!==pathLocale)void i18n.changeLanguage(pathLocale);
+  document.documentElement.lang=pathLocale==='lg'?'lg-UG':'en-UG';
+ },[location.pathname,location.search,location.hash,locale,navigate,setLocale]);
+
  useEffect(()=>{
   const onStorage=event=>{
-   if(event.key==='kfc-locale')setLocale(event.newValue==='lg'?'lg':'en');
+   if(event.key!=='kfc-locale')return;
+   const nextLocale=event.newValue==='lg'?'lg':'en';
+   navigate({
+    pathname:toLocalePathname(location.pathname,nextLocale),
+    search:location.search,
+    hash:location.hash
+   },{replace:true});
   };
   window.addEventListener('storage',onStorage);
   return()=>window.removeEventListener('storage',onStorage);
- },[setLocale]);
+ },[location.pathname,location.search,location.hash,navigate]);
+
  return null;
 }
 
