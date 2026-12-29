@@ -5,7 +5,7 @@ import StoryStrip from '../components/home/StoryStrip.jsx';
 import OfferCarousel from '../components/home/OfferCarousel.jsx';
 import BranchPrompt from '../components/branch/BranchPrompt.jsx';
 import AppHandoff from '../components/home/AppHandoff.jsx';
-import './home-experience.css';
+import '../styles/home-experience.css';
 import {kfcMedia} from '../assets/mediaManifest.js';
 import {usePageMeta} from '../hooks/usePageMeta.js';
 
