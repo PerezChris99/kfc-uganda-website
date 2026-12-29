@@ -4,7 +4,7 @@ import {resolve} from 'node:path';
 import {loadEnv} from 'vite';
 
 const env=loadEnv('production',process.cwd(),'VITE_');
-const siteUrl=(env.VITE_SITE_URL||'https://kfc-uganda-web.pages.dev').replace(/\/+$/,'');
+const siteUrl=(env.VITE_SITE_URL||'https://kfc-uganda-web.netlify.app').replace(/\/+$/,'');
 const indexable=env.VITE_SITE_INDEXABLE==='true';
 const outputDirectory=resolve(process.cwd(),'dist');
 const indexPath=resolve(outputDirectory,'index.html');
@@ -44,11 +44,11 @@ const robots=indexable
 
 const html=await readFile(indexPath,'utf8');
 const jsonLdMatch=html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
-if(!jsonLdMatch) throw new Error('Cannot generate the Cloudflare CSP hash: JSON-LD script was not found.');
+if(!jsonLdMatch) throw new Error('Cannot generate the site CSP hash: JSON-LD script was not found.');
 const jsonLdHash=createHash('sha256').update(jsonLdMatch[1]).digest('base64');
 const headersPath=resolve(outputDirectory,'_headers');
 let headers=await readFile(headersPath,'utf8');
-if(!headers.includes('__KFC_JSONLD_HASH__')) throw new Error('Cloudflare _headers is missing the JSON-LD CSP hash placeholder.');
+if(!headers.includes('__KFC_JSONLD_HASH__')) throw new Error('public/_headers is missing the JSON-LD CSP hash placeholder.');
 headers=headers.replace('__KFC_JSONLD_HASH__',jsonLdHash);
 
 await Promise.all([
@@ -56,4 +56,4 @@ await Promise.all([
  writeFile(resolve(outputDirectory,'robots.txt'),robots,'utf8'),
  writeFile(headersPath,headers,'utf8')
 ]);
-process.stdout.write('Generated sitemap for '+routes.length+' routes at '+siteUrl+'; indexing '+(indexable?'enabled':'disabled')+'; refreshed JSON-LD CSP hash.\n');
+process.stdout.write('Generated sitemap for '+routes.length+' routes at '+siteUrl+'; indexing '+(indexable?'enabled':'disabled')+'; refreshed the JSON-LD CSP hash.\n');
