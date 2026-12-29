@@ -258,7 +258,6 @@
 
 .locations-page .locator-map-column .branch-map-shell {
   display: grid;
-  grid-template-rows: auto auto auto minmax(0, 1fr) auto auto;
   align-content: start;
   gap: 9px;
   width: 100%;
