@@ -27,7 +27,7 @@ A proprietary franchise-pitch website concept for KFC Uganda. React 18 + JSX, Vi
 
 On small screens, a fixed, safe-area-aware iPhone-inspired KFC dock exposes Home, Menu, Offers, Find us and More. More opens an accessible native bottom sheet for account/rewards, the brand story and the legal hub. The basket action is lifted above the dock to avoid overlap. Desktop navigation remains in the header.
 
-Menu discovery is appetite-led: prominent food photography where an approved product match exists, product type and tag, concise description, readable UGX reference price and clear view-meal/add actions without invented modifier pricing. The home page shows featured meals immediately after the hero.
+Menu discovery is appetite-led: prominent food photography where an approved product match exists, product type and tag, concise description, readable UGX reference price and clear view-meal/add actions without invented modifier pricing. The home page shows three featured sample products immediately after the hero; each links directly to its own product detail page and uses a matching reference photo.
 
 ## Architecture
 

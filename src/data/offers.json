@@ -1,29 +1,29 @@
 [
   {
-    "id": "streetwise-7",
-    "title": "Streetwise 7",
-    "description": "Seven pieces of chicken, family chips and a 2L soda. A generous spread for the table.",
-    "price": 55500,
-    "badge": "For the table",
-    "imageKey": "bucket",
-    "sourceNote": "Public KFC Uganda menu snapshot; confirm current price, product image and availability."
+    "id": "colonel-burger",
+    "title": "Colonel Burger",
+    "description": "Original Recipe fillet, fresh lettuce, tomato and Colonel dressing in a burger bun.",
+    "price": 20000,
+    "badge": "A KFC classic",
+    "imageKey": "burger",
+    "sourceNote": "Curated menu reference; confirm current price and availability."
   },
   {
-    "id": "big-six",
-    "title": "Big Six",
-    "description": "A generous chicken choice for sharing. Check the current menu for the exact meal contents.",
-    "price": 57000,
+    "id": "lunchbox-2pc",
+    "title": "Lunchbox — 2pc Original Recipe",
+    "description": "Two pieces of chicken, regular chips, coleslaw and a 330ml soda in one satisfying meal.",
+    "price": 26000,
+    "badge": "Lunch, sorted",
+    "imageKey": "lunchbox",
+    "sourceNote": "Curated menu reference; confirm current price and availability."
+  },
+  {
+    "id": "twelve-piece-bucket",
+    "title": "12 Piece Chicken Bucket",
+    "description": "Twelve pieces of KFC chicken. Check the current sides and customisation options with your branch.",
+    "price": 71000,
     "badge": "Made to share",
-    "imageKey": null,
-    "sourceNote": "Public KFC Uganda menu snapshot; confirm current price, product image and availability."
-  },
-  {
-    "id": "big-boss",
-    "title": "Big Boss Burger Meal",
-    "description": "A bigger burger moment with a meal side. Confirm the current build and branch availability.",
-    "price": 42000,
-    "badge": "Big appetite",
-    "imageKey": "loadedBurger",
-    "sourceNote": "Public KFC Uganda menu snapshot; confirm current price, product image and availability."
+    "imageKey": "bucket",
+    "sourceNote": "Curated menu reference; confirm current price and availability."
   }
 ]
