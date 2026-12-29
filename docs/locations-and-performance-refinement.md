@@ -97,3 +97,9 @@ All changes are made on the existing `perez` branch, validated there, and merged
 - The homepage now moves from a concise trust strip into an image-led signature menu, category discovery, brand story and branch discovery. The three featured images use the existing high-resolution Sanity originals and responsive AVIF/WebP variants.
 - The reusable image component now emits responsive 320/640/960/1280 width candidates for the 61 Glovo catalogue image URLs, instead of forcing the original 320px thumbnail transform at every viewport. Other image providers retain their existing source URLs and formats.
 - The catalogue still has 27 of 95 records without a matching photograph. Those remain explicit photo-pending states; no unrelated or unlicensed image is substituted. Written brand/photography permission and exact product-matched originals remain release requirements.
+
+## Footer and route navigation
+
+- The shared footer now has a stable three-column desktop layout: brand lockup and concept disclosure, Explore navigation, and Legal/customer care links. Tablet and phone breakpoints reflow it without horizontal overflow, and the copyright/legal/credit row has separate layout rules.
+- A shared `RouteScrollManager` resets PUSH/REPLACE route navigation to the new page top, navigates hash links to their target, and leaves browser POP/back-forward history restoration untouched.
+- Playwright checks footer geometry at 320, 390, 768, 1024 and 1440 CSS pixels and verifies footer-link navigation from the Story page to Locations on desktop and mobile.
