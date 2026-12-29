@@ -4,7 +4,6 @@ import MenuRail from '../components/home/MenuRail.jsx';
 import StoryStrip from '../components/home/StoryStrip.jsx';
 import OfferCarousel from '../components/home/OfferCarousel.jsx';
 import BranchPrompt from '../components/branch/BranchPrompt.jsx';
-import AppHandoff from '../components/home/AppHandoff.jsx';
 import '../styles/home-experience.css';
 import {kfcMedia} from '../assets/mediaManifest.js';
 import {usePageMeta} from '../hooks/usePageMeta.js';
@@ -24,6 +23,6 @@ export default function Home(){
    <div className="hero-side-note" aria-hidden="true"><span>THE COLONEL’S RECIPE</span><span>MADE FOR SHARING</span></div>
   </section>
   <div className="home-trust-strip container"><span className="home-trust-strip__lead">KFC Uganda <span aria-hidden="true">/</span> Since 2013</span><span>Good food brings people together. Find your favourite, then choose your branch.</span></div>
-  <OfferCarousel/><MenuRail/><BranchPrompt/><StoryStrip/><AppHandoff/>
+  <OfferCarousel/><MenuRail/><StoryStrip/><BranchPrompt/>
  </>;
 }
