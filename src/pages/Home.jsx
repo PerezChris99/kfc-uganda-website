@@ -12,7 +12,7 @@ export default function Home(){
  usePageMeta('KFC Uganda — Original Recipe, Uganda’s table','KFC Uganda concept site. Explore chicken, Streetwise favourites, local branches and the story behind the Colonel’s Original Recipe.');
  return <>
   <section className="hero hero--editorial" aria-labelledby="home-title">
-   <HeroVideo poster={kfcMedia.hero} alt="KFC Original Recipe chicken prepared for sharing"/>
+   <HeroVideo poster={kfcMedia.hero} posterAvifSrcSet={kfcMedia.heroAvifSrcSet} posterWebpSrcSet={kfcMedia.heroWebpSrcSet} alt="KFC Original Recipe chicken prepared for sharing"/>
    <div className="hero-content">
     <p className="hero-edition-label">KFC UGANDA <span aria-hidden="true">/</span> SINCE 2013</p>
     <h1 className="hero-title" id="home-title">Original Recipe.<br/><em>Uganda’s table.</em></h1>
