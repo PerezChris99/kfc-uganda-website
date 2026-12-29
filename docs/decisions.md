@@ -33,6 +33,12 @@
 | Validation workflow | Run ESLint, Stylelint, Vitest, static catalogue verification, build and Playwright before release. | `.github/workflows/validation.yml` runs on pushes to `perez` and PRs to `main` |
 | Do not claim production readiness before complete test evidence | Netlify build success is not equivalent to ESLint, Vitest, Playwright, axe, Lighthouse, WCAG or Core Web Vitals pass. | Release gate held |
 
+| Catalogue toolbar is part of page flow | Sticky translucent search/filter bars let product images scroll underneath and visually collide. | Menu and Offers toolbars are static at every breakpoint with a raised rounded surface. |
+| Offers reuses the menu catalogue card system | Independent offer markup caused inconsistent image, price and action treatments. | React and generated static Offers cards use the shared menu-card structure. |
+| Product photos use normal image compositing | Multiply blending darkens white-backed food photographs on dark surfaces. | `mix-blend-mode:normal`; neutral image stage; no dark image filter or scrim. |
+| Locations uses one centred introduction before the map | Remove redundant fulfilment content and put the location finder first. | Page title, intro, nearest-KFC subheading, map and directory follow in that order. |
+| Catalogue separators stay understated | Avoid unnecessary horizontal rules and oversized pill controls. | Soft card corners, subtle shadows and a consistent inset search field. |
+
 ## Current release boundary
 
 - `main` remains the production branch. Current redesign work is on the existing `perez` branch.

@@ -1,10 +1,7 @@
 @layer components {
-  .locator-intro-grid { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(280px,.75fr); gap:28px; align-items:stretch; }
-  .locator-intro-copy { display:grid; align-content:center; gap:12px; padding:24px 0; }
-  .locator-intro-copy h2 { max-width:13ch; }
-  .locator-service-card { display:flex; align-items:center; gap:18px; padding:22px; border:1px solid var(--line); border-radius:12px; background:var(--kfc-cream); }
-  .locator-service-card p { margin-top:5px; color:var(--ink-muted); font-size:.88rem; }
-  .locator-service-mark { display:grid; width:54px; height:54px; flex:0 0 54px; place-items:center; border-radius:12px; background:var(--kfc-red); color:#fff; font-family:var(--display-font); font-size:2rem; }
+  .locator-intro { display:grid; justify-items:center; gap:10px; width:min(100%,900px); margin:0 auto 22px; padding:6px 12px 2px; text-align:center; }
+  .locator-intro h2 { max-width:none; margin:0; font-size:clamp(1.2rem,2.8vw,2rem); line-height:1.08; text-align:center; }
+  .locator-intro p { width:100%; max-width:74ch; margin:0; color:var(--text-muted); font-size:clamp(.88rem,1.2vw,1rem); line-height:1.55; text-align:center; }
   .branch-map-shell { display:grid; gap:14px; }
   .branch-map-toolbar { display:flex; justify-content:space-between; align-items:end; gap:14px; }
   .branch-map-search { flex:1; display:flex; align-items:end; gap:10px; min-width:0; }
@@ -51,12 +48,15 @@
   @keyframes kfc-snake { to { stroke-dashoffset:-44; } }
   @keyframes map-pulse { from { opacity:.45; transform:scale(.86); } to { opacity:1; transform:scale(1.2); } }
   .branch-directory { padding-top:52px; }
-  .branch-directory-tools { display:grid; grid-template-columns:minmax(0,1fr) minmax(180px,.38fr); gap:16px; margin-bottom:22px; }
+  .branch-directory-tools { display:grid; grid-template-columns:minmax(0,1fr); width:min(100%,760px); margin:0 auto 22px; }
+  .branch-directory-tools .field { min-width:0; }
+  .branch-directory-tools .field label { text-align:left; }
   .branch-card[data-selected='true'] { border-color:var(--kfc-red); box-shadow:0 0 0 2px rgb(228 0 43 / 12%); }
   .branch-card a { font-size:.86rem; }
   @media(max-width:760px) {
-    .locator-intro-grid { grid-template-columns:1fr; gap:12px; }
-    .locator-intro-copy { padding:12px 0; }
+    .locator-intro { margin-bottom:18px; padding-inline:0; }
+    .locator-intro h2 { font-size:clamp(1.05rem,4.5vw,1.45rem); }
+    .locator-intro p { font-size:.88rem; }
     .branch-map-toolbar { display:grid; align-items:stretch; }
     .branch-map-search { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:end; }
     .map-location-button { width:100%; }

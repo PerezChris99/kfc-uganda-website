@@ -793,7 +793,7 @@
  color:var(--action-text);
 }
 .menu-grid { gap:14px; }
-.menu-card { border-radius:7px; box-shadow:none; }
+.menu-card { border:1px solid var(--border-subtle); border-radius:9px; box-shadow:0 3px 12px rgba(10,10,10,.07); }
 .menu-card-content { padding:13px; }
 .catalogue-pagination { gap:9px; margin:24px auto 12px; }
 .pagination-pages a,.pagination-pages span,.pagination-step {
@@ -1023,10 +1023,13 @@
  .menu-toolbar {
   position:static;
   top:auto;
-  margin-inline:0;
-  padding:8px 0;
-  border:0;
-  background:transparent;
+  z-index:auto;
+  margin:6px 0 9px;
+  padding:9px 10px;
+  border:1px solid var(--border-subtle);
+  border-radius:8px;
+  background:var(--surface-raised);
+  box-shadow:0 2px 10px rgba(10,10,10,.06);
   -webkit-backdrop-filter:none;
   backdrop-filter:none;
  }
@@ -1161,4 +1164,85 @@
  font-size:clamp(1rem,1.5vw,1.3rem);
  line-height:1.08;
  text-align:center;
+}
+
+
+/* Catalogue continuity: media stays bright in every theme and controls stay in flow. */
+.menu-card-image {
+ background:#fff;
+}
+.menu-card-image img,
+.menu-card-image .product-image,
+.menu-card-image .offer-photo,
+.item-detail-page .item-hero-image {
+ mix-blend-mode:normal;
+ filter:none;
+ opacity:1;
+}
+.item-detail-page .item-hero-image {
+ background:#fff;
+}
+:root[data-theme="dark"] .menu-card-image,
+:root[data-theme="dark"] .item-detail-page .item-hero-image {
+ background:#fff;
+}
+.menu-card {
+ border:1px solid var(--border-subtle);
+ border-radius:9px;
+ box-shadow:0 3px 12px rgba(10,10,10,.07);
+}
+.catalogue-page .menu-toolbar {
+ position:static;
+ z-index:auto;
+ background:var(--surface-raised);
+ -webkit-backdrop-filter:none;
+ backdrop-filter:none;
+}
+.menu-search-control {
+ border-radius:8px;
+}
+.menu-search-control:focus-within {
+ border-color:var(--action);
+ box-shadow:0 0 0 3px var(--action-tint);
+}
+.menu-filters .filter-pill {
+ border-radius:6px;
+}
+.catalogue-source-note {
+ border-left:1px solid var(--border-subtle);
+ border-radius:8px;
+ box-shadow:0 2px 10px rgba(10,10,10,.035);
+}
+@media(max-width:760px) {
+ .menu-card { border-radius:8px; }
+ .menu-toolbar { margin-block:6px 9px; }
+}
+
+
+/* One search-field treatment across the menu, branch directory and map. */
+.field input[type="search"] {
+ min-height:46px;
+ padding-inline:14px;
+ border:1px solid var(--border-strong);
+ border-radius:8px;
+ background:var(--surface-raised);
+ color:var(--text);
+ box-shadow:0 1px 3px rgba(10,10,10,.035);
+ transition:border-color 140ms ease,box-shadow 140ms ease;
+}
+.field:focus-within input[type="search"] {
+ border-color:var(--action);
+ box-shadow:0 0 0 3px var(--action-tint);
+}
+.field input[type="search"]::-webkit-search-cancel-button {
+ cursor:pointer;
+}
+.branch-map-search .field,.branch-directory-tools .field {
+ min-width:0;
+}
+.branch-directory-tools .field input[type="search"] {
+ width:100%;
+}
+@media(prefers-reduced-motion:reduce) {
+ .field input[type="search"] { transition:none; }
 }
