@@ -1,6 +1,6 @@
 @layer brand-theme {
  :root {
-  color-scheme:dark;
+  color-scheme:light dark;
   --red-500:#E4002B;
   --ink-900:#0A0A0A;
   --paper-50:#FAFAFA;
@@ -254,6 +254,12 @@
  .muted,.product-description,.product-category { color:var(--text-muted); }
  .price { color:var(--text); }
  .story-year,.eyebrow { color:var(--text-muted); }
+ .story-opening-copy h1,.story-scene-heading h2,.spice-scene h2 { color:var(--text); }
+ .branch-map-legend,.branch-map-footer,.map-provider-note,.map-accuracy-note { color:var(--text-muted); }
+ .branch-map-toolbar,.locator-service-card { background:var(--surface-raised); color:var(--text); border-color:var(--border-subtle); }
+ .locator-service-card :is(strong,p),.locator-intro-copy :is(h2,p) { color:var(--text); }
+ .story-today-mark > picture { display:block; width:100%; min-width:0; }
+ .story-today-mark > picture img { max-width:100%; }
  .tag { background:var(--action-tint); color:var(--text); border:1px solid var(--border-subtle); }
  .tag--sage { background:var(--surface-sunken); color:var(--text); border-color:var(--border-subtle); }
  .branch-card[data-selected="true"] { background:var(--action-tint); border-color:var(--action); color:var(--text); }
