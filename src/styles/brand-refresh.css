@@ -163,8 +163,13 @@
  .story-source-list { display:flex; flex-wrap:wrap; gap:12px 22px; color:#a8a8a8; font-size:.78rem; }
  .story-source-list a { color:#ddd; text-decoration:underline; text-underline-offset:3px; }
  .story-parallax { animation:none; }
+ .scroll-reveal { opacity:1; transform:none; }
  @supports (animation-timeline:view()) {
+  .scroll-reveal { animation:brand-reveal linear both; animation-timeline:view(); animation-range:entry 0% cover 35%; }
+  @keyframes brand-reveal { from { opacity:.4; transform:translateY(18px); } to { opacity:1; transform:none; } }
   .story-parallax { animation:story-drift linear both; animation-timeline:view(); animation-range:entry 0% exit 100%; }
+  .product-visual .product-image,.offer-visual .offer-photo { animation:food-drift linear both; animation-timeline:view(); animation-range:entry 0% exit 100%; }
+  @keyframes food-drift { from { transform:translate3d(0,3%,0) scale(1.025); } to { transform:translate3d(0,-3%,0) scale(1.025); } }
   @keyframes story-drift { from { transform:translate3d(0,22px,0) scale(1.02); opacity:.75; } to { transform:translate3d(0,-22px,0) scale(1); opacity:1; } }
   .story-scene-reveal { animation:story-reveal linear both; animation-timeline:view(); animation-range:entry 0% cover 32%; }
   @keyframes story-reveal { from { opacity:.45; transform:translateY(20px); } to { opacity:1; transform:none; } }
@@ -246,7 +251,7 @@
   .hero-media--poster-only .hero-poster { animation:none; }
   .hero-media video { display:none; }
   .primary-nav a::after,.chicken-top,.reward-tier { transition:none; }
-  .story-parallax,.story-scene-reveal { animation:none!important; }
+  .story-parallax,.story-scene-reveal,.scroll-reveal,.product-visual .product-image,.offer-visual .offer-photo { animation:none!important; }
   .reward-tier:hover,.chicken-top:hover { transform:none; }
  }
 }
