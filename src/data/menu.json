@@ -42,12 +42,64 @@
       "allergens": null
     },
     {
+      "slug": "lunchbox-2pc",
+      "name": "Lunchbox 2pc",
+      "category": "Box Meals",
+      "price": 26000,
+      "description": "Two-piece Lunchbox price reference. Kept separate from Chicken Lunch Box.",
+      "photo": null,
+      "tags": [
+        "Meal"
+      ],
+      "nutrition": null,
+      "allergens": null
+    },
+    {
       "slug": "bucket-for-everyone",
       "name": "Bucket for Everyone",
       "category": "Buckets",
       "price": 89000,
       "description": "12 pieces, 4 buns, family chips and a 2L drink. Public menu reference; confirm branch availability.",
       "photo": "bucket",
+      "tags": [
+        "Sharing"
+      ],
+      "nutrition": null,
+      "allergens": null
+    },
+    {
+      "slug": "bucket-for-us",
+      "name": "Bucket for Us",
+      "category": "Buckets",
+      "price": 52000,
+      "description": "7 pieces, 2 buns, large chips and 2 × 330ml drinks.",
+      "photo": null,
+      "tags": [
+        "Sharing"
+      ],
+      "nutrition": null,
+      "allergens": null
+    },
+    {
+      "slug": "kentucky-bucket",
+      "name": "Kentucky Bucket",
+      "category": "Buckets",
+      "price": 75000,
+      "description": "11 pieces with family chips.",
+      "photo": null,
+      "tags": [
+        "Sharing"
+      ],
+      "nutrition": null,
+      "allergens": null
+    },
+    {
+      "slug": "kyamusa-bucket",
+      "name": "Kyamusa Bucket",
+      "category": "Buckets",
+      "price": 141000,
+      "description": "21 pieces, 2 family chips and a 2L drink.",
+      "photo": null,
       "tags": [
         "Sharing"
       ],
@@ -71,8 +123,8 @@
       "slug": "streetwise-2",
       "name": "Streetwise 2",
       "category": "Streetwise",
-      "price": 19500,
-      "description": "Two pieces of chicken. Price reported in a November 2026 KFC Kiwatule review; branch confirmation required.",
+      "price": 16500,
+      "description": "Streetwise 2 price reference; confirm the current branch menu.",
       "photo": null,
       "tags": [
         "Value"
@@ -84,8 +136,8 @@
       "slug": "streetwise-3",
       "name": "Streetwise 3",
       "category": "Streetwise",
-      "price": 24500,
-      "description": "Three pieces of Original Recipe chicken for a bigger appetite.",
+      "price": 21000,
+      "description": "Streetwise 3 price reference; confirm the current branch menu.",
       "photo": null,
       "tags": [
         "Value"
@@ -97,7 +149,7 @@
       "slug": "streetwise-5",
       "name": "Streetwise 5",
       "category": "Streetwise",
-      "price": 40000,
+      "price": null,
       "description": "Five pieces of chicken with two regular chips. Confirm current sides with your branch.",
       "photo": null,
       "tags": [
@@ -110,8 +162,8 @@
       "slug": "streetwise-7",
       "name": "Streetwise 7",
       "category": "Streetwise",
-      "price": 55500,
-      "description": "Seven pieces of chicken, family chips and a 2L soda. Confirm current contents with your branch.",
+      "price": 56000,
+      "description": "Streetwise 7 price reference; confirm the current branch menu.",
       "photo": null,
       "tags": [
         "Sharing"
@@ -162,7 +214,7 @@
       "slug": "tower-burger",
       "name": "Tower Burger",
       "category": "Burgers",
-      "price": 23000,
+      "price": null,
       "description": "A bigger burger choice. Exact product build and availability to confirm.",
       "photo": null,
       "tags": [
@@ -201,7 +253,7 @@
       "slug": "four-zinger-wings",
       "name": "4 Zinger Wings",
       "category": "Wings",
-      "price": 10000,
+      "price": null,
       "description": "Four Zinger wings for a spicy chicken moment.",
       "photo": null,
       "tags": [
@@ -214,7 +266,7 @@
       "slug": "crispy-strips",
       "name": "3 Crispy Strips",
       "category": "Snacks",
-      "price": 15000,
+      "price": null,
       "description": "Three crispy chicken strips. A snack-sized KFC favourite.",
       "photo": null,
       "tags": [
@@ -227,7 +279,7 @@
       "slug": "krusher-oreo",
       "name": "Oreo Krusher",
       "category": "Drinks",
-      "price": 12000,
+      "price": null,
       "description": "Oreo Krusher. Product photo, ingredients and allergen details to confirm.",
       "photo": null,
       "tags": [
@@ -240,7 +292,7 @@
       "slug": "soda-330ml",
       "name": "Soda 330ml",
       "category": "Drinks",
-      "price": 3000,
+      "price": null,
       "description": "330ml soft drink. Brand and flavour subject to branch availability.",
       "photo": null,
       "tags": [
