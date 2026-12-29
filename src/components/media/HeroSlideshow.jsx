@@ -4,15 +4,21 @@ import Picture from './Picture.jsx';
 
 function decode(src){
  return new Promise(resolve=>{
-  if(!src||typeof Image==='undefined'){resolve();return;}
+  if(!src||typeof Image==='undefined'){resolve(false);return;}
   const image=new Image();
+  let settled=false;
+  const finish=()=>{
+   if(settled)return;
+   settled=true;
+   resolve(image.naturalWidth>0);
+  };
   image.decoding='async';
   image.onload=()=>{
-   (image.decode?.()||Promise.resolve()).catch(()=>{}).finally(resolve);
+   Promise.resolve(image.decode?.()).then(finish,finish);
   };
-  image.onerror=resolve;
+  image.onerror=()=>{if(!settled){settled=true;resolve(false);}};
   image.src=src;
-  if(image.complete)(image.decode?.()||Promise.resolve()).catch(()=>{}).finally(resolve);
+  if(image.complete)Promise.resolve(image.decode?.()).then(finish,finish);
  });
 }
 
@@ -56,17 +62,26 @@ export default function HeroSlideshow({slides,interval=5000}){
   if(!canAdvance)return undefined;
   let cancelled=false;
   let timer;
+  let scanIndex=activeIndex.current;
   const advance=()=>{
    timer=window.setTimeout(async()=>{
     const current=activeIndex.current;
-    const nextIndex=(current+1)%slides.length;
-    // Decode the incoming source before changing layers; never fade to the
-    // empty container while a remote image is still being fetched.
-    await decode(candidate(slides[nextIndex]));
-    if(cancelled)return;
-    activeIndex.current=nextIndex;
-    setPrevious(current);
-    setActive(nextIndex);
+    let nextIndex=(scanIndex+1)%slides.length;
+    let loaded=false;
+    for(let attempt=0;attempt<slides.length-1;attempt++){
+     loaded=await decode(candidate(slides[nextIndex]));
+     if(cancelled)return;
+     if(loaded)break;
+     scanIndex=nextIndex;
+     nextIndex=(nextIndex+1)%slides.length;
+    }
+    if(loaded){
+     scanIndex=nextIndex;
+     activeIndex.current=nextIndex;
+     setPrevious(current);
+     setActive(nextIndex);
+    }
+    // A failed remote image is skipped; the currently visible slide stays up.
     advance();
    },interval);
   };
