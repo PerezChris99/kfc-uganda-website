@@ -20,5 +20,7 @@
 | Do not display live delivery fee, minimum order or ETA | No approved delivery/order quote API exists. | Demo |
 | Mock API only | No KFC ordering/payment/account API contract or credentials. | Demo |
 | No CI workflows | Explicitly prohibited by brief. | Followed |
-| Cloudflare Pages + Git integration | User selected Cloudflare Pages; Git integration preserves main as production and perez as preview, with no GitHub Actions workflow. | Repository prepared; dashboard project pending |\n| Vite 8 + Rolldown | Current Vite toolchain; the previous Rollup manualChunks configuration was removed to avoid deprecated Vite 8 options. | Config migrated; installation/build verification pending |
-| No merge/tag until audits pass | Browser tests, visual device checks, Lighthouse, axe and franchise data validation must be evidenced first. | Gate held
+| Cloudflare Pages + Git integration | User selected Cloudflare Pages; Git integration preserves main as production and perez as preview, with no GitHub Actions workflow. | Repository prepared; dashboard project pending |
+| Vite 8 + Rolldown | Current Vite toolchain; the previous Rollup manualChunks configuration was removed to avoid deprecated Vite 8 options. | Config migrated; installation/build verification pending |
+| Merge to main | PR #4 merged the Cloudflare/toolchain work to main; perez was fast-forwarded to the same commit. | Complete |
+| No release tag / production claim until audits pass | Browser tests, mobile/desktop visual checks, Lighthouse, axe and franchise data validation still need evidence. | Gate held
