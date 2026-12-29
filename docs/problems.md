@@ -2,6 +2,7 @@
 
 | ID | Severity | Finding | Current handling | Remaining gate |
 |---|---|---|---|---|
+| KFC-044 | P1 | Internal page navigation retained the previous page's scroll offset | Root cause: BrowserRouter performs client-side route changes without loading a new document, so the browser keeps the current document scroll position. The manual Back to Top control was unrelated to navigation and no route-level scroll restoration existed. | Add route-aware scroll management: reset PUSH/REPLACE page navigations to the top, preserve hash-anchor navigation, and leave POP/back-forward restoration to browser history. Cover footer-link navigation on desktop and mobile. |
 | KFC-001 | P2 | The brief's repo name differs from the accessible repo | Work is in `PerezChris99/kfc-uganda-website`, connected to Netlify project `kfc-uganda-web`. | Confirm whether the repository slug must be renamed later. |
 | KFC-002 | P2 | Licensed KFC display/body typefaces were not supplied | Barlow Condensed + Source Sans 3 are used consistently instead of Inter. | Obtain/approve Kentucky Fried Serif and Sans files if required. |
 | KFC-003 | P2 | Approved KFC hero video was not supplied | Hero uses a four-image, poster-first slideshow; no video is fetched. | Obtain approved MP4/H.264 (optional WebM) and verify licence before adding video. |
