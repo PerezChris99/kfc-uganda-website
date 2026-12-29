@@ -31,8 +31,9 @@ const activeOffers=offers.filter(offer=>{
  const end=offer.endsAt?Date.parse(offer.endsAt):null;
  return(!Number.isFinite(start)||start<=buildTime)&&(!Number.isFinite(end)||end>=buildTime);
 });
-const total=1;
-const slicePage=rows=>[...rows].sort((a,b)=>(a.priceRange?.[0]??a.price)-(b.priceRange?.[0]??b.price)||a.name.localeCompare(b.name));
+const PAGE_SIZE=12;
+const total=Math.max(1,Math.ceil(catalogueItems.length/PAGE_SIZE));
+const slicePage=(rows,page)=>[...rows].sort((a,b)=>(a.priceRange?.[0]??a.price)-(b.priceRange?.[0]??b.price)||a.name.localeCompare(b.name)).slice((page-1)*PAGE_SIZE,page*PAGE_SIZE);
 const esc=value=>String(value??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;");
 const escapeXml=esc;
 const money=value=>'USh '+Number(value).toLocaleString('en-UG');
@@ -85,10 +86,12 @@ function pageLinks(page,localized=false){
 
 function menuPage(page,localized=false){
  const rows=slicePage(catalogueItems,page);
+ const first=(page-1)*PAGE_SIZE+1;
+ const last=Math.min(page*PAGE_SIZE,catalogueItems.length);
  const groups=rows.map((item,index)=>card(item,index,localized)).join('');
  const missing=menu.items.filter(item=>!item.imageUrl);
  const missingList=missing.length?'<details class="catalogue-missing-photos"><summary>'+missing.length+' listed products awaiting distinct verified photography</summary><ul>'+missing.map(item=>'<li><span>'+esc(item.name)+'</span><span>'+range(item.priceRange,item.price)+'</span></li>').join('')+'</ul></details>':'';
- const body=header(localized)+'<main class="page-shell catalogue-page static-menu-page"><header class="section-heading"><p class="eyebrow">The KFC Uganda menu</p><h1>Explore the KFC Uganda menu</h1><p>95 products, price-sorted. Search or filter.</p></header><p class="catalogue-price-note">'+esc(menu.priceNotice)+'</p><p class="catalogue-source-note">JavaScript is disabled: search and category filters are unavailable. The complete price-sorted catalogue and every item link remain available.</p><section class="menu-section" aria-label="Complete KFC Uganda menu"><div class="catalogue-result-bar"><p>'+catalogueItems.length+' products · lowest to highest price</p></div><div class="menu-grid">'+groups+'</div></section>'+missingList+pageLinks(page,localized)+'</main>'+footer;
+ const body=header(localized)+'<main class="page-shell catalogue-page static-menu-page"><header class="section-heading"><p class="eyebrow">The KFC Uganda menu</p><h1>Explore the menu</h1><p>'+catalogueItems.length+' KFC Uganda favourites, sorted by reference price.</p></header><p class="catalogue-price-note">'+esc(menu.priceNotice)+'</p><p class="catalogue-source-note">JavaScript is disabled: search and category filters are unavailable. Use the numbered pages to browse all menu items.</p><div class="catalogue-result-bar"><p>Showing '+first+'–'+last+' of '+catalogueItems.length+' products</p></div><section class="menu-section" aria-label="KFC Uganda menu"><div class="menu-grid">'+groups+'</div></section>'+missingList+pageLinks(page,localized)+'</main>'+footer;
  const path=localized?(page===1?'/lg/menu/':'/lg/menu/page/'+page+'/'):(page===1?'/menu/':'/menu/page/'+page+'/');
  const prev=page>1?(localized?(page===2?'/lg/menu/':'/lg/menu/page/'+(page-1)+'/'):(page===2?'/menu/':'/menu/page/'+(page-1)+'/')):null;
  const next=page<total?(localized?'/lg/menu/page/'+(page+1)+'/':'/menu/page/'+(page+1)+'/'):null;
@@ -141,4 +144,4 @@ await Promise.all([
  writeFile(resolve(out,'robots.txt'),robots,'utf8'),
  writeFile(headersPath,headers,'utf8')
 ]);
-process.stdout.write('Generated '+generated.length+' static menu, offers and product pages; sitemap covers '+sitemapRoutes.length+' routes; indexing '+(indexable?'enabled':'disabled')+'; refreshed the JSON-LD CSP hash.');
+process.stdout.write('Generated '+generated.length+' static menu, offers and product pages; menu pagination uses '+PAGE_SIZE+' products across '+total+' pages; sitemap covers '+sitemapRoutes.length+' routes; indexing '+(indexable?'enabled':'disabled')+'; refreshed the JSON-LD CSP hash.');
