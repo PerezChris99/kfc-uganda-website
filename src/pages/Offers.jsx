@@ -86,9 +86,7 @@ export default function Offers(){
     <div className="menu-search-control"><span aria-hidden="true">⌕</span><input id="offers-search" type="search" aria-label="Search offers" value={search} onChange={event=>setSearch(event.target.value)} placeholder="Search buckets and favourites…"/>{search&&<button type="button" className="search-clear" aria-label="Clear offer search" onClick={clearSearch}>×</button>}</div>
    </form>
   </div>
-  <p className="catalogue-price-note">{menuData.priceNotice}</p>
   <div className="catalogue-result-bar"><p aria-live="polite">Showing {filtered.length} of {offerItems.length} menu references</p>{query&&<button type="button" className="text-reset" onClick={clearSearch}>Clear search</button>}</div>
-  <p className="catalogue-source-note">These are sourced Kampala menu references, not active discounts or redeemable promotions. Confirm branch availability and price before ordering.</p>
   <section className="menu-section" aria-label="KFC Uganda offers">
    {filtered.length?<div className="menu-grid">{filtered.map(({offer,item},index)=><MenuCard key={offer.id} item={{...item,name:offer.title||item.name,description:offer.description||item.description,offerBadge:offer.badge}} priority={index<4}/>)}</div>:<div className="catalogue-empty"><h3>{query||rawCategory?'No offers match those filters.':'No current menu references are available.'}</h3><p>Try another category or a broader search.</p><button type="button" className="button button--secondary" onClick={()=>{setSearch('');setDebounced('');setParams({}, {replace:true});}}>Reset filters</button></div>}
   </section>
