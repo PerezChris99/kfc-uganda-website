@@ -98,11 +98,12 @@ function menuPage(page,localized=false){
  return {path,html:documentPage(path,'KFC Uganda Menu — Page '+page,'Browse KFC Uganda menu items with reference prices and product photos.',body,prev,next)};
 }
 function offerPage(localized=false){
- const cards=activeOffers.map((offer,index)=>{
+ const sortedOffers=activeOffers.map((offer,index)=>{
   const item=catalogueItems.find(entry=>entry.slug===offer.id);
   if(!item||!item.imageUrl||item.imageUrl!==offer.imageUrl)throw new Error('Offer '+offer.id+' cannot be rendered as its matching menu item.');
-  return card({...item,name:offer.title||item.name,description:offer.description||item.description,offerBadge:offer.badge},index,localized,'offer-card');
- }).join('');
+  return {offer,item,index};
+ }).sort((a,b)=>(a.item.priceRange?.[0]??a.item.price)-(b.item.priceRange?.[0]??b.item.price)||a.item.name.localeCompare(b.item.name));
+ const cards=sortedOffers.map(({offer,item,index})=>card({...item,name:offer.title||item.name,description:offer.description||item.description,offerBadge:offer.badge},index,localized,'offer-card')).join('');
  const categories=menu.categoryOrder.filter(category=>activeOffers.some(offer=>catalogueItems.some(item=>item.slug===offer.id&&item.category===category)));
  const filters='<nav class="menu-filters" aria-label="Offer categories"><button class="filter-pill" type="button" disabled>All <span>('+activeOffers.length+')</span></button>'+categories.map(category=>'<button class="filter-pill" type="button" disabled>'+esc(category)+' <span>('+activeOffers.filter(offer=>catalogueItems.some(item=>item.slug===offer.id&&item.category===category)).length+')</span></button>').join('')+'</nav>';
  const search='<form class="menu-search" role="search" onsubmit="return false"><label for="static-offers-search">Search offers</label><div class="menu-search-control"><span aria-hidden="true">⌕</span><input id="static-offers-search" type="search" disabled placeholder="Search buckets and favourites…"/></div></form>';
