@@ -82,7 +82,7 @@ export default function Story(){
    </div>
    <div className="stack story-today-mark">
     <div className="story-today-logo"><KfcLogo/></div>
-    <Picture src={kfcMedia.ugandaInterior} alt="KFC Kampala Boulevard restaurant interior" width={900} height={650} className="story-parallax"/>
+    <Picture src={kfcMedia.ugandaInterior} alt="KFC Kampala Boulevard restaurant interior" width={900} height={650} className="story-parallax story-global-inheritance-image"/>
     <small className="story-photo-credit">KFC Kampala Boulevard interior.</small>
    </div>
   </section>
