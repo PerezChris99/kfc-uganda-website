@@ -1,0 +1,3 @@
+export default function ModifierGroup({id,label,options,value,onChange,required=false}){
+ return <fieldset className="modifier-group"><legend>{label}{required?' (required)':' (optional)'}</legend><div className="field"><label className="sr-only" htmlFor={id}>{label}</label><select id={id} value={value} onChange={event=>onChange(event.target.value)} required={required}>{options.map(option=><option value={option.value} key={option.value}>{option.label}</option>)}</select></div></fieldset>;
+}

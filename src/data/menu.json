@@ -1,0 +1,19 @@
+{
+ "source":"Public KFC Uganda menu listing at https://www.kfcuganda.ug/en/menu (snapshot crawled 4–5 months before this build).",
+ "priceStatus":"reference_only_confirm_before_launch",
+ "items":[
+  {"slug":"streetwise-2","name":"Streetwise 2","category":"Streetwise","price":17500,"description":"Two pieces of Original Recipe chicken.","photo":null,"tags":["Value"],"nutrition":null,"allergens":null},
+  {"slug":"streetwise-3","name":"Streetwise 3","category":"Streetwise","price":24500,"description":"Three pieces of Original Recipe chicken.","photo":null,"tags":["Value"],"nutrition":null,"allergens":null},
+  {"slug":"streetwise-5","name":"Streetwise 5","category":"Streetwise","price":40000,"description":"Five pieces of chicken with two regular chips.","photo":null,"tags":["Sharing"],"nutrition":null,"allergens":null},
+  {"slug":"streetwise-7","name":"Streetwise 7","category":"Streetwise","price":55500,"description":"Seven pieces of chicken, family chips and a 2L soda.","photo":null,"tags":["Sharing"],"nutrition":null,"allergens":null},
+  {"slug":"lunchbox-2pc","name":"Lunchbox — 2pc Original Recipe","category":"Box meals","price":26000,"description":"Two pieces of chicken, regular chips, coleslaw and a 330ml soda.","photo":"lunchbox","tags":["Meal"],"nutrition":null,"allergens":null},
+  {"slug":"colonel-burger","name":"Colonel Burger","category":"Burgers","price":20000,"description":"Original Recipe fillet, fresh lettuce, tomato and Colonel dressing in a burger bun.","photo":"burger","tags":["Classic"],"nutrition":null,"allergens":null},
+  {"slug":"zinger-burger","name":"Zinger Burger","category":"Burgers","price":20000,"description":"A spicy chicken burger favourite. Product-specific ingredients to confirm.","photo":null,"tags":["Spicy"],"nutrition":null,"allergens":null},
+  {"slug":"tower-burger","name":"Tower Burger","category":"Burgers","price":23000,"description":"Tower Burger. Exact build and availability to confirm.","photo":null,"tags":["Classic"],"nutrition":null,"allergens":null},
+  {"slug":"twelve-piece-bucket","name":"12 Piece Chicken Bucket","category":"Buckets","price":71000,"description":"Twelve pieces of chicken. Sides and customisation to confirm.","photo":null,"tags":["Sharing"],"nutrition":null,"allergens":null},
+  {"slug":"four-zinger-wings","name":"4 Zinger Wings","category":"Wings","price":10000,"description":"Four Zinger wings.","photo":null,"tags":["Spicy"],"nutrition":null,"allergens":null},
+  {"slug":"crispy-strips","name":"3 Crispy Strips","category":"Snacks and sides","price":15000,"description":"Three crispy chicken strips.","photo":null,"tags":["Snack"],"nutrition":null,"allergens":null},
+  {"slug":"krusher-oreo","name":"Oreo Krusher","category":"Drinks","price":12000,"description":"Oreo Krusher. Product photo and allergen details to confirm.","photo":null,"tags":["Drink"],"nutrition":null,"allergens":null},
+  {"slug":"soda-330ml","name":"Soda 330ml","category":"Drinks","price":3000,"description":"330ml soft drink. Brand/flavour subject to availability.","photo":null,"tags":["Drink"],"nutrition":null,"allergens":null}
+ ]
+}

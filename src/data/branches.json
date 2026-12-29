@@ -1,0 +1,21 @@
+{
+ "source":"Public KFC Uganda branch listing; exact addresses/hours require franchise confirmation.",
+ "sourceClaimedCount":13,
+ "entriesListed":14,
+ "branches":[
+  {"id":"pilkington","name":"KFC Pilkington Road","area":"Kampala City","address":"1 Pilkington Road, Kampala","addressStatus":"public_listing_partial","mapQuery":"KFC 1 Pilkington Road Kampala Uganda"},
+  {"id":"acacia","name":"KFC Acacia","area":"Acacia / Kololo","address":"Cooper Road, off John Babiha (Acacia) Avenue, Kampala","addressStatus":"public_listing_partial","mapQuery":"KFC Acacia Cooper Road Kampala Uganda"},
+  {"id":"kira","name":"KFC Kira Road","area":"Kira Road","address":"Kira Road, Kampala","addressStatus":"public_listing_partial","mapQuery":"KFC Kira Road Kampala Uganda"},
+  {"id":"kampala-7hqf","name":"KFC Kampala","area":"Kampala","address":"7HQF+MCW, Kampala","addressStatus":"public_listing_plus_code","mapQuery":"KFC 7HQF+MCW Kampala Uganda"},
+  {"id":"oasis","name":"KFC Oasis Mall","area":"Kampala City","address":"Oasis Mall, Kampala","addressStatus":"public_listing_partial","mapQuery":"KFC Oasis Mall Kampala Uganda"},
+  {"id":"rubaga","name":"KFC Rubaga Road","area":"Rubaga","address":"89A Rubaga Road, Kampala","addressStatus":"public_listing_partial","mapQuery":"KFC 89A Rubaga Road Kampala Uganda"},
+  {"id":"kabalagala","name":"KFC Shell Kabalagala","area":"Kabalagala","address":"Shell Kabalagala, Kampala","addressStatus":"public_listing_partial","mapQuery":"KFC Shell Kabalagala Kampala Uganda"},
+  {"id":"wandegeya","name":"KFC Wandegeya","area":"Wandegeya","address":"Wandegeya, Kampala","addressStatus":"area_only","mapQuery":"KFC Wandegeya Kampala Uganda"},
+  {"id":"banda","name":"KFC Banda","area":"Banda","address":"Banda, Kampala","addressStatus":"area_only","mapQuery":"KFC Banda Kampala Uganda"},
+  {"id":"ntinda","name":"KFC Ntinda","area":"Ntinda","address":"Ntinda, Kampala","addressStatus":"area_only","mapQuery":"KFC Ntinda Kampala Uganda"},
+  {"id":"boulevard","name":"KFC Kampala Boulevard","area":"Kampala City","address":"Kampala Boulevard, Kampala","addressStatus":"public_listing_partial","mapQuery":"KFC Kampala Boulevard Kampala Uganda"},
+  {"id":"entebbe","name":"KFC Victoria Mall","area":"Entebbe","address":"Victoria Mall, Berkeley Road, Entebbe","addressStatus":"public_listing_partial","mapQuery":"KFC Victoria Mall Berkeley Road Entebbe Uganda"},
+  {"id":"makindye","name":"KFC Makindye","area":"Makindye","address":"Makindye, Kampala","addressStatus":"area_only","mapQuery":"KFC Makindye Kampala Uganda"},
+  {"id":"bugolobi","name":"KFC Bugolobi","area":"Bugolobi","address":"Bugolobi, Kampala","addressStatus":"area_only","mapQuery":"KFC Bugolobi Kampala Uganda"}
+ ]
+}
