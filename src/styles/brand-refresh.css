@@ -301,7 +301,6 @@
 @keyframes hero-slide-in { from { opacity:0; } to { opacity:1; } }
 @keyframes hero-slide-out { from { opacity:1; } to { opacity:0; } }
 .hero-slideshow--static .hero-slideshow__slide--active img { animation:hero-drift 28s ease-in-out infinite alternate; }
-.hero-slideshow__control { z-index:4; }
 .hero::after { background:linear-gradient(180deg,rgba(0,0,0,.2),rgba(0,0,0,.6)); }
 .menu-grid--balanced { display:grid; grid-template-columns:repeat(4,minmax(0,260px)); justify-content:center; gap:14px; }
 .menu-card .product-image,.offer-photo,.item-hero-image { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; background:transparent; }
@@ -430,8 +429,6 @@
  @keyframes hero-ken-burns { from { transform:scale(1); } to { transform:scale(1.08); } }
  .hero-slideshow--static .hero-slideshow__slide--active { animation:none; }
  .hero-slideshow--static .hero-slideshow__slide--active img { animation:none; transform:none; }
- .hero-slideshow__control { z-index:3; pointer-events:auto; }
- .hero-video-control.hero-slideshow__control { right:clamp(16px,3vw,28px); bottom:clamp(16px,3vw,28px); }
 
  .catalogue-page.container { width:100%; max-width:none; margin-inline:0; padding-inline:clamp(16px,4vw,48px); }
  .catalogue-page.section { padding-block:24px 64px; }
