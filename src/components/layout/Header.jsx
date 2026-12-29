@@ -5,7 +5,7 @@ import {useLocaleStore} from '../../store/useLocaleStore.js';
 import KfcLogo from '../brand/KfcLogo.jsx';
 import ThemeControl from './ThemeControl.jsx';
 
-const links=[['menu','/menu'],['offers','/offers'],['locations','/locations'],['ourStory','/story'],['account','/account']];
+const links=[['home','/'],['menu','/menu'],['offers','/offers'],['locations','/locations'],['ourStory','/story'],['account','/account']];
 
 export default function Header(){
  const [open,setOpen]=useState(false);
@@ -27,7 +27,7 @@ export default function Header(){
 
  return <header className="site-header"><div className="container header-inner">
   <Link className="brand" to={locale==='lg'?'/lg':'/'} aria-label="KFC Uganda home" onClick={()=>setOpen(false)}><KfcLogo/><span className="brand-location">UGANDA</span></Link>
-  <nav id="main-navigation" className={`primary-nav ${open?'is-open':''}`} aria-label="Main navigation">{links.map(([key,to])=><NavLink key={to} to={locale==='lg'?'/lg'+to:to} onClick={()=>setOpen(false)}>{t(key)}</NavLink>)}</nav>
+  <nav id="main-navigation" className={`primary-nav ${open?'is-open':''}`} aria-label="Main navigation">{links.map(([key,to])=><NavLink key={to} to={locale==='lg'?'/lg'+to:to} onClick={()=>setOpen(false)}>{key==='home'?'Home':t(key)}</NavLink>)}</nav>
   <div className="header-actions">
    <div className="language-switcher" role="group" aria-label="Choose language">
     <button type="button" className={locale==='en'?'is-selected':''} aria-pressed={locale==='en'} onClick={()=>changeLocale('en')}>EN</button>

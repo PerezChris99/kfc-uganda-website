@@ -134,7 +134,7 @@ test('locations intro is centred above the map with no delivery/pickup panel',as
  await expect(page.getByRole('application',{name:/22 mapped KFC Uganda locations/i})).toBeVisible();
  await expect(page.getByText(/28 publicly identified branch records/i)).toBeVisible();
  await expect(page.getByText('Pin pending').first()).toBeVisible();
- await expect(page.getByRole('button',{name:/Use precise device location/i})).toBeVisible();
+ await expect(page.getByRole('button',{name:/Use my location/i})).toBeVisible();
 });
 
 
@@ -308,3 +308,44 @@ for(const viewport of [
   await context.close();
  });
 }
+
+test('locations map and branch directory sit side by side on desktop and stack on mobile',async({page})=>{
+ for(const width of [1440,1024,820,390]){
+  await page.setViewportSize({width,height:900});
+  await page.goto('/locations/');
+  await expect(page.locator('.locator-workspace')).toBeVisible();
+  const geometry=await page.evaluate(()=>{
+   const map=document.querySelector('.locator-map-column').getBoundingClientRect();
+   const directory=document.querySelector('.locator-directory').getBoundingClientRect();
+   return {map:{left:map.left,right:map.right,top:map.top,bottom:map.bottom},directory:{left:directory.left,right:directory.right,top:directory.top,bottom:directory.bottom},width:innerWidth,scrollWidth:document.documentElement.scrollWidth};
+  });
+  expect(geometry.scrollWidth).toBeLessThanOrEqual(width);
+  if(width>820){
+   expect(geometry.map.right).toBeLessThanOrEqual(geometry.directory.left+2);
+   expect(Math.abs(geometry.map.top-geometry.directory.top)).toBeLessThan(60);
+  }else{
+   expect(geometry.directory.top).toBeGreaterThan(geometry.map.bottom-80);
+  }
+ }
+});
+
+test('mobile locations keeps map above branches and selecting a branch highlights its pin',async({page})=>{
+ await page.setViewportSize({width:390,height:844});
+ await page.goto('/locations/');
+ const workspace=page.locator('.locator-workspace');
+ await expect(workspace).toBeVisible();
+ const map=workspace.locator('.locator-map-column');
+ const directory=workspace.locator('.locator-directory');
+ await expect(map).toBeVisible();
+ await expect(directory).toBeVisible();
+ const positions=await page.evaluate(()=>{
+  const map=document.querySelector('.locator-map-column').getBoundingClientRect();
+  const list=document.querySelector('.locator-directory').getBoundingClientRect();
+  return {mapBottom:map.bottom,listTop:list.top};
+ });
+ expect(positions.listTop).toBeGreaterThan(positions.mapBottom-20);
+ const branch=page.getByRole('article',{name:'KFC Kitetika'});
+ await branch.getByRole('button',{name:'Choose branch'}).click();
+ await expect(branch).toHaveAttribute('data-selected','true');
+ await expect(page.locator('.kfc-map-pin.is-selected')).toBeVisible();
+});
