@@ -1,0 +1,758 @@
+/*
+ * Crisp editorial surfaces and a space-first branch locator.
+ * Shared visual treatment: square edges, quiet borders, no ornamental glass,
+ * coloured outlines or heavy elevation on ordinary content surfaces.
+ */
+:root {
+  --radius-card: 2px;
+  --radius-media: 2px;
+  --radius-input: 2px;
+}
+
+:is(
+  .card,
+  .menu-card,
+  .offer-tile,
+  .branch-card,
+  .payment-option,
+  .nutrition-panel,
+  .product-customisation-note,
+  .reward-hero,
+  .reward-progress,
+  .reward-tier,
+  .reward-catalogue article,
+  .reward-inline-join,
+  .reward-join-panel,
+  .story-band,
+  .spice-scene,
+  .story-today,
+  .story-timeline article,
+  .legal-policy-card,
+  .rewards-panel,
+  .nearest-branch-card,
+  .branch-map-frame,
+  .map-error,
+  .notice,
+  .cart-sticky,
+  .mobile-more-sheet,
+  .mobile-more-links a,
+  .dialog
+) {
+  border-radius: 2px !important;
+  box-shadow: none !important;
+}
+
+:is(
+  .card,
+  .menu-card,
+  .offer-tile,
+  .branch-card,
+  .payment-option,
+  .nutrition-panel,
+  .product-customisation-note,
+  .reward-hero,
+  .reward-progress,
+  .reward-tier,
+  .reward-catalogue article,
+  .reward-inline-join,
+  .reward-join-panel,
+  .story-band,
+  .spice-scene,
+  .story-today,
+  .story-timeline article,
+  .legal-policy-card,
+  .rewards-panel,
+  .nearest-branch-card
+) {
+  border-color: var(--border-subtle);
+}
+
+:is(
+  .menu-card,
+  .offer-tile,
+  .reward-tier,
+  .branch-card
+):hover {
+  transform: none;
+  box-shadow: none;
+}
+
+:is(
+  .button,
+  .icon-button,
+  .menu-card-cta,
+  .product-view-link,
+  .offer-card-link,
+  .filter-pill,
+  .category-rail a,
+  .tag,
+  .source-tag,
+  .price-chip,
+  .pagination-pages a,
+  .pagination-pages span,
+  .pagination-step,
+  .field input,
+  .field select,
+  .field textarea,
+  .menu-search-control,
+  .branch-map-legend,
+  .language-switcher,
+  .language-switcher button,
+  .theme-toggle,
+  .mobile-dock,
+  .mobile-dock-link,
+  .mobile-more-close,
+  .chicken-top
+) {
+  border-radius: 2px !important;
+}
+
+.site-header,
+.mobile-dock,
+.mobile-more-sheet,
+.mobile-more-links a,
+.menu-toolbar {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+
+:is(.site-header, .mobile-dock, .mobile-more-sheet, .menu-toolbar) {
+  border-color: var(--border-subtle);
+}
+
+/* Remove scroll-linked and perpetual decoration that adds work while scrolling. */
+:is(
+  .scroll-reveal,
+  .story-parallax,
+  .story-scene-reveal,
+  .product-visual .product-image,
+  .offer-visual .offer-photo
+) {
+  animation: none !important;
+  opacity: 1;
+  transform: none;
+}
+
+:is(.menu-card, .offer-tile, .reward-tier, .story-timeline article) {
+  transition: none;
+}
+
+.kfc-snake-route,
+.kfc-map-pin.is-selected::before,
+.map-status-dot.is-loading {
+  animation: none !important;
+}
+
+/* Locations: compact two-column introduction, then a tall map and directory. */
+.locations-page {
+  display: grid;
+  align-content: start;
+  gap: clamp(14px, 1.8vh, 22px);
+  width: calc(100% - clamp(24px, 3vw, 64px));
+  max-width: none;
+  margin-inline: auto;
+  padding: 14px 0 24px !important;
+}
+
+.locations-page .locator-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(280px, .8fr);
+  align-items: end;
+  gap: clamp(20px, 4vw, 64px);
+  width: 100%;
+  margin: 0;
+  padding: 0 0 12px;
+  border: 0;
+  border-bottom: 1px solid var(--border-subtle);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.locations-page .locator-overview-copy,
+.locations-page .locator-overview-facts {
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+}
+
+.locations-page .locator-overview .story-year {
+  margin: 0;
+  font-family: var(--body-font);
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.locations-page .locator-overview h1 {
+  max-width: none;
+  margin: 0;
+  font-size: clamp(1.65rem, 3.2vw, 2.6rem);
+  line-height: 1;
+  letter-spacing: -.025em;
+}
+
+.locations-page .locator-overview-copy > p:last-child,
+.locations-page .locator-overview-facts p {
+  max-width: 66ch;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: clamp(.82rem, 1vw, .94rem);
+  line-height: 1.42;
+  text-align: left;
+}
+
+.locations-page .locator-overview-facts {
+  align-self: end;
+  gap: 5px;
+  padding-left: clamp(16px, 2vw, 28px);
+  border-left: 2px solid var(--action);
+}
+
+.locations-page .locator-overview-facts strong {
+  color: var(--text);
+  font-weight: 650;
+}
+
+.locations-page .locator-status {
+  margin: 0;
+  padding: 8px 10px;
+  border: 0;
+  border-left: 2px solid var(--action);
+  background: var(--surface-sunken);
+  color: var(--text);
+  font-size: .8rem;
+}
+
+.locations-page .locator-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(340px, .85fr);
+  align-items: stretch;
+  gap: clamp(20px, 2.3vw, 36px);
+  width: 100%;
+  min-width: 0;
+  min-height: clamp(700px, calc(100svh - 230px), 1100px);
+  margin: 0;
+}
+
+.locations-page .locator-map-column {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.locations-page .locator-map-column .branch-map-shell {
+  display: grid;
+  grid-template-rows: auto auto auto minmax(0, 1fr) auto auto;
+  align-content: start;
+  gap: 9px;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+
+.locations-page .locator-map-column .branch-map-toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.locations-page .locator-map-column .branch-map-search {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 8px;
+  min-width: 0;
+}
+
+.locations-page .locator-map-column .branch-map-search .field {
+  min-width: 0;
+}
+
+.locations-page .locator-map-column .branch-map-search input,
+.locations-page .locator-map-column .map-location-button {
+  min-height: 44px;
+  font-size: .88rem;
+}
+
+.locations-page .locator-map-column .branch-map-search .button,
+.locations-page .locator-map-column .map-location-button {
+  white-space: nowrap;
+}
+
+.locations-page .locator-map-column .branch-map-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 22px;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: .75rem;
+  line-height: 1.35;
+}
+
+.locations-page .locator-map-column .branch-map-frame {
+  position: relative;
+  width: 100%;
+  height: clamp(560px, calc(100svh - 420px), 900px);
+  min-height: 560px;
+  flex: 0 0 auto;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  border-radius: 0;
+  background: var(--surface-sunken);
+  box-shadow: none;
+}
+
+.locations-page .locator-map-column .branch-map-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  background: var(--surface-sunken);
+}
+
+.locations-page .locator-map-column .branch-map-legend {
+  bottom: 10px;
+  left: 10px;
+  gap: 8px;
+  padding: 7px 9px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 2px;
+  background: var(--surface-raised);
+  box-shadow: none;
+  color: var(--text);
+  font-size: .68rem;
+}
+
+.locations-page .locator-map-column .nearest-branch-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px 18px;
+  margin: 0;
+  padding: 12px 0;
+  border: 0;
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.locations-page .locator-map-column .nearest-branch-copy {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.locations-page .locator-map-column .nearest-branch-copy .eyebrow {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: .65rem;
+  letter-spacing: .12em;
+}
+
+.locations-page .locator-map-column .nearest-branch-copy h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  line-height: 1.12;
+}
+
+.locations-page .locator-map-column .nearest-branch-copy > p:not(.eyebrow) {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: .8rem;
+  line-height: 1.35;
+}
+
+.locations-page .locator-map-column .nearest-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 12px;
+  margin-top: 3px;
+  font-size: .78rem;
+}
+
+.locations-page .locator-map-column .nearest-metrics strong {
+  color: var(--text);
+  font-size: .83rem;
+}
+
+.locations-page .locator-map-column .nearest-branch-copy small {
+  color: var(--text-muted);
+  font-size: .72rem;
+}
+
+.locations-page .locator-map-column .nearest-branch-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: end;
+  gap: 6px;
+}
+
+.locations-page .locator-map-column .nearest-branch-actions .button {
+  min-height: 36px;
+  padding: 7px 10px;
+  border-radius: 2px;
+  font-size: .76rem;
+}
+
+.locations-page .locator-map-column .branch-map-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: .7rem;
+  line-height: 1.35;
+}
+
+.locations-page .locator-map-column .map-accuracy-note,
+.locations-page .locator-map-column .map-provider-note {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: .66rem;
+  line-height: 1.35;
+}
+
+.locations-page .locator-map-column .map-provider-note {
+  padding: 0;
+}
+
+.locations-page .locator-directory {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  gap: 12px;
+  min-width: 0;
+  min-height: 0;
+  max-height: none;
+  padding: 0 0 0 clamp(16px, 1.8vw, 28px);
+  overflow: hidden;
+  border: 0;
+  border-left: 1px solid var(--border-subtle);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.locations-page .locator-directory > .section-heading {
+  display: grid;
+  flex: 0 0 auto;
+  justify-items: start;
+  gap: 5px;
+  margin: 0;
+  padding: 0 0 10px;
+  border-bottom: 1px solid var(--border-subtle);
+  text-align: left;
+}
+
+.locations-page .locator-directory-heading {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+}
+
+.locations-page .locator-directory-heading .story-year {
+  margin: 0;
+  font-size: .65rem;
+  letter-spacing: .12em;
+}
+
+.locations-page .locator-directory-heading h2 {
+  margin: 0;
+  font-size: clamp(1.2rem, 2vw, 1.65rem);
+  line-height: 1.05;
+  text-align: left;
+}
+
+.locations-page .locator-directory-heading p:last-child {
+  max-width: 46ch;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: .78rem;
+  line-height: 1.4;
+  text-align: left;
+}
+
+.locations-page .locator-directory > .section-heading > .muted {
+  margin: 0;
+  font-size: .72rem;
+}
+
+.locations-page .locator-directory-tools {
+  display: grid;
+  flex: 0 0 auto;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+  width: 100%;
+  margin: 0;
+}
+
+.locations-page .locator-directory-tools .field {
+  min-width: 0;
+}
+
+.locations-page .locator-directory-tools .field label {
+  font-size: .76rem;
+}
+
+.locations-page .locator-directory-tools .field input {
+  min-height: 42px;
+  font-size: 16px;
+}
+
+.locations-page .locator-directory-tools > p {
+  margin: 0;
+  font-size: .7rem;
+}
+
+.locations-page .locator-branch-grid {
+  display: grid;
+  flex: 1 1 auto;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 0;
+  min-height: 0;
+  padding: 0 8px 0 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+
+.locations-page .locator-directory .branch-card {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  padding: 10px 0;
+  border: 0;
+  border-bottom: 1px solid var(--border-subtle);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.locations-page .locator-directory .branch-card[data-selected="true"] {
+  padding-left: 10px;
+  border: 0;
+  border-left: 3px solid var(--action);
+  border-bottom: 1px solid var(--border-subtle);
+  border-radius: 0;
+  background: var(--surface-sunken);
+  box-shadow: none;
+}
+
+.locations-page .locator-directory .branch-card .cluster {
+  gap: 5px 10px;
+}
+
+.locations-page .locator-directory .branch-card .tag {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: .65rem;
+  font-weight: 600;
+  letter-spacing: .04em;
+}
+
+.locations-page .locator-directory .branch-card h3 {
+  margin: 0;
+  font-size: .98rem;
+  line-height: 1.1;
+}
+
+.locations-page .locator-directory .branch-card p,
+.locations-page .locator-directory .branch-card small {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: .74rem;
+  line-height: 1.35;
+}
+
+.locations-page .locator-directory .branch-card .button {
+  min-height: 32px;
+  padding: 6px 9px;
+  border-radius: 2px;
+  font-size: .72rem;
+}
+
+.locations-page .locator-directory .branch-card a:not(.button) {
+  color: var(--text);
+  font-size: .72rem;
+}
+
+.locations-page .locator-directory .branch-card .cluster:last-child {
+  gap: 5px 12px;
+  align-items: center;
+}
+
+.locations-page .locator-directory .branch-card .cluster:last-child > a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.locations-page .locator-directory .notice {
+  margin: 0;
+  border: 0;
+  border-top: 1px solid var(--border-subtle);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: .78rem;
+}
+
+@media (max-width: 980px) {
+  .locations-page {
+    width: calc(100% - 28px);
+  }
+
+  .locations-page .locator-overview {
+    grid-template-columns: minmax(0, 1fr) minmax(0, .9fr);
+    gap: 18px;
+  }
+
+  .locations-page .locator-workspace {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    gap: 24px;
+  }
+
+  .locations-page .locator-map-column {
+    min-height: 0;
+  }
+
+  .locations-page .locator-map-column .branch-map-frame {
+    height: clamp(560px, 68svh, 760px);
+    min-height: 560px;
+  }
+
+  .locations-page .locator-directory {
+    min-height: 0;
+    padding: 16px 0 0;
+    overflow: visible;
+    border-top: 1px solid var(--border-subtle);
+    border-left: 0;
+  }
+
+  .locations-page .locator-branch-grid {
+    flex: 0 1 auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    overflow: visible;
+  }
+
+  .locations-page .locator-directory .branch-card {
+    padding: 12px 10px 12px 0;
+  }
+
+  .locations-page .locator-directory .branch-card[data-selected="true"] {
+    padding-left: 10px;
+  }
+}
+
+@media (max-width: 620px) {
+  .locations-page {
+    width: calc(100% - 24px);
+    gap: 14px;
+    padding-top: 10px !important;
+    padding-bottom: 20px !important;
+  }
+
+  .locations-page .locator-overview {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    padding-bottom: 10px;
+  }
+
+  .locations-page .locator-overview h1 {
+    font-size: clamp(1.65rem, 7vw, 2.2rem);
+  }
+
+  .locations-page .locator-overview-copy > p:last-child,
+  .locations-page .locator-overview-facts p {
+    font-size: .8rem;
+  }
+
+  .locations-page .locator-overview-facts {
+    padding-left: 10px;
+  }
+
+  .locations-page .locator-map-column .branch-map-toolbar {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .locations-page .locator-map-column .branch-map-search {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .locations-page .locator-map-column .branch-map-search .button,
+  .locations-page .locator-map-column .map-location-button {
+    width: 100%;
+  }
+
+  .locations-page .locator-map-column .branch-map-frame {
+    height: 560px;
+    min-height: 560px;
+  }
+
+  .locations-page .locator-map-column .nearest-branch-card {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .locations-page .locator-map-column .nearest-branch-actions {
+    justify-content: start;
+  }
+
+  .locations-page .locator-map-column .branch-map-footer {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .locations-page .locator-directory > .section-heading {
+    justify-items: start;
+    text-align: left;
+  }
+
+  .locations-page .locator-branch-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-slideshow__slide--active,
+  .hero-slideshow__slide--previous {
+    animation: none !important;
+  }
+
+  .hero-slideshow--static .hero-slideshow__slide--active img,
+  .menu-card .product-image,
+  .offer-photo {
+    animation: none !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
