@@ -1,8 +1,16 @@
 import {Link} from 'react-router-dom';
 import offers from '../../data/offers.json';
 import menuData from '../../data/menu.json';
-import {kfcMedia} from '../../assets/mediaManifest.js';
 import {formatUGX} from '../../store/useCartStore.js';
-import Picture from '../media/Picture.jsx';
-const images={hero:kfcMedia.hero,lunchbox:kfcMedia.lunchbox,burger:kfcMedia.burger,bucket:kfcMedia.bucket,redBurgerCombo:kfcMedia.redBurgerCombo,loadedBurger:kfcMedia.loadedBurger};
-export default function OfferCarousel(){return <section className="section container" aria-labelledby="favourites-heading"><div className="section-heading"><div><p className="eyebrow">The good stuff</p><h2 id="favourites-heading">What are you craving?</h2><p>Start with a favourite. Make it your own.</p></div><Link to="/menu">Browse the menu →</Link></div><div className="grid-auto">{offers.map(item=>{const product=menuData.items.find(entry=>entry.slug===item.id);const image=images[item.imageKey];return <article className="card offer-tile" key={item.id}>{image?<div className="offer-visual"><Picture src={image} alt={`KFC ${item.title} menu reference photography`} width={900} height={650} className="offer-photo"/><span className="offer-visual-badge">{item.badge}</span></div>:<div className="offer-visual offer-visual--pending"><div className="product-photo-pending"><span className="product-photo-title">{item.title}</span><span className="product-photo-caption">Approved product photography to be supplied</span></div><span className="offer-visual-badge">{item.badge}</span></div>}<div className="card-body"><h3>{item.title}</h3><p>{item.description}</p><p className="price">{formatUGX(item.price)}</p><small className="muted">Reference price · confirm current availability</small><Link className="offer-card-link" to={product?`/menu/${product.slug}`:'/menu'}>{product?'Explore this meal':'Discover the menu'} <span aria-hidden="true">↗</span></Link></div></article>;})}</div></section>;}
+
+export default function OfferCarousel(){
+ return <section className="section container" aria-labelledby="favourites-heading">
+  <div className="section-heading"><div><p className="eyebrow">Menu references</p><h2 id="favourites-heading">A few KFC favourites.</h2><p>Browse these meal references and check the exact menu with your branch.</p></div><Link to="/offers">More meal ideas →</Link></div>
+  <ol className="home-favourite-list">
+   {offers.map(item=>{
+    const product=menuData.items.find(entry=>entry.slug===item.id);
+    return <li key={item.id}><span className="home-favourite-name">{item.title}</span><span className="home-favourite-price">{formatUGX(item.price)}</span><Link to={product?`/menu/${product.slug}`:'/menu'}>View meal <span aria-hidden="true">↗</span></Link></li>;
+   })}
+  </ol>
+ </section>;
+}

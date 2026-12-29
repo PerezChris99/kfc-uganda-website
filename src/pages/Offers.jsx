@@ -7,23 +7,21 @@ import {formatUGX} from '../store/useCartStore.js';
 import Picture from '../components/media/Picture.jsx';
 
 const images={
- hero:kfcMedia.hero,
- lunchbox:kfcMedia.lunchbox,
- burger:kfcMedia.burger,
- bucket:kfcMedia.bucket,
- redBurgerCombo:kfcMedia.redBurgerCombo,
- loadedBurger:kfcMedia.loadedBurger
+ offerBurger:{src:kfcMedia.offerBurger,avif:kfcMedia.offerBurgerAvifSrcSet,webp:kfcMedia.offerBurgerWebpSrcSet},
+ offerBucket:{src:kfcMedia.offerBucket,avif:kfcMedia.offerBucketAvifSrcSet,webp:kfcMedia.offerBucketWebpSrcSet},
+ offerZinger:{src:kfcMedia.offerZinger,avif:kfcMedia.offerZingerAvifSrcSet,webp:kfcMedia.offerZingerWebpSrcSet}
 };
 
 export default function Offers(){
- return <PageShell eyebrow="Good things to share" title="Favourites worth gathering for." intro="Find a meal for the moment. Featured prices and promotions are reference examples, not a live offer feed.">
-  <div className="notice mb-3">These are menu-reference highlights, not guaranteed live promotions. Price, participation and product availability must be confirmed by KFC Uganda.</div>
-  <div className="grid-auto">{offers.map(offer=>{
+ return <PageShell eyebrow="Menu inspiration" title="Favourites worth gathering for." intro="A short list of KFC favourites with public price references. These are not live promotions or branch quotations.">
+  <div className="notice mb-3"><strong>Menu reference, not an offer feed.</strong> No time-limited discounts are advertised here. Confirm current prices, product contents and availability with the selected KFC branch.</div>
+  <div className="grid-auto offers-grid">{offers.map(offer=>{
    const product=menuData.items.find(item=>item.slug===offer.id);
    const image=images[offer.imageKey];
+   if(!image)return null;
    return <article className="card offer-tile" key={offer.id}>
-    {image?<div className="offer-visual"><Picture src={image} alt={`KFC ${offer.title} reference meal photography`} width={900} height={650} className="offer-photo"/><span className="offer-visual-badge">{offer.badge}</span></div>:<div className="photo-pending-visual product-photo-pending"><span className="product-photo-title">{offer.title}</span><span className="product-photo-caption">Approved meal photography to be supplied</span></div>}
-    <div className="card-body"><h2>{offer.title}</h2><p>{offer.description}</p><p className="price">{formatUGX(offer.price)}</p><small className="muted">{offer.sourceNote}</small><Link className="offer-card-link" to={product?`/menu/${product.slug}`:'/menu'}>{product?'Explore this meal':'Explore the menu'} <span aria-hidden="true">↗</span></Link></div>
+    <div className="offer-visual"><Picture src={image.src} alt={`KFC ${offer.title} menu reference photography`} width={900} height={900} className="offer-photo" avifSrcSet={image.avif} webpSrcSet={image.webp} sizes="(max-width: 760px) 100vw, (max-width: 1200px) 50vw, 33vw"/></div>
+    <div className="card-body"><span className="offer-visual-badge">{offer.badge}</span><h2>{offer.title}</h2><p>{offer.description}</p><p className="price">{formatUGX(offer.price)}</p><small className="muted">{offer.sourceNote}</small><Link className="offer-card-link" to={product?`/menu/${product.slug}`:'/menu'}>View menu item <span aria-hidden="true">↗</span></Link></div>
    </article>;
   })}</div>
  </PageShell>;

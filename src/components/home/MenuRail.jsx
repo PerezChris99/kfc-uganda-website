@@ -1,3 +1,3 @@
 import {Link} from 'react-router-dom';
-const categories=['Buckets','Streetwise','Burgers','Box meals','Wings','Snacks and sides','Drinks'];
+const categories=['Buckets','Streetwise','Chicken Pieces','Box Meals','Burgers','Wings','Snacks','Drinks'];
 export default function MenuRail(){return <section className="section container" aria-labelledby="category-heading"><div className="section-heading"><div><p className="eyebrow">Find your favourite</p><h2 id="category-heading">Follow your appetite.</h2></div><Link to="/menu">Browse the menu →</Link></div><nav className="category-rail" aria-label="Menu categories">{categories.map(category=><Link key={category} to="/menu" state={{category}}>{category}</Link>)}</nav></section>;}

@@ -1,5 +1,7 @@
 import {useEffect,useRef,useState} from 'react';
 import {Link,NavLink,useLocation} from 'react-router-dom';
+import {useLocaleStore} from '../../store/useLocaleStore.js';
+import ThemeControl from './ThemeControl.jsx';
 
 function Icon({name}){
  const common={viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:'1.8',strokeLinecap:'round',strokeLinejoin:'round','aria-hidden':true};
@@ -11,7 +13,7 @@ function Icon({name}){
 }
 
 const secondaryLinks=[
- {to:'/account',title:'Rewards & account',description:'Your account and future rewards'},
+ {to:'/account',title:'Account',description:'Your account and future rewards'},
  {to:'/story',title:'Our story',description:'The Colonel’s kitchen and the KFC story'},
  {to:'/legal',title:'Legal & policies',description:'All customer policies and notices'}
 ];
@@ -20,8 +22,12 @@ export default function MobileNav(){
  const [moreOpen,setMoreOpen]=useState(false);
  const dialogRef=useRef(null);
  const location=useLocation();
+ const locale=useLocaleStore(state=>state.locale);
+ const prefix=locale==='lg'?'/lg':'';
+ const localized=to=>prefix+to;
  const moreRoutes=['/account','/story','/legal','/privacy','/terms','/cookies','/delivery','/refunds','/allergens','/accessibility','/legal-notice'];
- const moreActive=moreRoutes.some(path=>location.pathname===path||location.pathname.startsWith(path+'/'));
+ const currentPath=location.pathname.startsWith('/lg/')?location.pathname.slice(3):location.pathname==='/lg'?'/':location.pathname;
+ const moreActive=moreRoutes.some(path=>currentPath===path||currentPath.startsWith(path+'/'));
 
  useEffect(()=>{setMoreOpen(false);},[location.pathname]);
  useEffect(()=>{
@@ -36,18 +42,19 @@ export default function MobileNav(){
  const close=()=>setMoreOpen(false);
  return <>
   <nav className="mobile-dock" aria-label="Primary mobile navigation">
-   <NavLink to="/" end className={({isActive})=>`mobile-dock-link${isActive?' is-active':''}`}><Icon name="home"/><span>Home</span></NavLink>
-   <NavLink to="/menu" className={({isActive})=>`mobile-dock-link${isActive?' is-active':''}`}><Icon name="menu"/><span>Menu</span></NavLink>
-   <NavLink to="/offers" className={({isActive})=>`mobile-dock-link${isActive?' is-active':''}`}><Icon name="offers"/><span>Offers</span></NavLink>
-   <NavLink to="/locations" className={({isActive})=>`mobile-dock-link${isActive?' is-active':''}`}><Icon name="find"/><span>Find us</span></NavLink>
+   <NavLink to={localized("/")} end className={({isActive})=>`mobile-dock-link${isActive?' is-active':''}`}><Icon name="home"/><span>Home</span></NavLink>
+   <NavLink to={localized("/menu")} className={({isActive})=>`mobile-dock-link${isActive?' is-active':''}`}><Icon name="menu"/><span>Menu</span></NavLink>
+   <NavLink to={localized("/offers")} className={({isActive})=>`mobile-dock-link${isActive?' is-active':''}`}><Icon name="offers"/><span>Offers</span></NavLink>
+   <NavLink to={localized("/locations")} className={({isActive})=>`mobile-dock-link${isActive?' is-active':''}`}><Icon name="find"/><span>Find us</span></NavLink>
    <button type="button" className={`mobile-dock-link${moreActive?' is-active':''}`} aria-expanded={moreOpen} aria-controls="mobile-more-sheet" onClick={()=>setMoreOpen(true)}><Icon name="more"/><span>More</span></button>
   </nav>
   <dialog ref={dialogRef} id="mobile-more-sheet" className="mobile-more-sheet" aria-labelledby="mobile-more-title" onClose={()=>setMoreOpen(false)}>
    <div className="mobile-sheet-handle" aria-hidden="true"/>
    <div className="mobile-sheet-heading"><div><p className="eyebrow">Explore KFC Uganda</p><h2 id="mobile-more-title">More to discover.</h2></div><button type="button" className="mobile-more-close" onClick={close} aria-label="Close menu">×</button></div>
    <nav className="mobile-more-links" aria-label="More pages">
-    {secondaryLinks.map(link=><Link key={link.to} to={link.to} onClick={close}><span className="mobile-more-link-copy"><strong>{link.title}</strong><small>{link.description}</small></span><span className="mobile-more-arrow" aria-hidden="true">↗</span></Link>)}
+    {secondaryLinks.map(link=><Link key={link.to} to={localized(link.to)} onClick={close}><span className="mobile-more-link-copy"><strong>{link.title}</strong><small>{link.description}</small></span><span className="mobile-more-arrow" aria-hidden="true">↗</span></Link>)}
    </nav>
+   <div className="mobile-sheet-controls"><span>Appearance</span><ThemeControl/></div>
    <div className="mobile-sheet-footer"><span>Finger Lickin’ Good.</span><span>Made for sharing.</span></div>
   </dialog>
  </>;

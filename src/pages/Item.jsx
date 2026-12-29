@@ -25,7 +25,7 @@ export default function Item(){
  const branchId=useBranchStore(state=>state.selectedBranchId);
  const navigate=useNavigate();
  const [notice,setNotice]=useState('');
- if(!item)return <PageShell eyebrow="Menu" title="That item isn't here." intro="Return to the menu to find something good."><Link className="button" to="/menu">Back to menu</Link></PageShell>;
+ if(!item||!item.photo||!media[item.photo])return <PageShell eyebrow="Menu" title="That item isn't in the photo-verified selection." intro="This item is not shown until a matching product image and current menu record are confirmed."><Link className="button" to="/menu">Back to menu</Link></PageShell>;
 
  const add=()=>{
   if(!branchId){
@@ -41,9 +41,7 @@ export default function Item(){
   <PageShell eyebrow={item.category} title={item.name} intro={item.description}>
    <div className="item-detail-grid">
     <div>
-     {photo
-      ?<Picture src={photo} alt={'KFC '+item.name+' menu reference photography'} width={960} height={720} className="item-hero-image"/>
-      :<div className="photo-pending photo-pending--large"><span>{item.name}</span><small>Official product photography to be supplied</small></div>}
+     <Picture src={photo} alt={'KFC '+item.name+' menu reference photography'} width={960} height={720} className="item-hero-image"/>
     </div>
     <div className="stack item-purchase-panel">
      <p className="eyebrow">A KFC favourite</p>

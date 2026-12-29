@@ -1,8 +1,32 @@
 const heroAsset='https://cdn.sanity.io/images/kbqq3e0r/production/fa82876873634b99e8e2818e316429203ea35afa-8192x5464.jpg';
+const heroSauce='https://cdn.sanity.io/images/kbqq3e0r/production/c66bfc97bec9a09704d7892c64c0ef680512674f-7130x7130.jpg';
+const heroChicken='https://cdn.sanity.io/images/kbqq3e0r/production/530dfbab5f4bf7b33d736054088ff597f66794aa-3959x3959.jpg';
+const heroCar='https://cdn.sanity.io/images/kbqq3e0r/production/ce2d837384cb0d88b5d5bdbb5512081f53b9d62c-8192x4608.jpg';
+const offerBurger='https://cdn.sanity.io/images/kbqq3e0r/production/1ff39063ca3bd1e3cf72f0aba8c5c3848b9bd7c3-7579x7579.jpg';
+const offerBucket='https://cdn.sanity.io/images/kbqq3e0r/production/4c3e6cc79f56d8e8b5754d073a90c94f63ae7766-5775x5775.jpg';
+const offerZinger='https://cdn.sanity.io/images/kbqq3e0r/production/20e60722e05ac58dd420be9c8229cf306a54adf8-10594x6962.jpg';
+
+const srcSet=(asset,format)=>[640,960,1440,1920].map(width=>`${asset}?fm=${format}&w=${width}&q=76 ${width}w`).join(', ');
+
 export const kfcMedia={
  hero:heroAsset+'?auto=format&fit=max&w=1920&q=76',
- heroAvifSrcSet:heroAsset+'?fm=avif&w=960&q=72 960w, '+heroAsset+'?fm=avif&w=1440&q=74 1440w, '+heroAsset+'?fm=avif&w=1920&q=76 1920w',
- heroWebpSrcSet:heroAsset+'?fm=webp&w=960&q=72 960w, '+heroAsset+'?fm=webp&w=1440&q=74 1440w, '+heroAsset+'?fm=webp&w=1920&q=76 1920w',
+ heroAvifSrcSet:srcSet(heroAsset,'avif'),
+ heroWebpSrcSet:srcSet(heroAsset,'webp'),
+ heroSlides:[
+  {src:heroAsset+'?auto=format&w=1920&q=76',avifSrcSet:srcSet(heroAsset,'avif'),webpSrcSet:srcSet(heroAsset,'webp'),alt:'KFC Original Recipe chicken enjoyed in a close-up dining moment'},
+  {src:heroSauce+'?auto=format&w=1600&q=76',avifSrcSet:srcSet(heroSauce,'avif'),webpSrcSet:srcSet(heroSauce,'webp'),alt:'KFC crispy chicken dipped in sauce'},
+  {src:heroChicken+'?auto=format&w=1600&q=76',avifSrcSet:srcSet(heroChicken,'avif'),webpSrcSet:srcSet(heroChicken,'webp'),alt:'Close-up of freshly pulled crispy KFC chicken'},
+  {src:heroCar+'?auto=format&w=1920&q=76',avifSrcSet:srcSet(heroCar,'avif'),webpSrcSet:srcSet(heroCar,'webp'),alt:'Friends sharing KFC chicken during a night drive'}
+ ],
+ offerBurger:offerBurger+'?auto=format&fit=crop&w=1200&q=78',
+ offerBucket:offerBucket+'?auto=format&fit=crop&w=1200&q=78',
+ offerZinger:offerZinger+'?auto=format&fit=crop&w=1200&q=78',
+ offerBurgerAvifSrcSet:srcSet(offerBurger,'avif'),
+ offerBurgerWebpSrcSet:srcSet(offerBurger,'webp'),
+ offerBucketAvifSrcSet:srcSet(offerBucket,'avif'),
+ offerBucketWebpSrcSet:srcSet(offerBucket,'webp'),
+ offerZingerAvifSrcSet:srcSet(offerZinger,'avif'),
+ offerZingerWebpSrcSet:srcSet(offerZinger,'webp'),
  colonelArchival:'https://cdn.sanity.io/images/kbqq3e0r/production/3571ee13f4df9ff5c50bbb8a00cc174a40f20a4b-938x694.jpg?q=84&w=1400',
  sandersRestaurant:'https://cdn.sanity.io/images/kbqq3e0r/production/288825725f543825748b1ac937d31420e2337017-938x694.jpg?q=84&w=1400',
  legacyLogo:'https://www.yum.com/wps/wcm/connect/yumbrands/a50575a4-e359-4615-8b26-439860367e6c/KFC%2B1978%2Blogo_720x400.png?CACHEID=ROOTWORKSPACE.Z18_4OK424423PQ520667RKLCR3157-a50575a4-e359-4615-8b26-439860367e6c-pXMEki6&MOD=AJPERES',

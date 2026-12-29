@@ -59,7 +59,7 @@ const pages={
  ]},
  'legal-notice':{title:'Legal & brand notice',intro:'Ownership and permitted use of brand material in this website concept.',sections:[
   ['KFC trademarks','KFC, the Colonel’s likeness, logos, product names and other brand identifiers are owned by their respective rights holders. This demonstration does not grant a licence to use them.'],
-  ['Photography and content','Product photographs and promotional material remain the property of their respective owners. Public accessibility of an image URL does not establish permission for commercial reuse. Obtain written approval and approved brand assets before external publication.'],
+  ['Photography and content','Product photographs, restaurant photography, video and promotional materials remain the property of their respective rights holders. Public accessibility of an image URL does not grant commercial reuse rights. The KFC Global media library describes a limited licence for approved KFC brand purposes; third-party partner use must follow the applicable licence and brand guidelines. KFC Uganda/Tictuk and TortoisePath image references require separate rights confirmation. Obtain written approval for every asset before commercial publication.'],
   ['Website concept','The interface and sample copy are presentation material only. They must not be represented as an official KFC Uganda digital property or ordering service without written authorisation.'],
   ['Third-party map data','The locator uses OpenStreetMap data and services in the pitch implementation. OpenStreetMap attribution and the applicable ODbL terms must remain visible. Public demonstration tile and routing endpoints are not a production service-level commitment.']
  ]}

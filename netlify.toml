@@ -7,7 +7,7 @@
 
 [context.production.environment]
   VITE_SITE_URL = "https://kfc-uganda-web.netlify.app"
-  VITE_SITE_INDEXABLE = "false"
+  VITE_SITE_INDEXABLE = "true"
 
 [context.deploy-preview.environment]
   VITE_SITE_URL = "https://kfc-uganda-web.netlify.app"
@@ -16,6 +16,18 @@
 [context.branch-deploy.environment]
   VITE_SITE_URL = "https://kfc-uganda-web.netlify.app"
   VITE_SITE_INDEXABLE = "false"
+
+[[redirects]]
+  from = "/rewards"
+  to = "/account"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/lg/rewards"
+  to = "/lg/account"
+  status = 301
+  force = true
 
 [[redirects]]
   from = "/*"

@@ -1,30 +1,38 @@
-# Architecture decisions
+# Architecture and product decisions
 
-| Decision | Reason | Status |
+| Decision | Rationale | Current status |
 |---|---|---|
-| Use PerezChris99/kfc-uganda-website | Spec named kfc-uganda-web, but no matching repo was accessible. | Recorded |
-| Work only on perez | Specification requires main remain untouched until acceptance. | Followed |
-| React 18 + JSX + Vite + React Router 6 | Required stack. | Implemented |
-| Hand-written CSS, custom properties and layers | No Tailwind, UI kit or CSS-in-JS. | Implemented |
-| Zustand for cart, branch and locale | Small explicit state stores. | Implemented |
-| i18next English/Luganda scaffold | Locale coverage is still partial. | Partial |
-| Barlow Condensed + Source Sans 3 | Licensed Kentucky Fried Serif/Sans files were not supplied; use a condensed display and neutral non-Inter body face. | Temporary pairing |
-| Poster-first optional hero video | No approved MP4 footage supplied. The component waits for idle time, checks Save-Data/network/device memory, pauses off-screen and respects reduced motion. | Implemented; MP4 source pending approval |
-| Official KFC portrait/wordmark and archival assets | Exact KFC Global and Yum! assets are used for the lockup and historical logo; Ugandan restaurant references carry credit and pending permission notes. | Implemented; written franchise/media permissions pending |
-| Official KFC Uganda store locator is the branch source of truth | It currently lists 19 locations and provides addresses/phones; the prior third-party directory was stale and internally inconsistent. | Implemented |
-| Plus Codes and mapped POIs used for approximate branch coordinates | KFC's public locator does not publish GPS pins for every location. Pins carry a quality/source field and visible warning. | Partial; franchise to confirm exact GPS |
-| Leaflet + OpenStreetMap standard raster tiles | Open source geographic data and interactive pan/zoom, with visible attribution. | Pitch preview |
-| OSRM table selects the branch by estimated driving time; OSRM route draws geometry | Better practical nearest-store selection than straight-line distance where the service responds. | Pitch preview only |
-| Public Nominatim search runs only after a user submits a search | Avoid continuous autocomplete and unnecessary geocoding calls. | Implemented |
-| Public OSM tile/OSRM endpoints are not production services | OSM tiles are best-effort; OSRM demo is limited to reasonable non-commercial use. | Production provider/self-host required |
-| Do not display live delivery fee, minimum order or ETA | No approved delivery/order quote API exists. | Demo |
-| Mock API only | No KFC ordering/payment/account API contract or credentials. | Demo |
-| No CI workflows | Explicitly prohibited by brief. | Followed |
-| Netlify + Git continuous deployment | User switched hosting from Cloudflare to Netlify to avoid custom Cloudflare deployment-token setup; Netlify project `kfc-uganda-web` was created in the connected account. | Project created; GitHub repository connection and first deploy pending |
-| Netlify build and SPA routing | Netlify builds from `main`, publishes `dist`, and rewrites client-side routes to `/index.html`; `perez` is reserved for branch previews. | `netlify.toml` committed; dashboard Git connection and branch deploy setting pending |
-| Dark KFC brand system | Use KFC red `#E4002B`, off-black `#0A0A0A`, charcoal `#111111`, off-white `#FAFAFA`; restrict glass to navigation and the rewards membership-card concept. | Implemented on `perez`; visual QA pending |
-| Scroll motion and chicken back-to-top | Prefer CSS scroll-driven animation and IntersectionObserver; avoid scroll listeners and WebGL. | Implemented; browser QA pending |
-| Responsive catalogue imagery | Hero poster supports AVIF/WebP srcsets and high priority; remaining catalogue photos still need approved optimized variants. | Partial |
-| Vite 8 + Rolldown | Current Vite toolchain; the previous Rollup manualChunks configuration was removed to avoid deprecated Vite 8 options. | Cloudflare build log confirms Vite production build; Netlify build still pending |
-| Hosting migration | Cloudflare deployment was abandoned after a successful build but blocked Pages API authentication; Netlify is now the selected host. | In progress; no live Netlify deploy verified |
-| No release tag / production claim until audits pass | Browser tests, mobile/desktop visual checks, Lighthouse, axe and franchise data validation still need evidence. | Gate held
+| Work in `PerezChris99/kfc-uganda-website` | This is the accessible repository connected to the Netlify project. | Confirmed |
+| Isolate changes on `perez` | Production `main` must remain stable until the user approves the release. | Followed; PR #10 open |
+| React 18 + JSX + Vite + React Router 6 | Existing project stack and SPA route model. | Implemented |
+| Hand-written CSS and semantic design tokens | Avoid framework bloat and keep design decisions auditable. | Implemented; theme and legacy token cleanup still need QA |
+| Barlow Condensed + Source Sans 3 | Licensed Kentucky Fried Serif/Sans font files were not supplied; avoid generic Inter-only typography. | Temporary pairing |
+| Current official KFC primary logo + separate wordmark from KFC Global Brand Assets | Keep the Colonel portrait, red stripes and wordmark as supplied; do not redraw. | Referenced from official media assets; reversed wordmark treatment uses CSS; written brand approval still required |
+| Legacy 1978 KFC logo only in the historical story chapter | Distinguish heritage chapter from the current brand mark. | Implemented |
+| System / Light / Dark appearance control | Explicit user override must win over OS preference and survive reload/cross-tab. | Implemented in PR #10; visual/contrast QA outstanding |
+| Pre-paint theme restoration | Avoid a visible default-theme flash after reload. | Implemented in `index.html`; browser QA outstanding |
+| One site taxonomy: Buckets, Streetwise, Chicken Pieces, Box Meals, Burgers, Wings, Snacks, Drinks | Keep home and menu category navigation consistent. | Implemented |
+| Hide products without matching imagery from the menu grid | Never show placeholder art, a wrong food photo or duplicated food imagery. | Implemented; only 4 of 23 records currently have matching photo keys |
+| Keep one product record per SKU/meal | Standalone Colonel Burger (USh20,000) and Colonel Burger Meal (USh27,000) are distinct; Chicken Lunch Box (USh37,000) and Lunchbox 2pc (USh26,000) are distinct. | Implemented |
+| Unknown public prices are null, not guessed | Preserve only the user-supplied price references until POS confirmation. | Implemented for unsupported catalogue entries |
+| Offers page is an evergreen menu-reference collection, not a fake promo feed | No discount/countdown without an official source, date and terms. | Three featured references; active promo feed not connected |
+| Poster-first four-image slideshow | Load the first image with high priority, crossfade other approved assets, provide pause and reduced-motion/data-saving paths. | Implemented; hero video intentionally omitted until approved footage exists |
+| AVIF/WebP srcsets for KFC Global Sanity assets | Reduce hero and offer image transfer while retaining original asset source. | Partial; Tictuk/local restaurant images still need responsive modern-format variants |
+| Keep story history anchored to sources | First franchise 1952; Uganda first restaurant 10 Dec 2013, Village Mall Bugolobi; do not regress to 1954/2014. | Implemented in story copy; source and rights approval still required |
+| Public branch count is not a live official count | Current working directory has 28 public records, 22 mappable and 6 unpinned; 28 reported in public coverage on 6 Nov 2026. | Disclosed with caveat |
+| Leaflet + OpenStreetMap + public Nominatim/OSRM | Provide map and route preview without API keys. | Preview-only; use contracted/self-hosted services for production |
+| No live delivery fee, minimum, ETA, order, payment, account or rewards claims | No KFC production API or credentials are connected. | Explicitly disclosed; mock/demo only |
+| Rewards are visual concepts, not a Uganda programme promise | The 28 July 2026 Rewards campaign source is not proof of Uganda eligibility or terms. | Concept only; no fabricated balances, rates or terms |
+| Page-aware `/lg/*` route skeleton | Keep the user's current route when switching to Luganda. | Routing implemented; dictionaries are incomplete and native-speaker review is a hard release gate |
+| Draft legal pages | Do not invent franchise operator details, policies or legal claims. | Draft only; legal/franchise approval required |
+| Production indexable, PR previews noindex | Make the intended Netlify production hostname crawlable while preventing preview duplicate indexing. | Configured in `netlify.toml`; verify live headers/meta before public launch |
+| Netlify Git deploys, not Wrangler | User selected Netlify after Cloudflare Pages deploy was blocked by API token permissions. | Main production deploy exists; PR #10 Deploy Preview is ready |
+| No CI workflow files | Original project constraints excluded GitHub Actions. | Followed |
+| Do not claim production readiness before complete test evidence | Netlify build success is not equivalent to ESLint, Vitest, Playwright, axe, Lighthouse, WCAG or Core Web Vitals pass. | Release gate held |
+
+## Current release boundary
+
+- `main` remains the production branch and was not changed by PR #10.
+- PR #10 is a draft review candidate from `perez` to `main`.
+- Netlify has built the PR preview successfully, but runtime visual QA and all local test scripts remain outstanding.
+- KFC/Yum asset approvals, POS/catalogue validation, full Luganda translation, legal review and production integration are external dependencies.

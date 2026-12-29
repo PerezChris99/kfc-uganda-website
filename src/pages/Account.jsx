@@ -20,7 +20,7 @@ const rewardsCatalog=[
 export default function Account(){
  const [email,setEmail]=useState('');
  const [notice,setNotice]=useState('');
- usePageMeta('KFC Rewards — Uganda concept','A transparent preview of how a KFC Uganda rewards experience could work. No live account, points or Uganda programme terms are connected.');
+ usePageMeta('Account — KFC Uganda concept','A transparent preview of how a KFC Uganda rewards experience could work. No live account, points or Uganda programme terms are connected.');
  const submit=event=>{
   event.preventDefault();
   setNotice('This is a concept form only. No account was created and no email address was sent or stored.');
@@ -75,6 +75,8 @@ export default function Account(){
     <details><summary>How do I earn?</summary><p>No KFC Uganda earn rate or mission schedule has been verified for this concept. Use only the terms shown in the official local app or by the franchise.</p></details>
     <details><summary>Where do I redeem?</summary><p>Redemption channels and eligible branches have not been supplied. Check the official KFC Uganda app or ask the branch before relying on a reward.</p></details>
     <details><summary>Do rewards expire?</summary><p>Expiry rules depend on the local programme and each offer. No expiry dates are invented or displayed here.</p></details>
+    <details><summary>Are these levels active in Uganda?</summary><p>No. Discover, Participate and Access are visual concepts for this proposal. They are not verified KFC Uganda membership tiers.</p></details>
+    <details><summary>Can I use this form to create an account?</summary><p>No. This demonstration does not connect to KFC account services. The form displays a local message only and does not send or retain your details.</p></details>
    </div>
   </section>
 
