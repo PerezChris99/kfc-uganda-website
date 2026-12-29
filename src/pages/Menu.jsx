@@ -7,7 +7,7 @@ import menuData from '../data/menu.json';
 
 const CATEGORIES=menuData.categoryOrder;
 const slugify=value=>value.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-const categoryFor=value=>CATEGORIES.find(category=>slugify(category)===value)||'All';
+const categoryFor=value=>{const normalized=slugify(String(value||'').trim());return !normalized||normalized==='all'?'All':CATEGORIES.find(category=>slugify(category)===normalized)||'All';};
 const normalize=value=>String(value||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase();
 const money=value=>'USh '+Number(value).toLocaleString('en-UG');
 const rangeText=(range,value)=>range&&range[0]!==range[1]?money(range[0])+'–'+money(range[1]):money(value);
@@ -31,10 +31,11 @@ export default function Menu(){
  const routeParams=useParams();
  const [searchParams]=useSearchParams();
  const heading=useRef(null);
+ const searchInputRef=useRef(null);
  const localized=location.pathname.startsWith('/lg/');
  const basePath=localized?'/lg/menu/':'/menu/';
  const queryString=searchParams.toString();
- const query=searchParams.get('q')||'';
+ const query=(searchParams.get('q')||'').trim();
  const rawCategory=searchParams.get('category')||'';
  const active=categoryFor(rawCategory);
  const rawPage=routeParams.page||searchParams.get('page')||'1';
@@ -55,7 +56,7 @@ export default function Menu(){
   navigate(pageUrl(basePath,next,1),{replace:true});
  },[basePath,debounced,navigate,query,queryString]);
  useEffect(()=>{
-  if(rawCategory&&!CATEGORIES.includes(active)){
+  if(rawCategory&&active==='All'&&slugify(rawCategory)!=='all'){
    const next=new URLSearchParams(queryString);
    next.delete('category');
    next.delete('page');
@@ -64,11 +65,11 @@ export default function Menu(){
  },[active,basePath,navigate,queryString,rawCategory]);
 
  const filtered=useMemo(()=>items.filter(item=>(active==='All'||item.category===active)&&(!normalize(query)||normalize([item.name,item.alternateName,(item.aliases||[]).join(' '),item.description,item.category].filter(Boolean).join(' ')).includes(normalize(query)))),[items,active,query]);
- const photoItems=filtered.filter(item=>item.imageUrl);
+ const catalogueItems=filtered;
  const missingPhotos=filtered.filter(item=>!item.imageUrl);
- const pages=totalPages(photoItems.length);
+ const pages=totalPages(catalogueItems.length);
  const page=Math.min(requested,pages);
- const visible=takePage(photoItems,page);
+ const visible=takePage(catalogueItems,page);
  useEffect(()=>{
   const legacyPage=searchParams.has('page');
   if(page!==requested||legacyPage){
@@ -94,6 +95,7 @@ export default function Menu(){
   next.delete('q');
   next.delete('page');
   navigate(pageUrl(basePath,next,1),{replace:true});
+  requestAnimationFrame(()=>searchInputRef.current?.focus());
  };
  const groups=active==='All'?CATEGORIES.filter(category=>visible.some(item=>item.category===category)):[active];
  const linkParams=new URLSearchParams(queryString);
@@ -108,15 +110,15 @@ export default function Menu(){
     </nav>
     <form className="menu-search" role="search" onSubmit={event=>event.preventDefault()}>
      <label htmlFor="menu-search-input">Search menu</label>
-     <div className="menu-search-control"><span aria-hidden="true">⌕</span><input id="menu-search-input" type="search" aria-label="Search menu" value={searchInput} onChange={event=>setSearchInput(event.target.value)} placeholder="Search chicken, burgers, sides…"/>{searchInput&&<button type="button" className="search-clear" aria-label="Clear menu search" onClick={clearSearch}>×</button>}</div>
+     <div className="menu-search-control"><span aria-hidden="true">⌕</span><input ref={searchInputRef} id="menu-search-input" type="search" aria-label="Search the menu" value={searchInput} onChange={event=>setSearchInput(event.target.value)} placeholder="Search chicken, burgers, sides…"/>{searchInput&&<button type="button" className="search-clear" aria-label="Clear menu search" onClick={clearSearch}>×</button>}</div>
     </form>
    </div>
    <noscript><p className="catalogue-source-note">JavaScript is disabled. Search and category filters are unavailable; static menu pages and numbered pagination remain accessible.</p></noscript>
    <p className="catalogue-price-note">{menuData.priceNotice}</p>
-   <div className="catalogue-result-bar"><p aria-live="polite">Showing {visible.length} of {photoItems.length} items <span>· {filtered.length} catalogue matches</span></p>{query&&<button type="button" className="text-reset" onClick={clearSearch}>Clear search</button>}</div>
-   <div className="catalogue-source-note">This is a reference menu, not a live ordering feed. Products without distinct verified photography remain in the source ledger and are not given substitute images.</div>
+   <div className="catalogue-result-bar"><p aria-live="polite">Showing {visible.length} of {catalogueItems.length} items <span>· {filtered.length} catalogue matches</span></p>{query&&<button type="button" className="text-reset" onClick={clearSearch}>Clear search</button>}</div>
+   <div className="catalogue-source-note">This is a reference menu, not a live ordering feed. The full catalogue remains visible; products without distinct verified photography are clearly labelled rather than assigned substitute images.</div>
    <section className="menu-section" aria-labelledby="menu-grid-heading">
-    <div className="menu-section-heading"><div><p className="eyebrow">{active==='All'?'Browse the menu':active}</p><h2 id="menu-grid-heading" ref={heading} tabIndex="-1">{active==='All'?'The menu, category by category.':active}</h2>{active!=='All'&&<p>{menuData.categoryDescriptions?.[active]}</p>}</div><span>{photoItems.length} photo-backed items</span></div>
+    <div className="menu-section-heading"><div><p className="eyebrow">{active==='All'?'Browse the menu':active}</p><h2 id="menu-grid-heading" ref={heading} tabIndex="-1">{active==='All'?'The menu, category by category.':active}</h2>{active!=='All'&&<p>{menuData.categoryDescriptions?.[active]}</p>}</div><span>{catalogueItems.length} catalogue items</span></div>
     {visible.length?<div className="menu-grid">{groups.map(category=>{
       const group=visible.filter(item=>item.category===category);
       return group.length?<section className="menu-grid-category" key={category}><header className="menu-category-heading"><div><h3>{category}</h3><p>{menuData.categoryDescriptions?.[category]}</p></div><span>{counts[category]} items</span></header><div className="menu-grid menu-grid--inner">{group.map(item=><MenuCard item={item} key={item.slug} priority={visible.indexOf(item)<4}/>)}</div></section>:null;
