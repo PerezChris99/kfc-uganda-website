@@ -6,7 +6,7 @@
 <script>
 try {
  const theme=localStorage.getItem('kfc-theme');
- if(theme==='light'||theme==='dark') document.documentElement.dataset.theme=theme;
+ if(theme==='light'||theme==='dark') {\n  document.documentElement.dataset.theme=theme;\n  document.querySelector('meta[name=\"theme-color\"][media*=\"light\"]').media=theme==='light'?'all':'not all';\n  document.querySelector('meta[name=\"theme-color\"][media*=\"dark\"]').media=theme==='dark'?'all':'not all';\n }
  const locale=location.pathname==='/lg'||location.pathname.startsWith('/lg/')?'lg':(localStorage.getItem('kfc-locale')==='lg'?'lg':'en');
  document.documentElement.lang=locale==='lg'?'lg-UG':'en-UG';
 } catch {}
