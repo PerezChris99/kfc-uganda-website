@@ -29,10 +29,13 @@ function popupContent(branch) {
   title.textContent = branch.name;
   const address = document.createElement('span');
   address.textContent = branch.address;
-  const phone = document.createElement('a');
-  phone.href = `tel:${branch.phone.replace(/\s/g, '')}`;
-  phone.textContent = branch.phone;
-  root.append(title, address, phone);
+  root.append(title, address);
+  if (branch.phone) {
+    const phone = document.createElement('a');
+    phone.href = `tel:${branch.phone.replace(/\s/g, '')}`;
+    phone.textContent = branch.phone;
+    root.append(phone);
+  }
   return root;
 }
 
@@ -74,7 +77,7 @@ function branchIcon(selected) {
   });
 }
 
-export default function BranchMap({branches, selectedBranchId, onSelectBranch}) {
+export default function BranchMap({branches, selectedBranchId, onSelectBranch, directoryCount = branches.length}) {
   const mapElement = useRef(null);
   const mapState = useRef({map: null, markers: new Map(), routeLayers: [], userLayers: []});
   const requestRef = useRef(null);
@@ -251,7 +254,7 @@ export default function BranchMap({branches, selectedBranchId, onSelectBranch}) 
     setNearest(null);
     setError('');
     setBusy(true);
-    setLocationMessage('Checking road travel times to the KFC branches…');
+    setLocationMessage('Checking road travel times to mapped KFC branches…');
     try {
       let best;
       try {
@@ -332,7 +335,8 @@ export default function BranchMap({branches, selectedBranchId, onSelectBranch}) 
   const directionsUrl = origin && (nearest?.branch || selectedBranch)
     ? `https://www.openstreetmap.org/directions?engine=fossgis_osrm_car&route=${origin.lat}%2C${origin.lon}%3B${(nearest?.branch || selectedBranch).lat}%2C${(nearest?.branch || selectedBranch).lon}`
     : null;
-  const accuracyWarning = branches.some(branch => branch.coordinateQuality.includes('approximation'));
+  const accuracyWarning = branches.some(branch => branch.coordinateQuality.includes('approximation')) || branches.length < directoryCount;
+  const unpinnedCount = Math.max(0, directoryCount - branches.length);
 
   return <section className="branch-map-shell" aria-label="Interactive KFC Uganda branch map">
     <div className="branch-map-toolbar">
@@ -354,7 +358,7 @@ export default function BranchMap({branches, selectedBranchId, onSelectBranch}) 
     {error && <p className="notice map-error" role="alert">{error}</p>}
     {nearest?.branch && <div className="nearest-branch-card">
       <div className="nearest-branch-copy">
-        <p className="eyebrow">{nearest.selectionMethod === 'selected-branch' ? 'Selected KFC branch' : 'Closest KFC for this location'}</p>
+        <p className="eyebrow">{nearest.selectionMethod === 'selected-branch' ? 'Selected KFC branch' : 'Closest mapped KFC'}</p>
         <h3>{nearest.branch.name}</h3>
         <p>{nearest.branch.address}</p>
         {Number.isFinite(nearest.duration) && Number.isFinite(nearest.distance) && <p className="nearest-metrics"><strong>{formatDuration(nearest.duration)}</strong><span>{formatDistance(nearest.distance)} by road</span></p>}
@@ -362,12 +366,12 @@ export default function BranchMap({branches, selectedBranchId, onSelectBranch}) 
         {nearest.branch.coordinateQuality.includes('approximation') && <small>Branch pin is approximate. Confirm the exact entrance before travelling.</small>}
       </div>
       <div className="nearest-branch-actions">
-        <a className="button button--small" href={`tel:${nearest.branch.phone}`}>Call branch</a>
+        {nearest.branch.phone && <a className="button button--small" href={`tel:${nearest.branch.phone.replace(/\s/g, '')}`}>Call branch</a>}
         {directionsUrl && <a className="button button--secondary button--small" href={directionsUrl} target="_blank" rel="noreferrer">Open directions ↗</a>}
       </div>
     </div>}
     <div className="branch-map-frame">
-      <div ref={mapElement} className="branch-map-canvas" role="application" aria-label="Map showing 19 KFC Uganda branches. Use the plus and minus controls to zoom, drag to pan, and select a KFC pin for its address." />
+      <div ref={mapElement} className="branch-map-canvas" role="application" aria-label={`Map showing ${branches.length} mapped KFC Uganda locations. Some directory entries do not yet have verified pins. Use the plus and minus controls to zoom, drag to pan, and select a KFC pin for its address.`} />
       <div className="branch-map-legend" aria-label="Map legend">
         <span><i className="legend-pin" aria-hidden="true" /> KFC branches</span>
         <span><i className="legend-user" aria-hidden="true" /> Your location</span>
@@ -375,10 +379,10 @@ export default function BranchMap({branches, selectedBranchId, onSelectBranch}) 
       </div>
     </div>
     <div className="branch-map-footer">
-      <span><strong>{branches.length} KFC stores</strong> on the official Uganda locator</span>
+      <span><strong>{branches.length} mapped locations</strong>{unpinnedCount > 0 ? ` · ${unpinnedCount} additional directory entries awaiting a pin` : ''}</span>
       <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noreferrer">Report a map issue ↗</a>
     </div>
-    {accuracyWarning && <p className="map-accuracy-note">Some branch pins are area or road approximations because the public KFC store locator does not publish GPS coordinates for every store. These pins must be confirmed against the franchise’s exact entrance coordinates before production navigation.</p>}
+    {accuracyWarning && <p className="map-accuracy-note">Coverage is incomplete. Some pins are host-premises or area approximations, and {unpinnedCount} directory entries have no verified coordinates. Nearest-branch results compare only the mapped pins shown here, not every KFC in Uganda. Confirm exact storefront entrance coordinates with the franchise before relying on navigation.</p>}
     <p className="map-provider-note">Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap contributors</a>. Road times are estimates and do not include live traffic. Location is used only after you choose “Use my location” or search for a place.</p>
   </section>;
 }
