@@ -214,6 +214,8 @@ test('Rewards introduction is compact and the Corbin origin section follows the 
  expect(rewardsMetrics.height).toBeLessThan(330);
  expect(parseFloat(rewardsMetrics.padding)).toBeLessThanOrEqual(20);
  await page.goto('/story/');
+ await expect(page.locator('.story-opening')).toBeVisible();
+ await expect(page.locator('.spice-scene')).toBeVisible();
  const gap=await page.evaluate(()=>{
   const opening=document.querySelector('.story-opening').getBoundingClientRect();
   const origin=document.querySelector('.spice-scene').getBoundingClientRect();
