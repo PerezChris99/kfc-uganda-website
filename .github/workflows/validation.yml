@@ -33,7 +33,7 @@ jobs:
         continue-on-error: true
 
       - name: ESLint changed application and test files
-        run: npx eslint scripts/generate-pages-metadata.mjs src/pages/Menu.jsx src/pages/Offers.jsx src/components/media/HeroSlideshow.jsx src/components/menu/MenuCard.jsx src/data/menu-offers.test.js tests/e2e/menu-offers-hero.spec.js
+        run: npx eslint scripts/generate-pages-metadata.mjs scripts/verify-static-catalogue.mjs src/pages/Menu.jsx src/pages/Offers.jsx src/components/media/HeroSlideshow.jsx src/components/menu/MenuCard.jsx src/data/menu-offers.test.js tests/e2e/menu-offers-hero.spec.js
 
       - name: Full-repository Stylelint diagnostic
         run: npm run lint:css
