@@ -1089,3 +1089,62 @@
  .story-page .story-parallax,.story-page .story-scene-reveal { animation:none; transform:none; }
  .reward-tier,.menu-card,.menu-card-image img { transition:none; }
 }
+
+
+/* Interior section headings use the same centred editorial hierarchy. */
+.locator-intro-copy {
+ text-align:center;
+}
+.locator-intro-copy h2 {
+ margin-inline:auto;
+ font-size:clamp(1.15rem,2.8vw,2rem);
+ line-height:1.08;
+}
+.branch-directory > .section-heading {
+ justify-items:center;
+ align-items:center;
+ text-align:center;
+}
+.branch-directory > .section-heading > div {
+ justify-items:center;
+ text-align:center;
+}
+.branch-directory > .section-heading h2 {
+ max-width:100%;
+ margin:0;
+ font-size:clamp(1.15rem,2.6vw,1.9rem);
+ white-space:nowrap;
+}
+.branch-directory > .section-heading .muted {
+ text-align:center;
+}
+.checkout-grid .card-body > h2,
+.checkout-grid > .stack > h2,
+.checkout-grid > .stack > section > h2 {
+ margin-inline:auto;
+ text-align:center;
+ font-size:clamp(1.15rem,2.5vw,1.85rem);
+}
+.legal-copy > section > h2,
+.legal-policy-card h2 {
+ text-align:center;
+}
+.legal-copy > section > h2 {
+ margin-inline:auto;
+}
+.reward-inline-join {
+ justify-items:center;
+ text-align:center;
+}
+.reward-inline-join h3,.reward-inline-join p {
+ margin-inline:auto;
+ text-align:center;
+}
+@media(max-width:760px) {
+ .locator-intro-copy h2,.branch-directory > .section-heading h2 {
+  font-size:clamp(1rem,4.5vw,1.45rem);
+ }
+ .checkout-grid .card-body > h2,.checkout-grid > .stack > h2,.checkout-grid > .stack > section > h2 {
+  font-size:1.15rem;
+ }
+}
