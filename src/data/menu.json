@@ -1,13 +1,26 @@
 {
-  "source": "KFC Uganda public menu taxonomy reference: https://kfc.ug/menu. The records below are a curated presentation sample, not a full catalogue export, live POS feed or verified current price list.",
-  "priceStatus": "reference_only_confirm_before_launch",
+  "source": "KFC Uganda price references supplied in the expanded project brief, with the November 2026 Business Daily report used for its observed Colonel Burger and Streetwise 2 prices. This is a curated sample, not a live POS feed.",
+  "priceStatus": "reference_only_confirm_current_branch_price_and_availability",
   "items": [
+    {
+      "slug": "streetwise-1",
+      "name": "Streetwise 1",
+      "category": "Streetwise",
+      "price": 12000,
+      "description": "A one-piece Streetwise reference option. Check current branch menu and sides.",
+      "photo": null,
+      "tags": [
+        "Value"
+      ],
+      "nutrition": null,
+      "allergens": null
+    },
     {
       "slug": "streetwise-2",
       "name": "Streetwise 2",
       "category": "Streetwise",
-      "price": 17500,
-      "description": "Two pieces of KFC Original Recipe chicken. A straightforward favourite when you want a little KFC goodness.",
+      "price": 19500,
+      "description": "Two pieces of chicken. Price reported in a November 2026 KFC Kiwatule review; branch confirmation required.",
       "photo": null,
       "tags": [
         "Value"
@@ -33,7 +46,7 @@
       "name": "Streetwise 5",
       "category": "Streetwise",
       "price": 40000,
-      "description": "Five pieces of chicken with two regular chips. A table-ready choice for sharing.",
+      "description": "Five pieces of chicken with two regular chips. Confirm current sides with your branch.",
       "photo": null,
       "tags": [
         "Sharing"
@@ -46,7 +59,20 @@
       "name": "Streetwise 7",
       "category": "Streetwise",
       "price": 55500,
-      "description": "Seven pieces of chicken, family chips and a 2L soda. Bring everyone to the table.",
+      "description": "Seven pieces of chicken, family chips and a 2L soda. Confirm current contents with your branch.",
+      "photo": null,
+      "tags": [
+        "Sharing"
+      ],
+      "nutrition": null,
+      "allergens": null
+    },
+    {
+      "slug": "five-piece-chicken",
+      "name": "5 Piece Chicken",
+      "category": "Chicken Pieces",
+      "price": 35000,
+      "description": "Five pieces of KFC chicken. Sides and availability depend on the selected branch.",
       "photo": null,
       "tags": [
         "Sharing"
@@ -56,11 +82,24 @@
     },
     {
       "slug": "lunchbox-2pc",
-      "name": "Lunchbox — 2pc Original Recipe",
+      "name": "Chicken Lunch Box",
       "category": "Box meals",
-      "price": 26000,
-      "description": "Two pieces of chicken, regular chips, coleslaw and a 330ml soda in one satisfying meal.",
-      "photo": "lunchbox",
+      "price": 37000,
+      "description": "Chicken Lunch Box reference price. Confirm exact contents and availability with the branch.",
+      "photo": null,
+      "tags": [
+        "Meal"
+      ],
+      "nutrition": null,
+      "allergens": null
+    },
+    {
+      "slug": "fully-loaded-box",
+      "name": "Fully Loaded Box Meal",
+      "category": "Box meals",
+      "price": 36000,
+      "description": "Fully Loaded Box Meal reference price. Confirm exact contents with the branch.",
+      "photo": null,
       "tags": [
         "Meal"
       ],
@@ -71,8 +110,8 @@
       "slug": "colonel-burger",
       "name": "Colonel Burger",
       "category": "Burgers",
-      "price": 20000,
-      "description": "Original Recipe fillet, fresh lettuce, tomato and Colonel dressing in a burger bun.",
+      "price": 27000,
+      "description": "A Colonel Burger and price observed in a November 2026 KFC Kiwatule review. Branch confirmation required.",
       "photo": "burger",
       "tags": [
         "Classic"
@@ -85,7 +124,7 @@
       "name": "Zinger Burger",
       "category": "Burgers",
       "price": 20000,
-      "description": "A spicy chicken burger favourite. Product-specific ingredients and availability to confirm.",
+      "description": "A spicy chicken burger reference. Exact ingredients and current availability must be confirmed.",
       "photo": null,
       "tags": [
         "Spicy"
@@ -107,12 +146,38 @@
       "allergens": null
     },
     {
+      "slug": "five-piece-bucket",
+      "name": "5 Piece Chicken Bucket",
+      "category": "Buckets",
+      "price": 35000,
+      "description": "A five-piece bucket reference for sharing. Confirm branch stock and contents.",
+      "photo": null,
+      "tags": [
+        "Sharing"
+      ],
+      "nutrition": null,
+      "allergens": null
+    },
+    {
       "slug": "twelve-piece-bucket",
       "name": "12 Piece Chicken Bucket",
       "category": "Buckets",
       "price": 71000,
-      "description": "Twelve pieces of KFC chicken. Check the current sides and customisation options with your branch.",
+      "description": "Twelve pieces of KFC chicken. Check current sides and customisation with your branch.",
       "photo": "bucket",
+      "tags": [
+        "Sharing"
+      ],
+      "nutrition": null,
+      "allergens": null
+    },
+    {
+      "slug": "twenty-one-piece-bucket",
+      "name": "21 Piece Chicken Bucket",
+      "category": "Buckets",
+      "price": 100000,
+      "description": "A large bucket reference. Confirm current branch availability and contents.",
+      "photo": null,
       "tags": [
         "Sharing"
       ],
