@@ -1,3 +1,4 @@
+import process from 'node:process';
 import {readFile,access} from 'node:fs/promises';
 import {join,resolve} from 'node:path';
 
