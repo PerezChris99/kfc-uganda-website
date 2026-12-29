@@ -17,12 +17,12 @@
     "check:all": "npm run check && npm run test:e2e"
   },
   "dependencies": {
-    "i18next": "^25.5.2",
+    "i18next": "^26.3.4",
     "leaflet": "^1.9.4",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-i18next": "^15.7.3",
-    "react-router-dom": "6.30.6",
+    "react-router-dom": "7.18.8",
     "zustand": "^5.0.8"
   },
   "devDependencies": {
@@ -36,7 +36,7 @@
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-hooks": "^5.2.0",
     "globals": "^16.3.0",
-    "jsdom": "^26.1.0",
+    "jsdom": "^31.3.0",
     "stylelint": "18.3.0",
     "vite": "8.4.6",
     "vitest": "5.1.2"
