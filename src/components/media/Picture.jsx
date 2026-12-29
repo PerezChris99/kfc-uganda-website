@@ -1,3 +1,24 @@
+function responsiveGlovoSrcSet(src) {
+ try {
+  const url = new URL(src);
+  if (url.hostname !== 'glovo.dhmedia.io') return null;
+  const transform = url.searchParams.get('t');
+  if (!transform) return null;
+  const base = JSON.parse(atob(transform));
+  if (!Array.isArray(base) || !base[0]?.resize) return null;
+  return [320, 640, 960, 1280].map(width => {
+   const config = JSON.parse(JSON.stringify(base));
+   config[0].resize.width = width;
+   config[0].resize.height = width;
+   const variant = new URL(url);
+   variant.searchParams.set('t', btoa(JSON.stringify(config)));
+   return variant.toString() + ' ' + width + 'w';
+  }).join(', ');
+ } catch {
+  return null;
+ }
+}
+
 export default function Picture({
  src,
  alt,
@@ -31,13 +52,15 @@ export default function Picture({
   onError?.(event);
  };
 
+ const responsiveSet = srcSet || responsiveGlovoSrcSet(src);
+
  return <picture>
   {avifSrcSet&&<source type="image/avif" srcSet={avifSrcSet} sizes={sizes}/>}
   {webpSrcSet&&<source type="image/webp" srcSet={webpSrcSet} sizes={sizes}/>}
   <img
    src={src}
-   srcSet={srcSet||undefined}
-   sizes={srcSet?sizes:undefined}
+   srcSet={responsiveSet||undefined}
+   sizes={responsiveSet?sizes:undefined}
    alt={alt}
    width={width}
    height={height}

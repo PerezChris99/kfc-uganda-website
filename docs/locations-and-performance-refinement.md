@@ -64,3 +64,13 @@ The repository's CI verifies build output size, correctness, layout and browser 
 ## Development workflow
 
 All changes are made on the existing `perez` branch, validated there, and merged into `main` through a pull request. No new feature branches are needed.
+
+
+## Selected-branch focus and homepage refinement — 30 December 2026
+
+- Selecting a mapped branch now calls Leaflet `setView` with the marker's stored latitude/longitude as the map centre. It no longer uses `setZoomAround`, which could zoom while leaving the selected location off-centre.
+- Selection zoom reflects coordinate provenance: approximate area/road pins use a wider view (zoom 13), Plus Code pins use zoom 15, and other mapped place/premises pins use zoom 16. This avoids presenting approximate source coordinates as exact storefront positions.
+- Browser regression coverage checks repeated selection across a Plus Code pin, a mapped place and an approximate road pin, asserting the map centre and zoom for each.
+- The homepage now moves from a concise trust strip into an image-led signature menu, category discovery, branch selection, brand story and official-app handoff. The three featured images use the existing high-resolution Sanity originals and responsive AVIF/WebP variants.
+- The reusable image component now emits responsive 320/640/960/1280 width candidates for the 61 Glovo catalogue image URLs, instead of forcing the original 320px thumbnail transform at every viewport. Other image providers retain their existing source URLs and formats.
+- The catalogue still has 27 of 95 records without a matching photograph. Those remain explicit photo-pending states; no unrelated or unlicensed image is substituted. Written brand/photography permission and exact product-matched originals remain release requirements.
