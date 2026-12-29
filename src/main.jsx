@@ -12,6 +12,7 @@ import './styles/components.css';
 import './styles/checkout.css';
 import './styles/branch-map.css';
 import './styles/product-experience.css';
+import './styles/legal.css';
 import './styles/mobile-first.css';
 import './styles/utilities.css';
 

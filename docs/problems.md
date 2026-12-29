@@ -20,6 +20,6 @@
 | KFC-016 | P2 | Live traffic and delivery quote not integrated | Driving times are estimates; no delivery fee/ETA fabricated | Open — approved traffic and delivery API |
 | KFC-017 | P1 | Mobile navigation and fixed basket could overlap | Added fixed safe-area iPhone-style mobile dock, More sheet, mobile body clearance and lifted basket bar | Automated mobile tests authored; runtime verification pending |
 | KFC-018 | P1 | Legal pages were incomplete and unknown paths fell through to Privacy | Added legal hub and eight draft policies; explicit routes and 404 page | Franchise/legal counsel review and browser verification pending |
-| KFC-019 | P2 | Product photography coverage is too thin for the full catalogue | Improved product hierarchy and card treatment; no fake food imagery created | Open — approved exact-match product shots for every SKU |
+| KFC-019 | P2 | Product photography coverage is too thin for the full catalogue | Improved product hierarchy and card treatment; no fake food imagery created; menu page explicitly identifies itself as a curated sample | Open — approved exact-match product shots for every SKU |
 
 All legal pages remain draft templates, not official KFC Uganda legal policies. No production readiness, WCAG conformance or “100% correct” claim is made before browser tests, franchise data validation, licensing and legal approval.

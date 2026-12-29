@@ -9,8 +9,8 @@
   .brand-mark { width:36px; }
   .header-actions { gap:7px; }
   .header-actions select { min-height:38px; padding:6px 8px; border:1px solid var(--line); border-radius:7px; background:white; }
-  .header-actions > .button, .mobile-menu-toggle { display:none !important; }
-  .primary-nav { display:none !important; }
+  .header-actions > .button, .mobile-menu-toggle { display:none; }
+  .primary-nav { display:none; }
   .section { padding-block:48px; }
   .section-heading { display:grid; gap:12px; align-items:start; margin-bottom:20px; }
   .section-heading h2 { font-size:clamp(2rem,8vw,3rem); }
