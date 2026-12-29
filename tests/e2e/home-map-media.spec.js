@@ -56,7 +56,7 @@ test('Glovo catalogue images request responsive source widths and natural sizing
  await expect.poll(()=>image.evaluate(node=>node.srcset)).toContain('640w');
  await expect.poll(()=>image.evaluate(node=>node.srcset)).toContain('1280w');
  await expect(image).toHaveAttribute('width','960');
- await expect(image).toHaveAttribute('height','960');
+ await expect(image).toHaveAttribute('height','720');
  await expect(image).toHaveAttribute('sizes',/25vw/);
  await expect(image).toHaveAttribute('decoding','async');
 });
