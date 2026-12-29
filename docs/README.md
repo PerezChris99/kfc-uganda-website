@@ -1,6 +1,7 @@
 # Documentation index
 
 - Brand system — brand-system.md
+- Brand facts and asset provenance — brand-fact-check.md
 - Colour system — color-psychology.md
 - Layout system — layout-system.md
 - Motion — motion.md
