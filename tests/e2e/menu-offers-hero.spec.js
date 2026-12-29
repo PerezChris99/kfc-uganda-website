@@ -1,30 +1,45 @@
 import {test,expect} from '@playwright/test';
 
-test('menu renders the complete catalogue page with cards that survive missing photography',async({page})=>{
+test('menu paginates twelve products per page and keeps every item reachable',async({page})=>{
  await page.goto('/menu/');
  await expect(page.locator('.menu-section > .menu-grid')).toHaveCount(1);
- await expect(page.locator('.menu-grid > .menu-card')).toHaveCount(95);
- const cards=page.locator('.menu-grid > .menu-card');
- await expect(cards.first().locator('h3 a')).toBeVisible();
- await expect(cards.first().locator('.price-chip strong').first()).toBeVisible();
- await expect(cards.first().getByRole('link',{name:/View item/i})).toBeVisible();
+ await expect(page.locator('.menu-grid > .menu-card')).toHaveCount(12);
+ await expect(page.getByRole('navigation',{name:'Menu pagination'})).toContainText('Page 1 of 8');
+ await expect(page.locator('.menu-grid > .menu-card').first().locator('h3 a')).toBeVisible();
+ await page.getByRole('link',{name:'2',exact:true}).click();
+ await expect(page).toHaveURL(/\/menu\/page\/2/);
+ await expect(page.locator('.menu-grid > .menu-card')).toHaveCount(12);
+ await expect(page.getByRole('navigation',{name:'Menu pagination'})).toContainText('Page 2 of 8');
+ await page.goto('/menu/page/8/');
+ await expect(page.locator('.menu-grid > .menu-card')).toHaveCount(11);
+ await expect(page.getByRole('navigation',{name:'Menu pagination'})).toContainText('Page 8 of 8');
 });
-
-test('full menu is price sorted from lowest to highest',async({page})=>{
- await page.goto('/menu/');
- const menuCards=page.locator('.menu-grid > .menu-card');
- await expect(menuCards).toHaveCount(95);
- const prices=await menuCards.evaluateAll(cards=>cards.map(card=>Number(card.querySelector('.price-chip strong')?.textContent.split('–')[0].replace(/\D/g,'')||0)));
+test('all menu pages stay price sorted and cover the 95-item catalogue exactly once',async({page})=>{
+ const names=[];
+ const prices=[];
+ for(let number=1;number<=8;number++){
+  await page.goto(number===1?'/menu/':'/menu/page/'+number+'/');
+  const cards=page.locator('.menu-grid > .menu-card');
+  await expect(cards).toHaveCount(number===8?11:12);
+  const data=await cards.evaluateAll(nodes=>nodes.map(card=>({
+   name:card.querySelector('h3')?.textContent?.trim(),
+   price:Number(card.querySelector('.price-chip strong')?.textContent.split('–')[0].replace(/\D/g,'')||0)
+  })));
+  names.push(...data.map(item=>item.name));
+  prices.push(...data.map(item=>item.price));
+ }
+ expect(names).toHaveLength(95);
+ expect(new Set(names).size).toBe(95);
  expect(prices).toHaveLength(95);
  expect(prices).toEqual([...prices].sort((a,b)=>a-b));
+ await page.goto('/menu/');
  await page.getByRole('button',{name:/Buckets/}).click();
  const filteredCards=page.locator('.menu-grid > .menu-card');
  await expect.poll(()=>filteredCards.count()).toBeGreaterThan(0);
+ expect(await filteredCards.count()).toBeLessThanOrEqual(12);
  const filtered=await filteredCards.evaluateAll(cards=>cards.map(card=>Number(card.querySelector('.price-chip strong')?.textContent.split('–')[0].replace(/\D/g,'')||0)));
- expect(filtered.length).toBeGreaterThan(0);
  expect(filtered).toEqual([...filtered].sort((a,b)=>a-b));
 });
-
 test('menu and offers use compact single-line page headings',async({page})=>{
  for(const route of ['/menu/','/offers/']){
   await page.setViewportSize({width:1440,height:900});
@@ -84,7 +99,7 @@ test('menu and offers headings, subheadings and catalogue spacing stay compact',
 
 test('menu category and search state do not produce an accidental blank result',async({page})=>{
  await page.goto('/menu/?category=not-a-real-category');
- await expect(page.locator('.menu-grid > .menu-card')).toHaveCount(95);
+ await expect(page.locator('.menu-grid > .menu-card')).toHaveCount(12);
  await page.getByRole('search').getByRole('searchbox').fill('a query with no matching menu item');
  await expect(page.getByRole('heading',{name:/Nothing matches/i})).toBeVisible();
  await expect(page.locator('.menu-section > .menu-grid')).toHaveCount(1);
@@ -136,6 +151,10 @@ test('menu toolbar wraps filters and avoids horizontal overflow on mobile',async
  console.log('MENU MOBILE OVERFLOW ELEMENTS',JSON.stringify(diagnostics));
  const documentWidth=await page.evaluate(()=>document.documentElement.scrollWidth);
  expect(documentWidth).toBeLessThanOrEqual(375);
+ const toolbarPosition=await page.locator('.menu-toolbar').evaluate(node=>getComputedStyle(node).position);
+ expect(toolbarPosition).toBe('static');
+ const dockPosition=await page.getByRole('navigation',{name:'Primary mobile navigation'}).evaluate(node=>getComputedStyle(node).position);
+ expect(dockPosition).not.toBe('fixed');
  await context.close();
 });
 
