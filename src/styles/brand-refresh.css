@@ -215,6 +215,7 @@
   .hero-title { font-size:clamp(3.8rem,15vw,6.2rem); }
   .hero-side-note { display:none; }
   .mobile-menu-toggle { display:inline-flex; align-items:center; justify-content:center; }
+  /* stylelint-disable-next-line declaration-no-important -- mobile navigation must override the desktop CTA display declaration. */
   .header-cta { display:none!important; }
   .primary-nav { display:none; position:fixed; inset:76px 0 0; z-index:90; padding:28px var(--gutter) 120px; overflow-y:auto; background:rgba(10,10,10,.97); -webkit-backdrop-filter:blur(22px); backdrop-filter:blur(22px); }
   .primary-nav.is-open { display:grid; align-content:start; gap:6px; }
@@ -251,6 +252,7 @@
   .hero-media--poster-only .hero-poster { animation:none; }
   .hero-media video { display:none; }
   .primary-nav a::after,.chicken-top,.reward-tier { transition:none; }
+  /* stylelint-disable-next-line declaration-no-important -- reduced motion must override view-timeline animation declarations. */
   .story-parallax,.story-scene-reveal,.scroll-reveal,.product-visual .product-image,.offer-visual .offer-photo { animation:none!important; }
   .reward-tier:hover,.chicken-top:hover { transform:none; }
  }
@@ -657,8 +659,11 @@
   .hero-actions .button { flex:1 1 140px; }
  }
  @media(prefers-reduced-motion:reduce) {
+  /* stylelint-disable-next-line declaration-no-important -- reduced motion must disable slide crossfades regardless of component animation rules. */
   .hero-slideshow__slide--active,.hero-slideshow__slide--previous { animation:none!important; }
+  /* stylelint-disable-next-line declaration-no-important -- reduced motion must disable the hero Ken Burns transform and animation. */
   .hero-slideshow__slide--active img { animation:none!important; transform:none!important; }
+  /* stylelint-disable-next-line declaration-no-important -- reduced motion must override hover and image motion transitions. */
   .menu-card:hover,.offer-tile:hover,.menu-card .product-image,.offer-photo { transform:none!important; transition:none!important; }
  }
 }
