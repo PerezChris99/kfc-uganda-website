@@ -18,7 +18,7 @@ function decodeImage(source){
   image.onload=()=>{const decoded=typeof image.decode==='function'?image.decode():Promise.resolve();decoded.catch(()=>{}).finally(resolve);};
   image.onerror=resolve;
   image.src=source;
-  if(image.complete)image.decode?.().catch(()=>{}).finally(resolve);
+  if(image.complete){const decoded=typeof image.decode==='function'?image.decode():Promise.resolve();decoded.catch(()=>{}).finally(resolve);}
  });
 }
 
