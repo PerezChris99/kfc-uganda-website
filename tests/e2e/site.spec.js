@@ -37,7 +37,7 @@ test('home page puts food discovery and ordering first',async({page})=>{
 
 test('menu is searchable and renders product actions',async({page})=>{
  await page.goto('/menu');
- await expect(page.getByRole('heading',{name:/The menu, category by category/i})).toBeVisible();
+ await expect(page.getByRole('heading',{name:/Explore the KFC Uganda menu/i})).toBeVisible();
  await page.getByLabel('Search the menu').fill('Kyamusa Bucket');
  await expect(page.locator('.menu-card h3 a',{hasText:'Kyamusa Bucket'})).toBeVisible();
  const kyamusaCard=page.locator('.menu-card').filter({has:page.getByRole('heading',{name:'Kyamusa Bucket'})});
