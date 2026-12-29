@@ -1,5 +1,5 @@
-import {useEffect,useMemo,useRef,useState} from 'react';
-import {useLocation,useNavigate,useSearchParams} from 'react-router-dom';
+import {useCallback,useEffect,useMemo,useRef,useState} from 'react';
+import {Link,useLocation,useNavigate,useParams,useSearchParams} from 'react-router-dom';
 import PageShell from '../components/layout/PageShell.jsx';
 import MenuCard from '../components/menu/MenuCard.jsx';
 import CartBar from '../components/menu/CartBar.jsx';
@@ -61,10 +61,10 @@ export default function Menu(){
  const startIndex=(currentPage-1)*PAGE_SIZE;
  const visible=filtered.slice(startIndex,startIndex+PAGE_SIZE);
  const missingPhotos=filtered.filter(item=>!item.imageUrl);
- const hrefForPage=page=>{
+ const hrefForPage=useCallback(page=>{
   const path=page<=1?basePath:(localized?'/lg/menu/page/'+page+'/':'/menu/page/'+page+'/');
   return path+(queryString?'?'+queryString:'');
- };
+ },[basePath,localized,queryString]);
  useEffect(()=>{
   if(routePage&&Number.parseInt(routePage,10)!==currentPage){
    navigate(hrefForPage(currentPage),{replace:true});
