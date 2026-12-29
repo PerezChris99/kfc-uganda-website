@@ -22,7 +22,7 @@ const publicRoutes=[
 
 test('home page puts food discovery and ordering first',async({page})=>{
  await page.goto('/');
- await expect(page.getByRole('heading',{name:/Finger Lickin’ Good/i})).toBeVisible();
+ await expect(page.getByRole('heading',{name:/Original Recipe\.\s*Uganda’s table\./i})).toBeVisible();
  await expect(page.getByRole('heading',{name:/What are you craving/i})).toBeVisible();
  for(const product of ['Colonel Burger','Lunchbox — 2pc Original Recipe','12 Piece Chicken Bucket']){
   const card=page.locator('.offer-tile').filter({has:page.getByRole('heading',{name:product})});
@@ -37,7 +37,7 @@ test('home page puts food discovery and ordering first',async({page})=>{
 
 test('menu is searchable and renders product actions',async({page})=>{
  await page.goto('/menu');
- await expect(page.getByRole('heading',{name:/Something good is cooking/i})).toBeVisible();
+ await expect(page.getByRole('heading',{name:/Choose your KFC/i})).toBeVisible();
  await page.getByLabel('Search the menu').fill('Colonel Burger');
  await expect(page.getByRole('heading',{name:'Colonel Burger'})).toBeVisible();
  await expect(page.getByRole('link',{name:/View meal/i})).toBeVisible();
@@ -86,6 +86,26 @@ test('legal hub links to the complete customer policy set',async({page})=>{
  for(const title of ['Privacy notice','Terms & conditions','Cookie policy','Delivery & pickup','Cancellations & refunds','Allergens & nutrition','Accessibility statement','Legal & brand notice']){
   await expect(page.getByRole('link',{name:new RegExp(title,'i')})).toBeVisible();
  }
+});
+
+
+test('Our Story uses sourced history and distinguishes Uganda milestones',async({page})=>{
+ await page.goto('/story');
+ await expect(page.getByRole('heading',{name:/A cook in Indiana/i})).toBeVisible();
+ await expect(page.getByRole('heading',{name:/11 herbs/i})).toBeVisible();
+ await expect(page.getByText(/first official Kentucky Fried Chicken franchise opened in 1952/i)).toBeVisible();
+ await expect(page.getByText(/10 December 2013.*Bugolobi, Kampala/i)).toBeVisible();
+ await expect(page.getByRole('link',{name:/Find your nearest KFC/i})).toBeVisible();
+});
+
+test('Rewards page explains its concept status without fabricating a balance',async({page})=>{
+ await page.goto('/account');
+ await expect(page.getByRole('heading',{name:/Your rewards, not your points/i})).toBeVisible();
+ await expect(page.getByText(/Uganda availability is unconfirmed/i)).toBeVisible();
+ await expect(page.getByText(/No live/i).first()).toBeVisible();
+ await expect(page.getByRole('heading',{name:'Discover'})).toBeVisible();
+ await expect(page.getByRole('heading',{name:'Participate'})).toBeVisible();
+ await expect(page.getByRole('heading',{name:'Access'})).toBeVisible();
 });
 
 test('unknown routes do not fall through to the privacy notice',async({page})=>{
