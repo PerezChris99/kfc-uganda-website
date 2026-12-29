@@ -32,7 +32,13 @@ test('menu is searchable and renders product actions',async({page})=>{
  await expect(page.getByRole('heading',{name:/Something good is cooking/i})).toBeVisible();
  await page.getByLabel('Search the menu').fill('Colonel Burger');
  await expect(page.getByRole('heading',{name:'Colonel Burger'})).toBeVisible();
- await expect(page.getByRole('link',{name:/Customise/i})).toBeVisible();
+ await expect(page.getByRole('link',{name:/View meal/i})).toBeVisible();
+ await page.getByRole('link',{name:/View meal/i}).click();
+ await expect(page.getByRole('heading',{name:'Colonel Burger'})).toBeVisible();
+ await expect(page.getByRole('heading',{name:'Make it your meal.'})).toBeVisible();
+ await expect(page.getByLabel(/Portion/i)).toHaveCount(0);
+ await expect(page.getByLabel(/Add a side/i)).toHaveCount(0);
+ await expect(page.getByRole('button',{name:/Choose a branch first/i})).toBeVisible();
 });
 
 test.describe('mobile-first navigation',()=>{
@@ -56,6 +62,14 @@ test('locator distinguishes mapped pins from unpinned directory records',async({
  await expect(page.getByText(/28 publicly identified branch records/i)).toBeVisible();
  await expect(page.getByText('Pin pending').first()).toBeVisible();
  await expect(page.getByRole('button',{name:/Use my location/i})).toBeVisible();
+});
+
+
+test('selecting a directory branch without a verified pin explains the routing limit',async({page})=>{
+ await page.goto('/locations');
+ const mbarara=page.getByRole('article',{name:'KFC Mbarara'});
+ await mbarara.getByRole('button',{name:'Choose branch'}).click();
+ await expect(page.getByText(/KFC Mbarara is selected.*exact map pin is still being confirmed/i)).toBeVisible();
 });
 
 test('legal hub links to the complete customer policy set',async({page})=>{

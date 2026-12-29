@@ -12,7 +12,7 @@ A proprietary franchise-pitch website concept for KFC Uganda. React 18 + JSX, Vi
 |---|---|
 | / | Food-led brand home, hero, featured meals, menu discovery, story and branch prompt |
 | /menu | Searchable menu with categories, filters and product cards |
-| /menu/:slug | Product presentation, illustrative customisation and nutrition/allergen disclosure |
+| /menu/:slug | Product presentation, branch-menu availability notice and nutrition/allergen disclosure |
 | /offers | Featured meal choices and public reference prices |
 | /locations | Public working branch directory, OpenStreetMap map, opt-in location and nearest-mapped-branch route |
 | /story | Brand story concept |
@@ -27,7 +27,7 @@ A proprietary franchise-pitch website concept for KFC Uganda. React 18 + JSX, Vi
 
 On small screens, a fixed, safe-area-aware iPhone-inspired KFC dock exposes Home, Menu, Offers, Find us and More. More opens an accessible native bottom sheet for account/rewards, the brand story and the legal hub. The basket action is lifted above the dock to avoid overlap. Desktop navigation remains in the header.
 
-Menu discovery is appetite-led: prominent food photography where an approved product match exists, product type and tag, concise description, readable UGX reference price and clear customisation/add actions. The home page shows featured meals immediately after the hero.
+Menu discovery is appetite-led: prominent food photography where an approved product match exists, product type and tag, concise description, readable UGX reference price and clear view-meal/add actions without invented modifier pricing. The home page shows featured meals immediately after the hero.
 
 ## Architecture
 
@@ -49,13 +49,17 @@ flowchart LR
 
 React 18 + JSX, Vite, React Router 6, Leaflet/OpenStreetMap, hand-written CSS, Zustand, i18next, Vitest, React Testing Library, Playwright, ESLint and Stylelint. No TypeScript, Tailwind, Redux, UI framework, CSS-in-JS or CI workflows.
 
+## Cloudflare Pages deployment
+
+Cloudflare Pages configuration is included. Use Git integration with `main` as production and `perez` as preview. Build command: `npm run build`; output directory: `dist`; Node.js: `22.23.4`. Follow [Cloudflare Pages deployment](docs/cloudflare-pages.md) for dashboard values, environment variables, preview indexing and custom-domain setup.
+
 ## Local development
 
 ```bash
 npm install
 npm run dev
-npm run check
-npm run test:e2e
+npm run check:all
+npm run pages:dev
 ```
 
 Copy .env.example only for approved media or integrations. Never put secrets in VITE_* variables.
@@ -68,7 +72,7 @@ Copy .env.example only for approved media or integrations. Never put secrets in 
 ## Data, rights and integration status
 
 - Branch directory: a working compilation from an older KFC Uganda locator snapshot, later KFC Uganda branch announcements and public business/host-premises records. It contains 28 publicly identified records; 22 have mappable coordinates and six remain unpinned. KFC Uganda announced Jinja as its 28th store in October 2026, Monitor reported 28 branches on November 6, and KFC Uganda then announced Mbarara at Shell Buffalo in December. The present total and complete franchise directory need confirmation. Approximate pins are not exact storefront entrances.
-- Menu prices and product descriptions are public-reference snapshots, not a live POS feed; confirm before launch.
+- The menu has 13 curated sample items, not the complete KFC Uganda catalogue. KFC's public menu taxonomy includes additional collections such as For Me, For Us, For Everyone, Twisters and KFC Voucher. Sample prices/descriptions are not a live POS feed; confirm before launch.
 - Selected KFC Uganda/Tictuk food-photo references are used. Public CDN access is not a commercial reuse licence. Products without a verified matching approved image show a designed photo-pending state rather than an unrelated meal.
 - Licensed KFC fonts and approved kitchen footage were not supplied; temporary type placeholders are used and video remains disabled unless an approved URL is configured.
 - Mobile Money, Airtel Money, card and pickup cash are modelled only. No payment is processed.
@@ -80,7 +84,7 @@ Copy .env.example only for approved media or integrations. Never put secrets in 
 
 ## Documentation
 
-See docs for brand, colour, layout, motion, media, accessibility, performance, SEO, security, decisions, problems and backlog. See [mobile and product thinking](docs/mobile-and-product-thinking.md) for navigation and product UX decisions.
+See docs for brand, colour, layout, motion, media, accessibility, performance, SEO, security, decisions, problems and backlog. See [mobile and product thinking](docs/mobile-and-product-thinking.md) for navigation and product UX decisions, and [Cloudflare Pages deployment](docs/cloudflare-pages.md) for hosting setup.
 
 ## License
 
