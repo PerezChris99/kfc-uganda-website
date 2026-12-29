@@ -67,7 +67,7 @@ export default function Menu(){
  };
 
  return <>
-  <PageShell className="catalogue-page menu-catalogue-page" eyebrow="KFC Uganda · Menu" title="Explore the KFC Uganda menu" intro="Every listed item, ordered from lowest to highest reference price. Select a category or search to narrow the menu.">
+  <PageShell className="catalogue-page menu-catalogue-page" eyebrow="KFC Uganda · Menu" title="Explore the KFC Uganda menu" intro="95 items, sorted by price. Filter or search the menu.">
    <div className="menu-toolbar">
     <div className="menu-toolbar-spacer" aria-hidden="true"/>
     <nav className="menu-filters" aria-label="Menu categories">
