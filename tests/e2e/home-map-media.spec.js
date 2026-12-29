@@ -33,11 +33,12 @@ test('homepage sections follow an editorial discovery sequence and stay responsi
   const layout=await page.evaluate(()=>({
    documentWidth:document.documentElement.scrollWidth,
    viewportWidth:document.documentElement.clientWidth,
-   sections:Array.from(document.querySelectorAll('.home-signature-section,.home-category-section,.home-story-section,.home-branch-section')).map(node=>node.className.split(' ')[0]),
+   sections:['.home-signature-section','.home-category-section','.home-story-section','.home-branch-section'].map(selector=>({selector,top:document.querySelector(selector)?.getBoundingClientRect().top??-1})),
    cards:Array.from(document.querySelectorAll('.home-feature-card')).map(node=>({width:node.getBoundingClientRect().width,height:node.getBoundingClientRect().height}))
   }));
   expect(layout.documentWidth).toBeLessThanOrEqual(layout.viewportWidth);
-  expect(layout.sections).toEqual(['home-signature-section','section','home-story-section','section']);
+  expect(layout.sections.map(section=>section.selector)).toEqual(['.home-signature-section','.home-category-section','.home-story-section','.home-branch-section']);
+  expect(layout.sections.every((section,index)=>section.top>=0&&(index===0||section.top>layout.sections[index-1].top))).toBe(true);
   expect(layout.cards).toHaveLength(3);
   expect(layout.cards.every(card=>card.width>0&&card.height>=250)).toBe(true);
  }
