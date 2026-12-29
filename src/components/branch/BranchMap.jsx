@@ -126,9 +126,12 @@ export default function BranchMap({branches, selectedBranchId, onSelectBranch, d
     mapState.current.map = map;
     requestAnimationFrame(() => map.invalidateSize());
     const resize = () => map.invalidateSize();
+    const resizeObserver = typeof ResizeObserver!=='undefined' ? new ResizeObserver(resize) : null;
+    if(resizeObserver && mapElement.current)resizeObserver.observe(mapElement.current);
     window.addEventListener('resize', resize);
     return () => {
       window.removeEventListener('resize', resize);
+      resizeObserver?.disconnect();
       requestRef.current?.abort();
       map.remove();
       mapState.current = {map: null, markers: new Map(), routeLayers: [], userLayers: []};
