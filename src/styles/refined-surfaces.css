@@ -107,6 +107,33 @@
   border-radius: 2px !important;
 }
 
+:is(
+  .card,
+  .menu-card,
+  .offer-tile,
+  .branch-card,
+  .reward-tier,
+  .reward-progress,
+  .reward-hero,
+  .reward-catalogue article,
+  .mobile-more-sheet,
+  .dialog
+) {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+.reward-tier[data-level="middle"],
+.reward-tier[data-level="top"] {
+  border-color: var(--border-subtle) !important;
+  border-top-color: var(--border-subtle) !important;
+  background: var(--surface-raised);
+}
+
+:is(.payment-option[aria-pressed="true"], .filter-pill[aria-current], .filter-pill[aria-pressed="true"]) {
+  border-color: var(--border-subtle) !important;
+}
+
 .site-header,
 .mobile-dock,
 .mobile-more-sheet,
