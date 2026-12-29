@@ -718,6 +718,7 @@
 .locations-page .locator-directory {
  display:flex;
  flex-direction:column;
+ max-height:none;
  gap:12px;
 }
 .locations-page .locator-directory>.section-heading {
