@@ -244,7 +244,6 @@ test('locations search and map remain responsive across small phones and tablets
   await expect(page.locator('.branch-map-shell')).toBeVisible();
   const dimensions=await page.evaluate(()=>({scrollWidth:document.documentElement.scrollWidth,innerWidth:innerWidth}));
   expect(dimensions.scrollWidth).toBeLessThanOrEqual(dimensions.innerWidth);
-  if(width<=820)await page.getByRole('button',{name:'Branches',exact:true}).click();
   const search=page.getByRole('searchbox',{name:'Search the store list'});
   await expect(search).toBeVisible();
   const searchWidth=await search.evaluate(node=>node.getBoundingClientRect().width);
@@ -314,7 +313,7 @@ test('locations map and branch directory sit side by side on desktop and stack o
  for(const width of [1440,1024,820,390]){
   await page.setViewportSize({width,height:900});
   await page.goto('/locations/');
-  if(width<=820)await page.getByRole('button',{name:'Branches',exact:true}).click();
+  await expect(page.locator('.locator-workspace')).toBeVisible();
   const geometry=await page.evaluate(()=>{
    const map=document.querySelector('.locator-map-column').getBoundingClientRect();
    const directory=document.querySelector('.locator-directory').getBoundingClientRect();
@@ -330,19 +329,23 @@ test('locations map and branch directory sit side by side on desktop and stack o
  }
 });
 
-test('mobile locator switches between map and branch list, then returns to the selected pin',async({page})=>{
+test('mobile locations keeps map above branches and selecting a branch highlights its pin',async({page})=>{
  await page.setViewportSize({width:390,height:844});
  await page.goto('/locations/');
  const workspace=page.locator('.locator-workspace');
- await expect(page.getByRole('button',{name:'Map',exact:true})).toBeVisible();
- await expect(workspace.locator('.locator-map-column')).toBeVisible();
- await expect(workspace.locator('.locator-directory')).toBeHidden();
- await page.getByRole('button',{name:'Branches',exact:true}).click();
- await expect(workspace.locator('.locator-directory')).toBeVisible();
- await expect(workspace.locator('.locator-map-column')).toBeHidden();
- const branch=page.locator('.branch-card').filter({has:page.getByRole('button',{name:'Choose branch'})}).first();
+ await expect(workspace).toBeVisible();
+ const map=workspace.locator('.locator-map-column');
+ const directory=workspace.locator('.locator-directory');
+ await expect(map).toBeVisible();
+ await expect(directory).toBeVisible();
+ const positions=await page.evaluate(()=>{
+  const map=document.querySelector('.locator-map-column').getBoundingClientRect();
+  const list=document.querySelector('.locator-directory').getBoundingClientRect();
+  return {mapBottom:map.bottom,listTop:list.top};
+ });
+ expect(positions.listTop).toBeGreaterThan(positions.mapBottom-20);
+ const branch=page.getByRole('article',{name:'KFC Kitetika'});
  await branch.getByRole('button',{name:'Choose branch'}).click();
- await expect(workspace).toHaveAttribute('data-mobile-view','map');
- await expect(workspace.locator('.locator-map-column')).toBeVisible();
- await expect(workspace.locator('.locator-directory')).toBeHidden();
+ await expect(branch).toHaveAttribute('data-selected','true');
+ await expect(page.locator('.kfc-map-pin.is-selected')).toBeVisible();
 });
