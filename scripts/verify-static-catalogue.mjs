@@ -9,8 +9,8 @@ const offers=JSON.parse(await readFile(join(root,'src/data/offers.json'),'utf8')
 const items=menu.items||[];
 const photographed=items.filter(item=>item.imageUrl).length;
 const missing=items.length-photographed;
-const pages=Math.ceil(items.length/12);
-const routeFor=(page)=>page===1?join(dist,'menu','index.html'):join(dist,'menu','page',String(page),'index.html');
+const pages=1;
+const routeFor=()=>join(dist,'menu','index.html');
 let totalCards=0,totalImages=0,totalFallbacks=0;
 for(let page=1;page<=pages;page++){
  const html=await readFile(routeFor(page),'utf8');
@@ -39,7 +39,4 @@ for(const item of items){
  const route='/menu/'+encodeURIComponent(item.slug)+'/';
  if(!sitemap.includes(route))throw new Error('Sitemap is missing product route '+route+'.');
 }
-for(let page=2;page<=pages;page++){
- if(!sitemap.includes('/menu/page/'+page+'/'))throw new Error('Sitemap is missing menu page '+page+'.');
-}
-process.stdout.write('Static catalogue verification passed: '+items.length+' menu cards across '+pages+' pages; '+totalImages+' product images; '+totalFallbacks+' explicit photo fallbacks; '+items.length+' product detail documents; '+offerCards+' image-backed offer cards; sitemap route coverage verified.');
+process.stdout.write('Static catalogue verification passed: '+items.length+' menu cards on one complete page; '+totalImages+' product images; '+totalFallbacks+' explicit photo fallbacks; '+items.length+' product detail documents; '+offerCards+' image-backed offer cards; sitemap route coverage verified.');
