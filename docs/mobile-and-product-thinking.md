@@ -13,7 +13,7 @@ The home page moves featured meal choices immediately below the hero. The three 
 ## Legal pages
 The footer exposes the legal hub and each individual page. The set includes privacy, terms, cookies, delivery/pickup, cancellations/refunds, allergens/nutrition, accessibility and brand/legal notice. All are marked as drafts requiring franchise and legal approval. Official operator details, refund windows, retention periods, contact addresses and allergy guarantees are not invented.
 
-## Verification still required
+## Catalogue navigation\nThe menu is price-sorted and paginated at 12 products per page. React route links and generated static HTML use the same eight-page sequence for the 95-record reference catalogue; all item links remain available without JavaScript. Search and category filters remain JavaScript-dependent.\n\n## Verification still required
 - Install, build, lint, unit tests and desktop/mobile Playwright tests.
 - Visual checks at 320, 375, 390, 430, 768, 1024 and 1440 CSS-pixel widths, plus real iOS Safari and Android Chrome.
 - VoiceOver/TalkBack, keyboard and focus testing for the More sheet, checkout and map.

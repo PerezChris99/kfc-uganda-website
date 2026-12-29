@@ -59,7 +59,7 @@ test('Follow your appetite shows every category without horizontal scrolling',as
 
 test('menu is searchable and renders product actions',async({page})=>{
  await page.goto('/menu');
- await expect(page.getByRole('heading',{name:/Explore the KFC Uganda menu/i})).toBeVisible();
+ await expect(page.getByRole('heading',{name:/Explore the menu/i})).toBeVisible();
  await page.getByLabel('Search the menu').fill('Kyamusa Bucket');
  await expect(page.locator('.menu-card h3 a',{hasText:'Kyamusa Bucket'})).toBeVisible();
  const kyamusaCard=page.locator('.menu-card').filter({has:page.getByRole('heading',{name:'Kyamusa Bucket'})});
@@ -114,8 +114,8 @@ test('legal hub links to the complete customer policy set',async({page})=>{
 
 test('Our Story uses sourced history and distinguishes Uganda milestones',async({page})=>{
  await page.goto('/story');
- await expect(page.getByRole('heading',{name:/A cook in Indiana/i})).toBeVisible();
- await expect(page.getByRole('heading',{name:/11 herbs/i}).first()).toBeVisible();
+ await expect(page.getByRole('heading',{name:/A Kentucky kitchen/i})).toBeVisible();
+ await expect(page.getByRole('heading',{name:/Eleven herbs/i}).first()).toBeVisible();
  await expect(page.getByText(/first official Kentucky Fried Chicken franchise opened in 1952/i)).toBeVisible();
  await expect(page.getByText(/10 December 2013.*Bugolobi, Kampala/i)).toBeVisible();
  await expect(page.getByRole('link',{name:/Find your nearest KFC/i})).toBeVisible();
@@ -123,7 +123,7 @@ test('Our Story uses sourced history and distinguishes Uganda milestones',async(
 
 test('Rewards page explains its concept status without fabricating a balance',async({page})=>{
  await page.goto('/account');
- await expect(page.getByRole('heading',{name:/Your rewards, not your points/i})).toBeVisible();
+ await expect(page.getByRole('heading',{name:/Rewards should feel simple/i})).toBeVisible();
  await expect(page.getByText(/Uganda availability is unconfirmed/i)).toBeVisible();
  await expect(page.getByText(/No live/i).first()).toBeVisible();
  await expect(page.getByRole('heading',{name:'Discover'})).toBeVisible();
@@ -134,6 +134,94 @@ test('Rewards page explains its concept status without fabricating a balance',as
 test('unknown routes do not fall through to the privacy notice',async({page})=>{
  await page.goto('/this-is-not-a-page');
  await expect(page.getByRole('heading',{name:/That page isn['’]t on the menu/i})).toBeVisible();
+});
+
+test('mobile header brand, Uganda label and controls never overlap',async({page})=>{
+ for(const width of [320,360,375,390,430]){
+  await page.setViewportSize({width,height:844});
+  await page.goto('/menu/');
+  const boxes=await page.evaluate(()=>{
+   const box=selector=>{const node=document.querySelector(selector),r=node.getBoundingClientRect();return {left:r.left,right:r.right,width:r.width};};
+   return {
+    brand:box('.site-header .brand'),
+    location:box('.site-header .brand-location'),
+    actions:box('.site-header .header-actions'),
+    language:box('.site-header .language-switcher'),
+    theme:box('.site-header .theme-switcher'),
+    documentWidth:document.documentElement.scrollWidth,
+    viewportWidth:innerWidth
+   };
+  });
+  expect(boxes.brand.width).toBeGreaterThan(0);
+  expect(boxes.location.width).toBeGreaterThan(0);
+  expect(boxes.brand.right).toBeLessThanOrEqual(boxes.actions.left+1);
+  expect(boxes.language.right).toBeLessThanOrEqual(boxes.theme.left+1);
+  expect(boxes.actions.right).toBeLessThanOrEqual(width+1);
+  expect(boxes.documentWidth).toBeLessThanOrEqual(boxes.viewportWidth);
+ }
+});
+
+test('mobile navigation and menu filters stay in document flow',async({page})=>{
+ await page.setViewportSize({width:375,height:812});
+ await page.goto('/menu/');
+ const dock=page.getByRole('navigation',{name:'Primary mobile navigation'});
+ await expect(dock).toBeVisible();
+ const dockPosition=await dock.evaluate(node=>getComputedStyle(node).position);
+ const toolbarPosition=await page.locator('.menu-toolbar').evaluate(node=>getComputedStyle(node).position);
+ expect(dockPosition).toBe('static');
+ expect(toolbarPosition).toBe('static');
+ const firstCard=page.locator('.menu-grid > .menu-card').first();
+ await expect(firstCard).toBeVisible();
+ await page.evaluate(()=>window.scrollTo(0,500));
+ expect(await dock.evaluate(node=>getComputedStyle(node).position)).toBe('static');
+ await expect(firstCard).toBeVisible();
+});
+
+test('non-home page titles and subtitles are centred and remain on one line',async({page})=>{
+ for(const width of [320,360,390,768,1440]){
+  await page.setViewportSize({width,height:900});
+  for(const route of ['/menu/','/offers/','/locations/','/checkout/','/legal/','/account/','/story/']){
+   await page.goto(route);
+   const heading=route==='/account/'?page.locator('.reward-hero h1'):route==='/story/'?page.locator('.story-opening-copy h1'):page.locator('.page-shell > .section-heading h1');
+   await expect(heading).toBeVisible();
+   const metrics=await heading.evaluate(node=>({height:node.getBoundingClientRect().height,lineHeight:parseFloat(getComputedStyle(node).lineHeight),whiteSpace:getComputedStyle(node).whiteSpace,textAlign:getComputedStyle(node).textAlign}));
+   expect(metrics.whiteSpace).toBe('nowrap');
+   expect(metrics.height).toBeLessThanOrEqual(metrics.lineHeight*1.25);
+   expect(metrics.textAlign).toBe('center');
+  }
+ }
+});
+
+test('branch directory and policy section headings are centred',async({page})=>{
+ await page.goto('/locations/');
+ for(const selector of ['.locator-intro-copy h2','.branch-directory > .section-heading h2']){
+  const heading=page.locator(selector);
+  await expect(heading).toBeVisible();
+  await expect.poll(()=>heading.evaluate(node=>getComputedStyle(node).textAlign)).toBe('center');
+ }
+ await page.goto('/privacy/');
+ const policyHeading=page.locator('.legal-copy > section > h2').first();
+ await expect(policyHeading).toBeVisible();
+ await expect.poll(()=>policyHeading.evaluate(node=>getComputedStyle(node).textAlign)).toBe('center');
+});
+
+test('Rewards introduction is compact and the Corbin origin section follows the opening closely',async({page})=>{
+ await page.setViewportSize({width:390,height:844});
+ await page.goto('/account/');
+ const rewards=page.locator('.reward-hero');
+ await expect(rewards.getByRole('heading',{name:'Rewards should feel simple.'})).toBeVisible();
+ const rewardsMetrics=await rewards.evaluate(node=>({height:node.getBoundingClientRect().height,padding:getComputedStyle(node).paddingTop}));
+ expect(rewardsMetrics.height).toBeLessThan(330);
+ expect(parseFloat(rewardsMetrics.padding)).toBeLessThanOrEqual(20);
+ await page.goto('/story/');
+ await expect(page.locator('.story-opening')).toBeVisible();
+ await expect(page.locator('.spice-scene')).toBeVisible();
+ const gap=await page.evaluate(()=>{
+  const opening=document.querySelector('.story-opening').getBoundingClientRect();
+  const origin=document.querySelector('.spice-scene').getBoundingClientRect();
+  return origin.top-opening.bottom;
+ });
+ expect(gap).toBeLessThanOrEqual(48);
 });
 
 for(const viewport of [

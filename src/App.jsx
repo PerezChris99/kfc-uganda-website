@@ -47,7 +47,7 @@ function LocaleSync(){
 export default function App(){
  return <>
   <LocaleSync/>
-  <SkipLink/><Header/><div id="back-to-top-threshold" className="back-to-top-threshold" aria-hidden="true"/>
+  <SkipLink/><Header/><MobileNav/><div id="back-to-top-threshold" className="back-to-top-threshold" aria-hidden="true"/>
   <main id="main-content" tabIndex="-1">
    <Suspense fallback={<div className="route-fallback" role="status">Opening the Colonel’s kitchen…</div>}>
     <Routes>
@@ -93,6 +93,6 @@ export default function App(){
     </Routes>
    </Suspense>
   </main>
-  <Footer/><MobileNav/><BackToTop/>
+  <Footer/><BackToTop/>
  </>;
 }

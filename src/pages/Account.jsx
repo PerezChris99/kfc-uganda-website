@@ -29,12 +29,12 @@ export default function Account(){
   <section className="reward-hero" aria-labelledby="reward-title">
    <div className="stack">
     <p className="story-year">KFC REWARDS · CONCEPT FOR UGANDA</p>
-    <h1 id="reward-title">Your rewards,<br/>not your points.</h1>
-    <p className="reward-hero-copy">A rewards experience should make the next good moment easy to understand. See the idea, check what is available locally, and keep your account in one place.</p>
+    <h1 id="reward-title">Rewards should feel simple.</h1>
+    <p className="reward-hero-copy">A clear place for eligible offers, experiences and member benefits—once a KFC Uganda programme is confirmed.</p>
     <div className="reward-actions"><a className="button" href="#join-form">Join / Sign in</a><a className="button button--secondary" href="#how-it-works">How it works</a></div>
    </div>
    <div className="reward-progress" aria-label="Rewards progress is unavailable until a KFC Uganda account connection is approved">
-    <div className="reward-progress-ring"><span className="reward-progress-label">No live<br/>balance</span></div>
+    <div className="reward-progress-ring"><span className="reward-progress-label">No live balance</span></div>
     <strong>Progress appears here</strong>
     <p>Account and mission data are not connected in this concept.</p>
    </div>

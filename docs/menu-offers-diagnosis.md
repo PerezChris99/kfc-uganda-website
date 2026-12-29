@@ -11,10 +11,13 @@
 - **Browser evidence:** the external web retrieval tool could not open the live production or Netlify preview URLs, so no direct live-site DevTools or HTTP image-status capture is claimed. The built application was verified with Chromium in GitHub Actions: targeted checks at 375×812 and 1440×900, theme switching, hero cycling, plus the complete route suite at mobile 390×844, tablet 768×1024 and desktop 1440×900.
 - **Netlify preview:** ready, deploy `6b33cc5ee26bbf990b1b6f4d`, https://deploy-preview-14--kfc-uganda-web.netlify.app/.
 
-## Summary
+## Historical baseline summary
 
-The production source has a direct explanation for the blank menu and offers: menu and offer photos are served from `glovo.dhmedia.io`, but the deployed Content Security Policy did not allow that host in `img-src`. The two card components then removed a card when its image failed. Separately, the menu page intentionally filtered the 95-record catalogue down to its 61 photo-backed records, and the original offers JSON contained only three records. The implementation now allows the Glovo image host, keeps every menu record visible with an explicit missing-photo treatment where no matched image exists, expands the sourced offer highlights to five image-backed items, and enforces source/image consistency during the static build. The hero now uses a single 5-second interval with a functional index/ref update, retains tab-hidden and off-screen suspension, respects reduced motion, and contains no pause or dot controls. The CSS now wraps category pills and gives search a 320–560px desktop width. **Three of the eight requested offer references still have no product-matched image, 34 menu items still lack photography, and the hero asset set contains seven rather than ten distinct high-resolution images. Those media gaps are explicitly not fabricated.**
+This section documents the earlier production baseline at commit `878ab633…` before the subsequent catalogue and layout work. Its original counts (61 image URLs, 34 missing images, and three offers) are historical, not the current site state. The later implementation has 95 menu records, 68 image URLs and 27 explicit photo-pending fallbacks, plus five image-backed menu references on the Offers page. The current menu uses 12 products per page across eight pages. See the subsequent UI redesign section at the end of this document for the current implementation summary.
 
+At the historical baseline, the menu and offer photos used `glovo.dhmedia.io`, which was not permitted by the deployed Content Security Policy's `img-src`. The original menu page filtered out products without an image URL, and the card components removed cards when a photo failed. This report records that earlier root-cause analysis and the resulting fixes; it should not be used as the current catalogue coverage statement.
+
+The current photo-pending treatment deliberately avoids using unrelated or duplicated food photographs. Asset rights, KFC/Yum/franchise approval, branch/POS verification and live transaction integrations remain external release gates.
 ## Diagnostic method and baseline evidence
 
 ### Production /menu
@@ -323,3 +326,17 @@ The CI/build/browser checks are green, but this does not manufacture assets that
 - **External live-site browser capture:** Playwright verified the built app and route behaviors in CI; the external web retrieval tool could not open the Netlify preview or production URLs in this session. Netlify's successful build/deploy status and the automated browser run are recorded separately; no manual live-site HTTP/image status counts are claimed.
 
 The Glovo host being permitted by CSP is a technical loading fix, not a grant of commercial image rights. Confirm usage rights before public commercial publication.
+
+## Subsequent UI redesign — 29 December 2026
+
+The following changes are on the existing perez development branch and supersede the previous one-page catalogue layout described in this historical diagnosis:
+
+- Menu browsing now uses 12 products per page, with price order preserved across all eight pages for 95 records (the last page contains 11).
+- Generated static menu documents, English and partial Luganda routes, canonical/previous/next metadata and sitemap entries follow the same pagination; the static verifier checks that every product appears exactly once.
+- Interior page titles and short subheadings use a centred, single-line treatment. The home page keeps its editorial composition.
+- The mobile header is compacted to separate the KFC/UGANDA brand lockup from language and theme controls.
+- Menu filter controls are not sticky on mobile. The five-destination More navigation is moved into normal document flow rather than floating above page content; the More dialog is activated separately.
+- Rewards uses a shorter one-line heading and more compact top panel. The Story introduction and transition into the Corbin, Kentucky origin scene use shorter original copy and reduced section spacing.
+- Product photo availability remains unchanged: 68 of 95 catalogue entries have image URLs and 27 retain a deliberate photo-pending state. No unrelated image has been substituted.
+
+The work is not accepted until the newest perez revision passes ESLint, Stylelint, Vitest, production build, static catalogue verification and Playwright at mobile, tablet and desktop widths. A previous green run predates these changes and is not evidence for this redesign. The Netlify Deploy Preview is a review target; do not publish to production before the current checks pass.

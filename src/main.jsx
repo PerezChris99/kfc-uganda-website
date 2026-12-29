@@ -15,7 +15,14 @@ import './styles/product-experience.css';
 import './styles/legal.css';
 import './styles/mobile-first.css';
 import './styles/utilities.css';
-createRoot(document.getElementById('root')).render(<React.StrictMode><BrowserRouter><App/></BrowserRouter></React.StrictMode>);
+import './styles/menu-experience.css';
 import './styles/brand-refresh.css';
 import './styles/theme-system.css';
-import './styles/menu-experience.css';
+
+createRoot(document.getElementById('root')).render(
+ <React.StrictMode>
+  <BrowserRouter>
+   <App/>
+  </BrowserRouter>
+ </React.StrictMode>
+);
