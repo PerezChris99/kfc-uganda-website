@@ -5,7 +5,7 @@ import {loadEnv} from 'vite';
 
 const env=loadEnv('production',process.cwd(),'VITE_');
 const siteUrl=(env.VITE_SITE_URL||'https://kfc-uganda-web.pages.dev').replace(/\/+$/,'');
-const indexable=env.VITE_SITE_INDEXABLE!=='false';
+const indexable=env.VITE_SITE_INDEXABLE==='true';
 const outputDirectory=resolve(process.cwd(),'dist');
 const indexPath=resolve(outputDirectory,'index.html');
 await access(indexPath);

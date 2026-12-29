@@ -6,7 +6,7 @@ const defaultSiteUrl='https://kfc-uganda-web.pages.dev';
 export default defineConfig(({mode})=>{
  const env=loadEnv(mode,process.cwd(),'VITE_');
  const siteUrl=(env.VITE_SITE_URL||defaultSiteUrl).replace(/\/+$/,'');
- const robotsDirective=env.VITE_SITE_INDEXABLE==='false'?'noindex,nofollow':'index,follow';
+ const robotsDirective=env.VITE_SITE_INDEXABLE==='true'?'index,follow':'noindex,nofollow';
 
  return {
   plugins:[

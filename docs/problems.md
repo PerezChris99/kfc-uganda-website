@@ -5,7 +5,7 @@
 | KFC-001 | P2 | Repo slug differs from brief | Work remains in accessible repo kfc-uganda-website; brief-named kfc-uganda-web was not accessible | Open — confirm/rename repository |
 | KFC-002 | P2 | Licensed KFC fonts unavailable | DM Serif Display + Inter remain placeholders | Open — approved font files |
 | KFC-003 | P2 | Approved hero footage unavailable | Poster-first hero; optional video requires approved URL | Open — supply footage |
-| KFC-004 | P2 | Menu data and modifiers are not live | Public-reference prices and demo modifier choices disclosed | Open — franchise POS menu and modifiers |
+| KFC-004 | P2 | Menu data and modifiers are not live | Public-reference prices disclosed; no product modifiers are offered until the verified branch-specific menu feed is connected | Open — franchise POS menu and modifiers |
 | KFC-005 | P2 | Product photography incomplete | Food-first product layout uses matching public photos where known; missing product photos remain explicitly pending | Open — full approved SKU image set |
 | KFC-006 | P2 | Media reuse rights not confirmed | KFC/Tictuk photo references are documented as temporary | Open — written KFC/Yum permission |
 | KFC-007 | P2 | Nutrition/allergen matrix absent | Product detail and dedicated legal notice disclose missing verified data | Open — approved ingredients/allergen/nutrition matrix |

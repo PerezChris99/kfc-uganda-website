@@ -2,7 +2,7 @@
 
 ## Recommended deployment model
 
-Use **Cloudflare Pages with Git integration**. Do not start with Direct Upload: Cloudflare treats those project types differently and does not let a Direct Upload project be converted into a Git-integrated project later.
+Use **Cloudflare Pages with Git integration**. Choose Git integration up front; Cloudflare documents that a Git-integrated Pages project cannot later switch to Direct Upload.
 
 | Setting | Value |
 |---|---|
@@ -25,7 +25,7 @@ If Cloudflare reports that the project name is unavailable, choose another uniqu
 3. Authorize Cloudflare Pages to access the GitHub repository `PerezChris99/kfc-uganda-website`.
 4. Select the repository and set the build values from the table above.
 5. Set `main` as the production branch. Do not let the branch first pushed become production by accident.
-6. Under **Settings → Builds → Branch control**, enable preview deployments for the `perez` branch (or use a custom-branch allow-list containing `perez`).
+6. Under **Settings → Build → Branch control**, enable preview deployments for the `perez` branch (or use a custom-branch allow-list containing `perez`).
 7. Save and deploy. Cloudflare will build `main` as the production branch and `perez` as a preview; preview commits do not replace production.
 
 ## Environment variables
@@ -44,13 +44,14 @@ Add these in **Settings → Variables and Secrets** for the relevant deployment 
 
 All `VITE_*` values are public build-time configuration and are embedded in client-side assets. Never put API keys, Cloudflare tokens, payment credentials, private signing keys or other secrets in them.
 
-The build generates `sitemap.xml` and `robots.txt` using `VITE_SITE_URL`. Preview builds set `VITE_SITE_INDEXABLE=false`, which emits a `noindex,nofollow` robots meta tag and a disallow-all `robots.txt`. Production builds should set it to `true`.
+The build generates `sitemap.xml` and `robots.txt` using `VITE_SITE_URL`. Unconfigured builds default to `noindex,nofollow`. Preview builds should set `VITE_SITE_INDEXABLE=false`, which emits a disallow-all `robots.txt`; production should explicitly set it to `true` only after the approved production domain is connected.
 
 ## SPA routing, headers and caching
 
 - Cloudflare Pages serves the root `index.html` for missing paths on a static SPA, provided there is no top-level `404.html`. This project intentionally does not ship a root `404.html`; React Router handles unknown routes and shows the designed 404 page.
 - `public/_headers` is copied into `dist`. It defines the security policy, HSTS, referrer policy, permissions policy and cache rules. Fingerprinted Vite assets under `/assets/*` receive a one-year immutable cache; HTML is revalidated. The build script recalculates the CSP SHA-256 hash for the domain-expanded JSON-LD block so changing `VITE_SITE_URL` does not leave a stale policy hash.
 - No Pages Functions, Worker runtime, server-side API or database binding is currently required.
+- If approved hero footage is later hosted outside `cdn.tictuk.com`, add that exact HTTPS origin to `media-src` in `public/_headers` before enabling the video.
 
 ## Local Cloudflare preview
 
