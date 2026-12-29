@@ -25,7 +25,7 @@ export default function Menu(){
  const active=categoryFor(rawCategory);
  const [searchInput,setSearchInput]=useState(query);
  const [debounced,setDebounced]=useState(query);
- const items=useMemo(()=>[...menuData.items].sort((a,b)=>a.price-b.price||a.name.localeCompare(b.name)),[]);
+ const items=useMemo(()=>[...menuData.items].sort((a,b)=>(a.priceRange?.[0]??a.price)-(b.priceRange?.[0]??b.price)||a.name.localeCompare(b.name)),[]);
  const counts=useMemo(()=>Object.fromEntries(CATEGORIES.map(category=>[category,items.filter(item=>item.category===category).length])),[items]);
 
  useEffect(()=>setSearchInput(query),[query]);
