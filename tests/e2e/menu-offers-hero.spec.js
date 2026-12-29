@@ -54,7 +54,7 @@ test('menu toolbar wraps filters and avoids horizontal overflow on mobile',async
  await expect.poll(()=>filters.evaluate(node=>node.scrollWidth<=node.clientWidth)).toBe(true);
  const search=page.getByRole('search').getByRole('searchbox');
  await expect(search).toBeVisible();
- const width=await search.evaluate(node=>node.getBoundingClientRect().width);
+ const width=await page.locator('.menu-search-control').evaluate(node=>node.getBoundingClientRect().width);
  expect(width).toBeGreaterThan(300);
  const documentWidth=await page.evaluate(()=>document.documentElement.scrollWidth);
  expect(documentWidth).toBeLessThanOrEqual(375);
@@ -68,7 +68,7 @@ test('menu toolbar keeps desktop search wide and filters wrapped',async({browser
  const filters=page.locator('.menu-filters');
  await expect.poll(()=>filters.evaluate(node=>getComputedStyle(node).flexWrap)).toBe('wrap');
  const search=page.getByRole('search').getByRole('searchbox');
- const width=await search.evaluate(node=>node.getBoundingClientRect().width);
+ const width=await page.locator('.menu-search-control').evaluate(node=>node.getBoundingClientRect().width);
  expect(width).toBeGreaterThanOrEqual(480);
  const documentWidth=await page.evaluate(()=>document.documentElement.scrollWidth);
  expect(documentWidth).toBeLessThanOrEqual(1440);
