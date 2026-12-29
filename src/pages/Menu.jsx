@@ -89,7 +89,6 @@ export default function Menu(){
  return <>
   <PageShell className="catalogue-page menu-catalogue-page" eyebrow="KFC Uganda · Menu" title="Explore the menu" intro={menuData.items.length+' KFC Uganda favourites, sorted by reference price.'}>
    <div className="menu-toolbar">
-    <div className="menu-toolbar-spacer" aria-hidden="true"/>
     <nav className="menu-filters" aria-label="Menu categories">
      <button className="filter-pill" type="button" aria-current={active==='All'?'true':undefined} onClick={()=>setCategory('All')}>All <span>({items.length})</span></button>
      {CATEGORIES.map(category=><button className="filter-pill" type="button" key={category} aria-current={active===category?'true':undefined} onClick={()=>setCategory(category)}>{category} <span>({counts[category]||0})</span></button>)}

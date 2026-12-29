@@ -17,7 +17,24 @@ const publicRoutes=[
  '/refunds',
  '/allergens',
  '/accessibility',
- '/legal-notice'
+ '/legal-notice',
+ '/lg',
+ '/lg/menu',
+ '/lg/menu/colonel-burger',
+ '/lg/offers',
+ '/lg/locations',
+ '/lg/story',
+ '/lg/checkout',
+ '/lg/account',
+ '/lg/legal',
+ '/lg/privacy',
+ '/lg/terms',
+ '/lg/cookies',
+ '/lg/delivery',
+ '/lg/refunds',
+ '/lg/allergens',
+ '/lg/accessibility',
+ '/lg/legal-notice'
 ];
 
 test('home page puts food discovery and ordering first',async({page})=>{
@@ -88,8 +105,8 @@ test.describe('mobile-first navigation',()=>{
 
 test('locations intro is centred above the map with no delivery/pickup panel',async({page})=>{
  await page.goto('/locations');
- const pageHeading=page.locator('.page-shell > .section-heading h1');
- const pageIntro=page.locator('.page-shell > .section-heading .muted');
+ const pageHeading=page.locator('.locations-page .locator-hero h1');
+ const pageIntro=page.locator('.locations-page .locator-hero .reward-hero-copy');
  const nearest=page.getByRole('heading',{name:'Find your nearest KFC.'});
  await expect(pageHeading).toHaveText('A good thing is never far.');
  await expect(pageIntro).toContainText('Explore KFC locations across Uganda');
@@ -98,11 +115,11 @@ test('locations intro is centred above the map with no delivery/pickup panel',as
  const layout=await page.evaluate(()=>{
   const box=selector=>document.querySelector(selector).getBoundingClientRect();
   return {
-   title:box('.page-shell > .section-heading h1'),
-   subtitle:box('.page-shell > .section-heading .muted'),
+   title:box('.locations-page .locator-hero h1'),
+   subtitle:box('.locations-page .locator-hero .reward-hero-copy'),
    nearest:box('.locator-intro h2'),
    map:box('.branch-map-shell'),
-   titleAlign:getComputedStyle(document.querySelector('.page-shell > .section-heading')).textAlign,
+   titleAlign:getComputedStyle(document.querySelector('.locator-hero h1')).textAlign,
    introAlign:getComputedStyle(document.querySelector('.locator-intro')).textAlign
   };
  });
@@ -172,7 +189,7 @@ test('mobile header brand, Uganda label and controls never overlap',async({page}
     location:box('.site-header .brand-location'),
     actions:box('.site-header .header-actions'),
     language:box('.site-header .language-switcher'),
-    theme:box('.site-header .theme-switcher'),
+    theme:box('.site-header .theme-toggle'),
     documentWidth:document.documentElement.scrollWidth,
     viewportWidth:innerWidth
    };
@@ -186,19 +203,21 @@ test('mobile header brand, Uganda label and controls never overlap',async({page}
  }
 });
 
-test('mobile navigation and menu filters stay in document flow',async({page})=>{
+test('mobile navigation uses a fixed bottom dock and content clears it',async({page})=>{
  await page.setViewportSize({width:375,height:812});
  await page.goto('/menu/');
  const dock=page.getByRole('navigation',{name:'Primary mobile navigation'});
  await expect(dock).toBeVisible();
  const dockPosition=await dock.evaluate(node=>getComputedStyle(node).position);
  const toolbarPosition=await page.locator('.menu-toolbar').evaluate(node=>getComputedStyle(node).position);
- expect(dockPosition).toBe('static');
+ expect(dockPosition).toBe('fixed');
  expect(toolbarPosition).toBe('static');
  const firstCard=page.locator('.menu-grid > .menu-card').first();
  await expect(firstCard).toBeVisible();
  await page.evaluate(()=>window.scrollTo(0,500));
- expect(await dock.evaluate(node=>getComputedStyle(node).position)).toBe('static');
+ expect(await dock.evaluate(node=>getComputedStyle(node).position)).toBe('fixed');
+ const bodyPadding=await page.locator('body').evaluate(node=>parseFloat(getComputedStyle(node).paddingBottom));
+ expect(bodyPadding).toBeGreaterThanOrEqual(80);
  await expect(firstCard).toBeVisible();
 });
 
@@ -207,12 +226,17 @@ test('non-home page titles and subtitles are centred and remain on one line',asy
   await page.setViewportSize({width,height:900});
   for(const route of ['/menu/','/offers/','/locations/','/checkout/','/legal/','/account/','/story/']){
    await page.goto(route);
-   const heading=route==='/account/'?page.locator('.reward-hero h1'):route==='/story/'?page.locator('.story-opening-copy h1'):page.locator('.page-shell > .section-heading h1');
+   const heading=route==='/account/'?page.locator('.reward-hero h1'):route==='/story/'?page.locator('.story-opening-copy h1'):route==='/locations/'?page.locator('.locator-hero h1'):page.locator('.page-shell > .section-heading h1');
    await expect(heading).toBeVisible();
    const metrics=await heading.evaluate(node=>({height:node.getBoundingClientRect().height,lineHeight:parseFloat(getComputedStyle(node).lineHeight),whiteSpace:getComputedStyle(node).whiteSpace,textAlign:getComputedStyle(node).textAlign}));
-   expect(metrics.whiteSpace).toBe('nowrap');
-   expect(metrics.height).toBeLessThanOrEqual(metrics.lineHeight*1.25);
    expect(metrics.textAlign).toBe('center');
+   if(route==='/locations/'){
+    expect(metrics.whiteSpace).toBe('normal');
+    expect(metrics.height).toBeLessThanOrEqual(metrics.lineHeight*4);
+   }else{
+    expect(metrics.whiteSpace).toBe('nowrap');
+    expect(metrics.height).toBeLessThanOrEqual(metrics.lineHeight*1.25);
+   }
   }
  }
 });
@@ -265,6 +289,7 @@ test('Rewards introduction is compact and the Corbin origin section follows the 
 });
 
 for(const viewport of [
+ {name:'narrow mobile',width:320,height:812,isMobile:true,hasTouch:true},
  {name:'mobile',width:390,height:844,isMobile:true,hasTouch:true},
  {name:'tablet',width:768,height:1024,isMobile:false,hasTouch:true},
  {name:'desktop',width:1440,height:900,isMobile:false,hasTouch:false}

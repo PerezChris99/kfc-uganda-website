@@ -22,12 +22,33 @@ function decode(src){
  });
 }
 
+const candidateCache=new WeakMap();
+const formatSupport=new Map();
+
 function candidate(slide){
  try{
-  const canvas=document.createElement('canvas');
-  const supports=format=>canvas.toDataURL('image/'+format).startsWith('data:image/'+format);
+  const viewportKey=Math.round(window.innerWidth)+'@'+Math.min(window.devicePixelRatio||1,2);
+  let variants=candidateCache.get(slide);
+  if(!variants){variants=new Map();candidateCache.set(slide,variants);}
+  if(variants.has(viewportKey))return variants.get(viewportKey);
+  const supports=format=>{
+   if(!formatSupport.has(format)){
+    const canvas=document.createElement('canvas');
+    formatSupport.set(format,canvas.toDataURL('image/'+format).startsWith('data:image/'+format));
+   }
+   return formatSupport.get(format);
+  };
   const sourceSet=supports('avif')?slide.avifSrcSet:(supports('webp')?slide.webpSrcSet:null);
-  return sourceSet?sourceSet.split(',').slice(-1)[0].trim().split(/\s+/)[0]:slide.src;
+  if(!sourceSet)return slide.src;
+  const candidates=sourceSet.split(',').map(entry=>{
+   const [url,descriptor]=entry.trim().split(/\s+/);
+   return {url,width:Number.parseInt(descriptor,10)||0};
+  }).filter(entry=>entry.url&&entry.width>0).sort((a,b)=>a.width-b.width);
+  if(!candidates.length)return slide.src;
+  const target=Math.min(1920,Math.max(320,Math.ceil(window.innerWidth*Math.min(window.devicePixelRatio||1,2))));
+  const selected=(candidates.find(entry=>entry.width>=target)||candidates[candidates.length-1]).url;
+  variants.set(viewportKey,selected);
+  return selected;
  }catch{return slide.src;}
 }
 
