@@ -1,0 +1,66 @@
+# Locations layout and performance refinement
+
+**Status:** Implemented on `perez`; awaiting CI and production acceptance.
+
+## Locations page diagnosis
+
+The previous layout spent too much vertical space on a large rewards-style hero, a second standalone location introduction, padded panels, and a directory container. The map column also shared its available height with a selected-branch details card. On shorter screens, the map could be reduced to accommodate the surrounding controls and details.
+
+## Layout changes
+
+- Replaced the large hero and separate “Find your nearest KFC” introduction with one compact, unboxed overview row.
+- The left and right overview columns each contain two sentences. The left explains how to search and select a branch; the right states the directory and map coverage.
+- Removed the redundant hero actions, progress/stat containers and separate intro section.
+- Removed the enclosing card treatment from the map and directory columns. The directory is a simple, searchable list separated by quiet rules.
+- Let the map and branch directory consume the available page width. On desktop they remain side by side; at tablet and phone widths they stack.
+- Gave the map a dedicated fixed-height frame with a 560 px minimum, scaled against the available viewport height. The map canvas fills that frame.
+- Kept selected-branch details after the map frame in normal document flow. Their content can increase the page height, but it cannot shrink the map.
+- Kept the branch directory internally scrollable on desktop and fully in document flow on smaller screens.
+
+## Site-wide surface refinement
+
+Added `src/styles/refined-surfaces.css` after the existing stylesheets. Ordinary content panels now use square, restrained corners, neutral borders and no decorative elevation. The change covers menu/offer cards, branch rows, detail and checkout panels, notices, dialogs, pagination/search controls and mobile navigation surfaces.
+
+Decorative glass blur, perpetual route/pin animations, scroll-linked reveal/parallax effects and unnecessary card-lift transitions were removed. Functional focus styles, selected states, the map pins, route display and useful hero slide changes remain.
+
+## Performance changes
+
+- Leaflet marker icons are created once and reused. Selecting another branch updates only the previously selected and newly selected markers instead of regenerating every marker icon.
+- Map resize observations are coalesced into one animation-frame callback, and size invalidation does not pan the map.
+- Reduced the tile layer's off-screen buffer from two tile rows/columns to one.
+- Added cancellation for a previous Nominatim place search and abort pending map requests when the map unmounts.
+- Removed animated map auto-pan when fitting a route. Route bounds are now applied without a transition.
+- Theme changes now apply directly without a global transition class and timeout.
+- Existing image handling already uses responsive image sources, asynchronous decoding, lazy loading for catalogue images, and high fetch priority for the leading hero image; those behaviours are preserved.
+
+## Performance budget
+
+The build now runs `scripts/verify-performance-budget.mjs` after Vite generates `dist`. It measures gzip-compressed assets referenced by the initial HTML and every generated JavaScript chunk. CI enforces these limits:
+
+| Measurement | Maximum |
+|---|---:|
+| Initial JavaScript | 220 KiB gzip |
+| Initial CSS | 100 KiB gzip |
+| Largest JavaScript chunk | 300 KiB gzip |
+
+These are guardrails for generated asset size, not a substitute for real-user measurements.
+
+## Regression coverage
+
+The Playwright suite checks:
+
+- The overview is concise, unboxed and separated from the map by minimal spacing.
+- Both overview columns contain two sentences.
+- The map remains at least 560 px high on desktop and does not change height after selecting a branch.
+- Selected branch details appear below the map frame.
+- The directory remains beside the map on desktop and stacks below it at narrow widths.
+- Search and map controls remain visible without horizontal overflow across 320–1440 px.
+- Representative site surfaces use square corners and have no decorative box shadows.
+
+## Measurement boundary
+
+The repository's CI verifies build output size, correctness, layout and browser behaviour. No Lighthouse score, Core Web Vitals result, or real-device performance figure is claimed by this change. Map tile, geocoding and routing latency also depends on the visitor's network and the public OpenStreetMap/OSRM services; this site cannot control those external response times.
+
+## Development workflow
+
+All changes are made on the existing `perez` branch, validated there, and merged into `main` through a pull request. No new feature branches are needed.
