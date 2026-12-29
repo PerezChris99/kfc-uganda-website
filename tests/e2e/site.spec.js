@@ -225,7 +225,7 @@ test('non-home page titles stay centred and fit their responsive layouts',async(
    const heading=route==='/account/'?page.locator('.reward-hero h1'):route==='/story/'?page.locator('.story-opening-copy h1'):route==='/locations/'?page.locator('.locator-overview h1'):page.locator('.page-shell > .section-heading h1');
    await expect(heading).toBeVisible();
    const metrics=await heading.evaluate(node=>({height:node.getBoundingClientRect().height,lineHeight:parseFloat(getComputedStyle(node).lineHeight),whiteSpace:getComputedStyle(node).whiteSpace,textAlign:getComputedStyle(node).textAlign}));
-   expect(metrics.textAlign).toBe(route==='/locations/'?'left':'center');
+   expect(metrics.textAlign).toBe(route==='/locations/'?'start':'center');
    expect(metrics.height).toBeLessThanOrEqual(metrics.lineHeight*4);
    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   }
@@ -240,7 +240,7 @@ test('locations search and map remain responsive across small phones and tablets
   await expect(page.locator('.branch-map-shell')).toBeVisible();
   const dimensions=await page.evaluate(()=>({scrollWidth:document.documentElement.scrollWidth,innerWidth:innerWidth}));
   expect(dimensions.scrollWidth).toBeLessThanOrEqual(dimensions.innerWidth);
-  const search=page.getByRole('searchbox',{name:'Search the store list'});
+  const search=page.getByRole('searchbox',{name:'Search locations'});
   await expect(search).toBeVisible();
   const searchWidth=await search.evaluate(node=>node.getBoundingClientRect().width);
   expect(searchWidth).toBeGreaterThan(180);
@@ -385,6 +385,9 @@ test('selected branch details render below a full-size map without compressing i
 
 test('shared content surfaces use restrained square corners and no decorative elevation',async({page})=>{
  await page.goto('/menu/');
+ await expect(page.locator('.menu-card').first()).toBeVisible();
+ await expect(page.locator('.menu-card-cta').first()).toBeVisible();
+ await expect(page.locator('.menu-search-control')).toBeVisible();
  const metrics=await page.evaluate(()=>{
   const selectors=['.menu-card','.menu-card-cta','.menu-search-control'];
   return selectors.map(selector=>{
