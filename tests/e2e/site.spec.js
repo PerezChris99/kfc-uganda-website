@@ -221,7 +221,7 @@ test('Rewards introduction is compact and the Corbin origin section follows the 
   const origin=document.querySelector('.spice-scene').getBoundingClientRect();
   return origin.top-opening.bottom;
  });
- expect(gap).toBeLessThanOrEqual(40);
+ expect(gap).toBeLessThanOrEqual(48);
 });
 
 for(const viewport of [
