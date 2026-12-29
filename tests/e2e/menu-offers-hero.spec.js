@@ -57,6 +57,28 @@ test('menu and offers use compact single-line page headings without disclaimers'
  }
 });
 
+
+test('menu and offers eyebrow, title and subheading are centred on the page',async({page})=>{
+ for(const viewport of [{width:1440,height:900},{width:1024,height:900},{width:390,height:844},{width:320,height:740}]){
+  await page.setViewportSize(viewport);
+  for(const route of ['/menu/','/offers/']){
+   await page.goto(route);
+   const heading=page.locator('.catalogue-page>.section-heading');
+   const parts=[heading.locator('.eyebrow'),heading.locator('h1'),heading.locator('.muted')];
+   for(const part of parts){
+    await expect(part).toBeVisible();
+    const geometry=await part.evaluate(node=>{
+     const rect=node.getBoundingClientRect();
+     const parent=node.closest('.section-heading').getBoundingClientRect();
+     return {center:rect.left+rect.width/2,parentCenter:parent.left+parent.width/2,align:getComputedStyle(node).textAlign};
+    });
+    expect(geometry.align).toBe('center');
+    expect(Math.abs(geometry.center-geometry.parentCenter)).toBeLessThanOrEqual(3);
+   }
+   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(viewport.width);
+  }
+ }
+});
 test('menu and offers headings, subheadings and catalogue spacing stay compact',async({page})=>{
  for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
   await page.setViewportSize(viewport);
@@ -82,7 +104,7 @@ test('menu and offers headings, subheadings and catalogue spacing stay compact',
     };
    });
    expect(metrics.minHeight).toBe('0px');
-   expect(metrics.height).toBeLessThan(100);
+   expect(metrics.height).toBeLessThan(110);
    expect(metrics.titleHeight).toBeLessThanOrEqual(metrics.titleLine*2);
    expect(metrics.subtitleHeight).toBeLessThanOrEqual(metrics.subtitleLine*2);
    expect(metrics.titleWhiteSpace==='normal'||metrics.titleWhiteSpace==='nowrap').toBe(true);

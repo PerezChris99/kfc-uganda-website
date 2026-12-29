@@ -75,7 +75,7 @@ export default function Offers(){
    return next;
   },{replace:true});
  };
- return <PageShell className="catalogue-page offers-page" eyebrow="KFC Uganda · Offers" title="Explore the offers" intro={offerItems.length+' selected KFC Uganda favourites, sorted by reference price.'}>
+ return <PageShell className="catalogue-page offers-page" eyebrow="KFC Uganda · Offers" title="Explore the offers" intro={offerItems.length+' selected KFC Uganda favorites, sorted by reference price.'}>
   <div className="menu-toolbar">
    <nav className="menu-filters" aria-label="Offer categories">
     <button className="filter-pill" type="button" aria-current={active==='All'?'true':undefined} onClick={()=>setCategory('All')}>All <span>({counts.All})</span></button>
