@@ -1,5 +1,6 @@
 import {createHash} from 'node:crypto';
 import {Buffer} from 'node:buffer';
+import {URL} from 'node:url';
 import process from 'node:process';
 import {access,mkdir,readFile,writeFile} from 'node:fs/promises';
 import {dirname,resolve} from 'node:path';
