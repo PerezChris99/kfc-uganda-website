@@ -420,7 +420,7 @@ test('map pin popup selection does not auto-pan the map or scroll the document',
 test('homepage has one story feature and exactly one order-tracking handoff',async({page})=>{
  await page.goto('/');
  await expect(page.locator('.home-story-section')).toHaveCount(1);
- await expect(page.getByRole('heading',{name:/11 herbs and spices\\. Still kept secret in Kentucky/i})).toBeVisible();
+ await expect(page.getByRole('heading',{name:'11 herbs and spices. Still kept secret in Kentucky.'})).toBeVisible();
  await expect(page.locator('.home-app-section')).toHaveCount(1);
  await expect(page.getByRole('heading',{name:'Track your order in the KFC Uganda app.'})).toHaveCount(1);
 });
