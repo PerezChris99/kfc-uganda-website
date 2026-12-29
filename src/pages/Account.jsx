@@ -29,7 +29,7 @@ export default function Account(){
   <section className="reward-hero" aria-labelledby="reward-title">
    <div className="stack">
     <p className="story-year">KFC REWARDS · CONCEPT FOR UGANDA</p>
-    <h1 id="reward-title">Your rewards.<br/>Your kind of thing.</h1>
+    <h1 id="reward-title">Your rewards,<br/>not your points.</h1>
     <p className="reward-hero-copy">A rewards experience should make the next good moment easy to understand. See the idea, check what is available locally, and keep your account in one place.</p>
     <div className="reward-actions"><a className="button" href="#join-form">Join / Sign in</a><a className="button button--secondary" href="#how-it-works">How it works</a></div>
    </div>
