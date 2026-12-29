@@ -21,7 +21,7 @@ if(new Set(offers.map(offer=>offer.imageUrl)).size!==offers.length)throw new Err
 for(const offer of offers){
  if(!offer.imageUrl||!offer.source?.url||!offer.retrievedAt||!offer.status||!Object.hasOwn(offer,'startsAt')||!Object.hasOwn(offer,'endsAt'))throw new Error('Offer '+(offer.id||'(unknown)')+' is missing its image or source/date provenance.');
  const sourceItem=catalogueItems.find(item=>item.slug===offer.id);
- if(!sourceItem||sourceItem.imageUrl!==offer.imageUrl)throw new Error('Offer '+offer.id+' does not match its catalogue item's photo source.');
+ if(!sourceItem||sourceItem.imageUrl!==offer.imageUrl)throw new Error('Offer '+offer.id+' does not match its menu item image source.');
 }
 const buildTime=Date.now();
 const activeOffers=offers.filter(offer=>{
