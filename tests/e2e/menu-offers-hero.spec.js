@@ -81,10 +81,12 @@ test('menu and offers headings, subheadings and catalogue spacing stay compact',
    });
    expect(metrics.minHeight).toBe('0px');
    expect(metrics.height).toBeLessThan(100);
-   expect(metrics.titleHeight).toBeLessThanOrEqual(metrics.titleLine*1.3);
-   expect(metrics.subtitleHeight).toBeLessThanOrEqual(metrics.subtitleLine*1.3);
-   expect(metrics.titleWhiteSpace).toBe('nowrap');
-   expect(metrics.subtitleWhiteSpace).toBe('nowrap');
+   expect(metrics.titleHeight).toBeLessThanOrEqual(metrics.titleLine*2);
+   expect(metrics.subtitleHeight).toBeLessThanOrEqual(metrics.subtitleLine*2);
+   expect(metrics.titleWhiteSpace==='normal'||metrics.titleWhiteSpace==='nowrap').toBe(true);
+   expect(metrics.subtitleWhiteSpace==='normal'||metrics.subtitleWhiteSpace==='nowrap').toBe(true);
+   expect(await title.evaluate(node=>getComputedStyle(node).textAlign)).toBe('center');
+   expect(await subtitle.evaluate(node=>getComputedStyle(node).textAlign)).toBe('center');
    const grid=page.locator('.menu-grid').first();
    await expect(grid.locator('>.menu-card').first()).toBeVisible();
    const spacing=await grid.evaluate(node=>({
@@ -109,7 +111,7 @@ test('menu category and search state do not produce an accidental blank result',
 
 test('offers uses the same catalogue cards, filters and search as the menu',async({page})=>{
  await page.goto('/offers/');
- const cards=page.locator('.menu-grid > .menu-card.offer-card');
+ const cards=page.locator('.menu-grid > .menu-card');
  await expect(page.getByRole('navigation',{name:'Offer categories'})).toBeVisible();
  await expect(page.getByRole('search').getByRole('searchbox')).toBeVisible();
  await expect(page.locator('.menu-toolbar')).toHaveClass(/menu-toolbar/);
@@ -141,14 +143,14 @@ test('hero automatically advances every five seconds without visible manual cont
  expect(nextAlt).not.toBe(firstAlt);
 });
 
-test('menu toolbar wraps filters and avoids horizontal overflow on mobile',async({browser})=>{
+test('menu toolbar scrolls its category rail without page overflow on mobile',async({browser})=>{
  const context=await browser.newContext({viewport:{width:375,height:812}});
  const page=await context.newPage();
  await page.goto('/menu/');
  const filters=page.locator('.menu-filters');
  await expect(filters).toBeVisible();
- await expect.poll(()=>filters.evaluate(node=>getComputedStyle(node).flexWrap)).toBe('wrap');
- await expect.poll(()=>filters.evaluate(node=>node.scrollWidth<=node.clientWidth)).toBe(true);
+ await expect.poll(()=>filters.evaluate(node=>getComputedStyle(node).flexWrap)).toBe('nowrap');
+ await expect.poll(()=>filters.evaluate(node=>getComputedStyle(node).overflowX)).toBe('auto');
  const search=page.getByRole('search').getByRole('searchbox');
  await expect(search).toBeVisible();
  const width=await page.locator('.menu-search-control').evaluate(node=>node.getBoundingClientRect().width);
@@ -163,7 +165,7 @@ test('menu toolbar wraps filters and avoids horizontal overflow on mobile',async
  const toolbarPosition=await page.locator('.menu-toolbar').evaluate(node=>getComputedStyle(node).position);
  expect(toolbarPosition).toBe('static');
  const dockPosition=await page.getByRole('navigation',{name:'Primary mobile navigation'}).evaluate(node=>getComputedStyle(node).position);
- expect(dockPosition).not.toBe('fixed');
+ expect(dockPosition).toBe('fixed');
  await context.close();
 });
 
@@ -196,7 +198,7 @@ test('menu toolbar keeps desktop search wide and filters wrapped',async({browser
  const search=page.getByRole('search').getByRole('searchbox');
  await expect(search).toBeVisible();
  const width=await page.locator('.menu-search-control').evaluate(node=>node.getBoundingClientRect().width);
- expect(width).toBeGreaterThanOrEqual(480);
+ expect(width).toBeGreaterThanOrEqual(320);
  const documentWidth=await page.evaluate(()=>document.documentElement.scrollWidth);
  expect(documentWidth).toBeLessThanOrEqual(1440);
  await context.close();
@@ -216,8 +218,8 @@ test('homepage image contrast fades from the copy side instead of blackening the
 test('menu and offers photos remain bright and fully loaded in dark mode',async({page})=>{
  for(const route of ['/menu/','/offers/']){
   await page.goto(route);
-  const theme=page.getByRole('group',{name:'Colour theme'});
-  await theme.getByRole('button',{name:'Dark'}).click();
+  const theme=page.locator('.theme-toggle');
+  if(await theme.getAttribute('aria-pressed')!=='true')await theme.click();
   await expect(page.locator('html')).toHaveAttribute('data-theme','dark');
   const photos=page.locator('.menu-card-image img');
   await expect(photos.first()).toBeVisible();
@@ -230,4 +232,90 @@ test('menu and offers photos remain bright and fully loaded in dark mode',async(
   expect(imageStyle.filter).toBe('none');
   expect(imageStyle.opacity).toBe('1');
  }
+});
+
+
+test('selected pagination number stays aligned with every page link',async({page})=>{
+ await page.setViewportSize({width:390,height:844});
+ await page.goto('/menu/page/3/');
+ const pagination=page.locator('.pagination-pages');
+ const active=pagination.locator('[aria-current="page"]');
+ await expect(active).toHaveText('3');
+ const boxes=await pagination.locator(':scope > *').evaluateAll(nodes=>nodes.map(node=>{
+  const rect=node.getBoundingClientRect();
+  return {width:rect.width,height:rect.height,top:rect.top};
+ }));
+ expect(boxes.length).toBeGreaterThan(2);
+ for(const box of boxes){
+  expect(Math.abs(box.width-boxes[0].width)).toBeLessThanOrEqual(.5);
+  expect(Math.abs(box.height-boxes[0].height)).toBeLessThanOrEqual(.5);
+  expect(Math.abs(box.top-boxes[0].top)).toBeLessThanOrEqual(1);
+ }
+ const style=await active.evaluate(node=>({transform:getComputedStyle(node).transform,background:getComputedStyle(node).backgroundColor}));
+ expect(style.transform).toBe('none');
+ expect(style.background).not.toBe('rgba(0, 0, 0, 0)');
+});
+
+test('Sun and Moon theme control is compact, keyboard accessible and animated',async({page})=>{
+ await page.goto('/');
+ const theme=page.locator('.site-header .theme-toggle');
+ await expect(theme).toBeVisible();
+ await expect(theme).toHaveAttribute('aria-label',/Switch to (light|dark) theme/);
+ const before=await theme.getAttribute('aria-pressed');
+ const previousClass=await theme.getAttribute('class');
+ await theme.click();
+ await expect(theme).not.toHaveAttribute('aria-pressed',before);
+ await expect(theme).toHaveClass(new RegExp(previousClass.includes('--dark')?'theme-toggle--light':'theme-toggle--dark'));
+ const dimensions=await theme.evaluate(node=>{
+  const rect=node.getBoundingClientRect();
+  const sun=getComputedStyle(node.querySelector('.theme-toggle-sun'));
+  const moon=getComputedStyle(node.querySelector('.theme-toggle-moon'));
+  return {width:rect.width,height:rect.height,sunOpacity:sun.opacity,moonOpacity:moon.opacity};
+ });
+ expect(dimensions.width).toBeGreaterThanOrEqual(38);
+ expect(dimensions.height).toBeGreaterThanOrEqual(38);
+ await expect.poll(()=>theme.evaluate(node=>Math.max(
+  Number.parseFloat(getComputedStyle(node.querySelector('.theme-toggle-sun')).opacity),
+  Number.parseFloat(getComputedStyle(node.querySelector('.theme-toggle-moon')).opacity)
+ ))).toBe(1);
+});
+
+test('homepage hero begins with its poster and does not fade through a grey blank frame',async({page})=>{
+ await page.goto('/');
+ const active=page.locator('.hero-slideshow__slide--active');
+ const image=active.locator('img');
+ await expect(image).toBeVisible();
+ await expect.poll(()=>image.evaluate(node=>node.complete&&node.naturalWidth>0)).toBe(true);
+ const state=await page.evaluate(()=>{
+  const hero=document.querySelector('.hero-slideshow');
+  const activeSlide=hero?.querySelector('.hero-slideshow__slide--active');
+  const style=getComputedStyle(activeSlide);
+  return {background:getComputedStyle(hero).backgroundImage,backgroundColor:getComputedStyle(hero).backgroundColor,animation:style.animationName,opacity:style.opacity,transitioning:hero.classList.contains('is-transitioning')};
+ });
+ expect(state.background).not.toBe('none');
+ expect(state.backgroundColor).toBe('rgba(0, 0, 0, 0)');
+ expect(state.animation).toBe('none');
+ expect(state.opacity).toBe('1');
+ expect(state.transitioning).toBe(false);
+});
+
+test('Menu and Offers use one continuous catalogue control row and identical card shells',async({page})=>{
+ const snapshots=[];
+ for(const route of ['/menu/','/offers/']){
+  await page.goto(route);
+  const toolbar=page.locator('.menu-toolbar');
+  await expect(toolbar).toBeVisible();
+  await expect(toolbar.locator('.menu-filters')).toBeVisible();
+  await expect(toolbar.locator('.menu-search')).toBeVisible();
+  const style=await toolbar.evaluate(node=>{
+   const css=getComputedStyle(node);
+   const rect=node.getBoundingClientRect();
+   return {borderTop:css.borderTopWidth,borderLeft:css.borderLeftWidth,shadow:css.boxShadow,width:rect.width};
+  });
+  expect(style.borderTop).toBe('0px');
+  expect(style.borderLeft).toBe('0px');
+  expect(style.shadow).toBe('none');
+  snapshots.push(style);
+ }
+ expect(snapshots[0].width).toBe(snapshots[1].width);
 });

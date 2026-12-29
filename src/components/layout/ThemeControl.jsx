@@ -1,52 +1,74 @@
 import {useEffect,useState} from 'react';
 
 const KEY='kfc-theme';
-const choices=[['system','System'],['light','Light'],['dark','Dark']];
 
-function readPreference(){
+function readMode(){
  try{
-  const value=window.localStorage.getItem(KEY);
-  return choices.some(([key])=>key===value)?value:'system';
- }catch{return 'system';}
+  const saved=window.localStorage.getItem(KEY);
+  if(saved==='light'||saved==='dark')return saved;
+ }catch{/* Storage can be unavailable. */}
+ return window.matchMedia?.('(prefers-color-scheme: light)').matches?'light':'dark';
 }
 
-function applyPreference(value){
+function applyMode(mode){
  const root=document.documentElement;
  const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
  if(!reduced)root.classList.add('theme-transitioning');
- if(value==='system')root.removeAttribute('data-theme');
- else root.dataset.theme=value;
- const lightMeta=document.querySelector('meta[name="theme-color"][media*="light"]');
- const darkMeta=document.querySelector('meta[name="theme-color"][media*="dark"]');
- if(value==='system'){
-  if(lightMeta)lightMeta.media='(prefers-color-scheme: light)';
-  if(darkMeta)darkMeta.media='(prefers-color-scheme: dark)';
- }else{
-  if(lightMeta)lightMeta.media=value==='light'?'all':'not all';
-  if(darkMeta)darkMeta.media=value==='dark'?'all':'not all';
- }
- if(!reduced)window.setTimeout(()=>root.classList.remove('theme-transitioning'),250);
+ root.dataset.theme=mode;
+ const themeMeta=document.querySelectorAll('meta[name="theme-color"]');
+ const lightMeta=themeMeta[0];
+ const darkMeta=themeMeta[1];
+ if(lightMeta)lightMeta.media=mode==='light'?'all':'not all';
+ if(darkMeta)darkMeta.media=mode==='dark'?'all':'not all';
+ if(!reduced)window.setTimeout(()=>root.classList.remove('theme-transitioning'),300);
 }
 
 export default function ThemeControl(){
- const [preference,setPreference]=useState(readPreference);
+ const [mode,setMode]=useState(readMode);
 
- useEffect(()=>{
-  applyPreference(preference);
-  try{window.localStorage.setItem(KEY,preference);}catch{/* Storage can be unavailable; keep the selection in memory. */}
- },[preference]);
+ useEffect(()=>{applyMode(mode);},[mode]);
 
  useEffect(()=>{
   const onStorage=event=>{
    if(event.key!==KEY)return;
-   const next=choices.some(([key])=>key===event.newValue)?event.newValue:'system';
-   setPreference(next);
+   setMode(event.newValue==='light'||event.newValue==='dark'?event.newValue:readMode());
+  };
+  const onSystemChange=event=>{
+   let saved=null;
+   try{saved=window.localStorage.getItem(KEY);}catch{/* Ignore unavailable storage. */}
+   if(saved!=='light'&&saved!=='dark')setMode(event.matches?'light':'dark');
   };
   window.addEventListener('storage',onStorage);
-  return()=>window.removeEventListener('storage',onStorage);
+  const preference=window.matchMedia?.('(prefers-color-scheme: light)');
+  preference?.addEventListener?.('change',onSystemChange);
+  return()=>{
+   window.removeEventListener('storage',onStorage);
+   preference?.removeEventListener?.('change',onSystemChange);
+  };
  },[]);
 
- return <div className="theme-switcher" role="group" aria-label="Colour theme">
-  {choices.map(([value,label])=><button key={value} type="button" aria-pressed={preference===value} className={preference===value?'is-selected':''} onClick={()=>setPreference(value)}>{label}</button>)}
- </div>;
+ const toggle=()=>{
+  const next=mode==='dark'?'light':'dark';
+  try{window.localStorage.setItem(KEY,next);}catch{/* Keep the active choice in memory. */}
+  setMode(next);
+ };
+
+ return <button
+  type="button"
+  className={`theme-toggle theme-toggle--${mode}`}
+  aria-label={mode==='dark'?'Switch to light theme':'Switch to dark theme'}
+  aria-pressed={mode==='dark'}
+  title={mode==='dark'?'Switch to light theme':'Switch to dark theme'}
+  onClick={toggle}
+ >
+  <span className="theme-toggle-icons" aria-hidden="true">
+   <svg className="theme-toggle-icon theme-toggle-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+    <circle cx="12" cy="12" r="4"/>
+    <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/>
+   </svg>
+   <svg className="theme-toggle-icon theme-toggle-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M20.3 15.2A8.6 8.6 0 0 1 8.8 3.7 8.8 8.8 0 1 0 20.3 15.2Z"/>
+   </svg>
+  </span>
+ </button>;
 }

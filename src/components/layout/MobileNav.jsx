@@ -1,7 +1,6 @@
 import {useEffect,useRef,useState} from 'react';
 import {Link,NavLink,useLocation} from 'react-router-dom';
 import {useLocaleStore} from '../../store/useLocaleStore.js';
-import ThemeControl from './ThemeControl.jsx';
 
 function Icon({name}){
  const common={viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:'1.8',strokeLinecap:'round',strokeLinejoin:'round','aria-hidden':true};
@@ -54,7 +53,6 @@ export default function MobileNav(){
    <nav className="mobile-more-links" aria-label="More pages">
     {secondaryLinks.map(link=><Link key={link.to} to={localized(link.to)} onClick={close}><span className="mobile-more-link-copy"><strong>{link.title}</strong><small>{link.description}</small></span><span className="mobile-more-arrow" aria-hidden="true">↗</span></Link>)}
    </nav>
-   <div className="mobile-sheet-controls"><span>Appearance</span><ThemeControl/></div>
    <div className="mobile-sheet-footer"><span>Finger Lickin’ Good.</span><span>Made for sharing.</span></div>
   </dialog>
  </>;

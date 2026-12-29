@@ -77,7 +77,6 @@ export default function Offers(){
  };
  return <PageShell className="catalogue-page offers-page" eyebrow="KFC Uganda · Offers" title="Explore the offers" intro={offerItems.length+' selected KFC Uganda favourites, sorted by reference price.'}>
   <div className="menu-toolbar">
-   <div className="menu-toolbar-spacer" aria-hidden="true"/>
    <nav className="menu-filters" aria-label="Offer categories">
     <button className="filter-pill" type="button" aria-current={active==='All'?'true':undefined} onClick={()=>setCategory('All')}>All <span>({counts.All})</span></button>
     {categories.map(category=><button className="filter-pill" type="button" key={category} aria-current={active===category?'true':undefined} onClick={()=>setCategory(category)}>{category} <span>({counts[category]||0})</span></button>)}
@@ -91,7 +90,7 @@ export default function Offers(){
   <div className="catalogue-result-bar"><p aria-live="polite">Showing {filtered.length} of {offerItems.length} menu references</p>{query&&<button type="button" className="text-reset" onClick={clearSearch}>Clear search</button>}</div>
   <p className="catalogue-source-note">These are sourced Kampala menu references, not active discounts or redeemable promotions. Confirm branch availability and price before ordering.</p>
   <section className="menu-section" aria-label="KFC Uganda offers">
-   {filtered.length?<div className="menu-grid offers-grid">{filtered.map(({offer,item},index)=><MenuCard key={offer.id} item={{...item,name:offer.title||item.name,description:offer.description||item.description,offerBadge:offer.badge}} priority={index<4} className="offer-card"/>)}</div>:<div className="catalogue-empty"><h3>{query||rawCategory?'No offers match those filters.':'No current menu references are available.'}</h3><p>Try another category or a broader search.</p><button type="button" className="button button--secondary" onClick={()=>{setSearch('');setDebounced('');setParams({}, {replace:true});}}>Reset filters</button></div>}
+   {filtered.length?<div className="menu-grid">{filtered.map(({offer,item},index)=><MenuCard key={offer.id} item={{...item,name:offer.title||item.name,description:offer.description||item.description,offerBadge:offer.badge}} priority={index<4}/>)}</div>:<div className="catalogue-empty"><h3>{query||rawCategory?'No offers match those filters.':'No current menu references are available.'}</h3><p>Try another category or a broader search.</p><button type="button" className="button button--secondary" onClick={()=>{setSearch('');setDebounced('');setParams({}, {replace:true});}}>Reset filters</button></div>}
   </section>
  </PageShell>;
 }
