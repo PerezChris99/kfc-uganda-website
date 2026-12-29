@@ -216,3 +216,15 @@
   .theme-transitioning :is(body,.site-header,.card,.branch-card,.notice,.mobile-dock,.mobile-more-sheet,.field input,.field select,.field textarea) { transition:none; }
  }
 }
+
+.mobile-sheet-controls { display:grid; gap:10px; margin-top:18px; padding-top:16px; border-top:1px solid var(--border-subtle); }
+.mobile-sheet-controls > span { color:var(--text-muted); font-size:.8rem; font-weight:700; }
+@media(max-width:760px) {
+ .site-header .theme-switcher { display:none; }
+ .site-header .language-switcher button { min-height:36px; min-width:38px; }
+ .site-header .brand-location { display:none; }
+ .mobile-sheet-controls .theme-switcher { width:max-content; }
+}
+@media(min-width:761px) {
+ .mobile-sheet-controls { display:none; }
+}
