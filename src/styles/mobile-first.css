@@ -549,9 +549,9 @@
 .locations-page .locator-map-column .branch-map-shell { display:grid; align-content:start; gap:10px; min-width:0; }
 .locations-page .locator-map-column .branch-map-frame,.locations-page .locator-map-column .branch-map-canvas { min-height:clamp(500px,62vh,760px); }
 .locations-page .locator-directory { display:grid; grid-template-rows:auto auto minmax(0,1fr); align-content:start; align-self:stretch; gap:12px; min-width:0; max-height:clamp(620px,76vh,900px); padding:clamp(12px,1.4vw,20px); overflow:hidden; border:1px solid var(--border-subtle); border-radius:12px; background:var(--surface-raised); box-shadow:var(--shadow); }
-.locations-page .locator-directory>.section-heading { display:grid; justify-items:start; gap:6px; margin:0; text-align:left; }
-.locations-page .locator-directory>.section-heading .story-scene-heading { justify-items:start; gap:5px; text-align:left; }
-.locations-page .locator-directory>.section-heading h2,.locations-page .locator-directory>.section-heading p { text-align:left; }
+.locations-page .locator-directory>.section-heading { display:grid; justify-items:center; gap:6px; margin:0; text-align:center; }
+.locations-page .locator-directory>.section-heading .story-scene-heading { justify-items:center; gap:5px; text-align:center; }
+.locations-page .locator-directory>.section-heading h2,.locations-page .locator-directory>.section-heading p { text-align:center; }
 .locations-page .locator-directory-tools { display:grid; grid-template-columns:minmax(0,1fr); gap:4px; width:100%; margin:0; }
 .locations-page .locator-directory-tools>p { margin:0; text-align:left; }
 .locations-page .locator-branch-grid { display:grid; grid-template-columns:minmax(0,1fr); align-content:start; gap:9px; min-height:0; padding:1px 5px 2px 1px; overflow-y:auto; overscroll-behavior:contain; scrollbar-gutter:stable; }
