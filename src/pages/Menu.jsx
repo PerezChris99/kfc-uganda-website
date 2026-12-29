@@ -54,7 +54,7 @@ export default function Menu(){
   const next=new URLSearchParams(queryString);
   if(category==='All')next.delete('category');else next.set('category',slugify(category));
   next.delete('page');
-  navigate(pageUrl(basePath,next,1),{replace:true});
+  navigate(basePath+(next.toString()?'?'+next.toString():''),{replace:true});
  };
  const clearSearch=()=>{
   setSearchInput('');
@@ -62,7 +62,7 @@ export default function Menu(){
   const next=new URLSearchParams(queryString);
   next.delete('q');
   next.delete('page');
-  navigate(pageUrl(basePath,next,1),{replace:true});
+  navigate(basePath+(next.toString()?'?'+next.toString():''),{replace:true});
   requestAnimationFrame(()=>searchInputRef.current?.focus());
  };
 
