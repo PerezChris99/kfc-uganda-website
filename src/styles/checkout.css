@@ -1,0 +1,14 @@
+@layer components {
+ .menu-category-nav{margin-block:14px}.menu-category-nav button{flex:0 0 auto}
+ .photo-pending{display:grid;place-content:center;gap:8px;min-height:190px;aspect-ratio:4/3;background:linear-gradient(135deg,#f7f0e8,#e9ded2);color:#4c3c32;text-align:center}
+ .photo-pending span{font-family:var(--display-font);font-size:1.7rem}.photo-pending small{font-size:.75rem}
+ .photo-pending--large{min-height:420px;border-radius:12px}
+ .item-detail-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr);gap:36px;align-items:start}
+ .item-hero-image{width:100%;aspect-ratio:4/3;object-fit:contain;border-radius:12px;background:var(--kfc-cream)}
+ .modifier-group{display:grid;gap:8px;padding:16px 0;border:0;border-bottom:1px solid var(--line)}.modifier-group legend{font-weight:700}
+ .payment-methods{display:grid;gap:12px;border:0;padding:0}.payment-methods legend{margin-bottom:12px;font-weight:700}
+ .stepper{list-style:none;padding:0}.stepper li{list-style:none}
+ .checkout-grid{grid-template-columns:minmax(0,1.3fr) minmax(280px,.7fr)}
+ .branch-card small{line-height:1.4}
+ @media(max-width:760px){.item-detail-grid{grid-template-columns:1fr}}
+}
