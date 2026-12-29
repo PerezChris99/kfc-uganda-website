@@ -407,6 +407,14 @@ export default function BranchMap({branches, selectedBranchId, onSelectBranch, d
     </div>
     {error && <p className="notice map-error" role="alert">{error}</p>}
     {originSource === "device-geolocation" && Number.isFinite(locationAccuracy) && <p className="map-accuracy-note" role="note">Fresh device position accepted with reported horizontal accuracy ±{locationAccuracy.toFixed(1)} m. Browsers do not disclose whether the operating system used GNSS alone or fused other device signals.</p>}
+    <div className="branch-map-frame">
+      <div ref={mapElement} className="branch-map-canvas" role="application" aria-label={`Map showing ${branches.length} mapped KFC Uganda locations. Some directory entries do not yet have verified pins. Use the plus and minus controls to zoom, drag to pan, and select a KFC pin for its address.`} />
+      <div className="branch-map-legend" aria-label="Map legend">
+        <span><i className="legend-pin" aria-hidden="true" /> KFC branches</span>
+        <span><i className="legend-user" aria-hidden="true" /> Your location</span>
+        <span><i className="legend-route" aria-hidden="true" /> Driving route</span>
+      </div>
+    </div>
     {nearest?.branch && <div className="nearest-branch-card">
       <div className="nearest-branch-copy">
         <p className="eyebrow">{nearest.selectionMethod === 'selected-branch' ? 'Selected KFC branch' : 'Closest mapped KFC'}</p>
@@ -421,14 +429,6 @@ export default function BranchMap({branches, selectedBranchId, onSelectBranch, d
         {directionsUrl && <a className="button button--secondary button--small" href={directionsUrl} target="_blank" rel="noreferrer">Open directions ↗</a>}
       </div>
     </div>}
-    <div className="branch-map-frame">
-      <div ref={mapElement} className="branch-map-canvas" role="application" aria-label={`Map showing ${branches.length} mapped KFC Uganda locations. Some directory entries do not yet have verified pins. Use the plus and minus controls to zoom, drag to pan, and select a KFC pin for its address.`} />
-      <div className="branch-map-legend" aria-label="Map legend">
-        <span><i className="legend-pin" aria-hidden="true" /> KFC branches</span>
-        <span><i className="legend-user" aria-hidden="true" /> Your location</span>
-        <span><i className="legend-route" aria-hidden="true" /> Driving route</span>
-      </div>
-    </div>
     <div className="branch-map-footer">
       <span><strong>{branches.length} mapped locations</strong>{unpinnedCount > 0 ? ` · ${unpinnedCount} additional directory entries awaiting a pin` : ''}</span>
       <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noreferrer">Report a map issue ↗</a>
