@@ -180,7 +180,7 @@ The following remain JavaScript-dependent: live search, category filtering, map 
 | **/privacy/**, **/terms/**, **/cookies/** | Draft privacy, terms, and cookie notices |
 | **/delivery/**, **/refunds/**, **/allergens/** | Draft delivery, refund, and allergen notices |
 | **/accessibility/**, **/legal-notice/** | Website accessibility and brand/legal notices |
-| **/lg/*** | Partial Luganda route scaffold; not complete translation |
+| /lg/* | Partial Luganda route scaffold; not complete translation |
 
 The Luganda route structure and a small navigation dictionary exist, but body copy, product descriptions, forms, metadata, policy content, and accessibility strings are not fully translated or native-speaker reviewed. Do not present the localized routes as launch-ready.
 
