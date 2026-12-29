@@ -104,3 +104,10 @@ The Netlify preview confirms the production Vite build and static deploy complet
 ## Licence
 
 Proprietary concept build. KFC trademarks, logos and media remain the property of their respective owners.
+
+
+## Menu catalogue provenance
+
+The menu route uses the structured reference catalogue in `src/data/menu.json`. Product records include price source, retrieval date, alternative prices where references disagree, and image availability. This is a composite public reference, not an official nationally complete KFC point-of-sale feed.
+
+See [the menu catalogue provenance and media audit](docs/menu-catalogue-provenance.md) for source links, category counts, unresolved price differences, image coverage, and the process for refreshing the catalogue.

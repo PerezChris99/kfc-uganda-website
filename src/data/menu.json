@@ -1005,7 +1005,15 @@
         }
       ],
       "imageUrl": null,
-      "imageStatus": "No distinct verified product image located in the reviewed sources; withheld from the photo grid."
+      "imageStatus": "No distinct verified product image located in the reviewed sources; withheld from the photo grid.",
+      "priceRange": [
+        23000,
+        24500
+      ],
+      "mealPriceRange": [
+        30000,
+        31500
+      ]
     },
     {
       "slug": "classic-twister-meal-minute-maid",
