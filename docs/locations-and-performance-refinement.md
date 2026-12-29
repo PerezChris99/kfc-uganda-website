@@ -74,3 +74,10 @@ All changes are made on the existing `perez` branch, validated there, and merged
 - The homepage now moves from a concise trust strip into an image-led signature menu, category discovery, branch selection, brand story and official-app handoff. The three featured images use the existing high-resolution Sanity originals and responsive AVIF/WebP variants.
 - The reusable image component now emits responsive 320/640/960/1280 width candidates for the 61 Glovo catalogue image URLs, instead of forcing the original 320px thumbnail transform at every viewport. Other image providers retain their existing source URLs and formats.
 - The catalogue still has 27 of 95 records without a matching photograph. Those remain explicit photo-pending states; no unrelated or unlicensed image is substituted. Written brand/photography permission and exact product-matched originals remain release requirements.
+
+
+## SPA route scroll restoration — 30 December 2026
+
+- The root cause of the footer-to-footer navigation issue was missing route-level scroll restoration in the `BrowserRouter` single-page app. Client-side route transitions do not load a new document, so the old document scroll offset persisted; the standalone Back to Top button did not respond to navigation.
+- A shared `RouteScrollManager` now resets PUSH/REPLACE route changes to the top, scrolls hash navigation to its target, and leaves POP history navigation to the browser.
+- Playwright covers footer-link navigation from the bottom of the Story page to Locations at desktop and mobile viewport sizes.
