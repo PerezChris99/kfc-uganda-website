@@ -683,3 +683,5 @@
 .story-page{grid-template-columns:minmax(0,1fr);min-width:0}
 .story-page>*{min-width:0;max-width:100%}
 .story-timeline{width:100%;max-width:100%;min-width:0}
+
+@media(max-width:760px){.site-header .mobile-menu-toggle{display:none}}
