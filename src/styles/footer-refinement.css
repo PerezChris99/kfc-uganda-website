@@ -1,23 +1,50 @@
-@layer overrides {
- .site-footer { padding-block:clamp(42px,5vw,68px) 26px; background:#080808; color:#fafafa; }
+ .site-footer {
+  --footer-bg:#f5f5f5;
+  --footer-brand-bg:#fbf7f2;
+  --footer-text:#202124;
+  --footer-muted:#5d5d61;
+  --footer-link:#4a4542;
+  --footer-border:rgba(32,33,36,.14);
+  padding-block:clamp(42px,5vw,68px) 26px;
+  background:var(--footer-bg);
+  color:var(--footer-text);
+ }
+ :root[data-theme="dark"] .site-footer {
+  --footer-bg:#080808;
+  --footer-brand-bg:#111111;
+  --footer-text:#fafafa;
+  --footer-muted:#aaa;
+  --footer-link:#c9c9c9;
+  --footer-border:rgba(255,255,255,.16);
+ }
+ @media(prefers-color-scheme:dark) {
+  :root:not([data-theme]) .site-footer {
+   --footer-bg:#080808;
+   --footer-brand-bg:#111111;
+   --footer-text:#fafafa;
+   --footer-muted:#aaa;
+   --footer-link:#c9c9c9;
+   --footer-border:rgba(255,255,255,.16);
+  }
+ }
  .site-footer > .footer-container { width:min(calc(100% - clamp(32px,7vw,112px)),var(--content-width)); margin-inline:auto; }
- .site-footer .footer-grid { display:grid; grid-template-columns:minmax(0,1.45fr) minmax(130px,.65fr) minmax(230px,1fr); align-items:start; gap:clamp(28px,4.5vw,68px); padding-bottom:clamp(28px,4vw,44px); }
- .site-footer .footer-brand-column { display:grid; align-content:start; justify-items:start; gap:12px; min-width:0; }
- .site-footer .footer-brand-lockup { display:flex; flex:0 0 auto; align-items:center; justify-content:flex-start; flex-wrap:nowrap; gap:14px; width:max-content; max-width:100%; min-width:0; color:#fff; font-size:.7rem; font-weight:700; letter-spacing:.15em; line-height:1; text-decoration:none; white-space:nowrap; }
+ .site-footer .footer-grid { display:grid; grid-template-columns:minmax(0,1.45fr) minmax(130px,.65fr) minmax(230px,1fr); align-items:stretch; gap:clamp(28px,4.5vw,68px); padding-bottom:clamp(28px,4vw,44px); }
+ .site-footer .footer-brand-column { display:grid; align-content:start; justify-items:start; gap:12px; min-width:0; padding:clamp(16px,2vw,24px); background:var(--footer-brand-bg); }
+ .site-footer .footer-brand-lockup { display:flex; flex:0 0 auto; align-items:center; justify-content:flex-start; flex-wrap:nowrap; gap:14px; width:max-content; max-width:100%; min-width:0; color:var(--footer-text); font-size:.7rem; font-weight:700; letter-spacing:.15em; line-height:1; text-decoration:none; white-space:nowrap; }
  .site-footer .footer-brand-lockup .kfc-lockup { display:flex; flex:0 1 auto; align-items:center; gap:9px; min-width:0; }
  .site-footer .footer-brand-lockup .kfc-lockup-portrait { display:block; flex:0 0 42px; width:42px; height:40px; object-fit:contain; }
  .site-footer .footer-brand-lockup .kfc-lockup-wordmark { display:block; flex:0 0 72px; width:72px; height:auto; object-fit:contain; }
- .site-footer .footer-brand-location { display:inline-flex; flex:0 0 auto; align-items:center; min-height:30px; padding-inline-start:14px; border-inline-start:1px solid rgba(255,255,255,.28); color:#f5f5f5; font-size:.66rem; font-weight:700; letter-spacing:.16em; }
- .site-footer .footer-muted { max-width:44ch; margin:0; color:#aaa; font-size:.88rem; line-height:1.6; }
+ .site-footer .footer-brand-location { display:inline-flex; flex:0 0 auto; align-items:center; min-height:30px; padding-inline-start:14px; border-inline-start:1px solid var(--footer-border); color:var(--footer-text); font-size:.66rem; font-weight:700; letter-spacing:.16em; }
+ .site-footer .footer-muted { max-width:44ch; margin:0; color:var(--footer-muted); font-size:.88rem; line-height:1.6; }
  .site-footer .footer-links { display:grid; align-content:start; justify-items:start; gap:10px; min-width:0; font-size:.9rem; }
- .site-footer .footer-links > strong { margin-bottom:5px; color:#fff; font-size:.76rem; letter-spacing:.1em; text-transform:uppercase; }
- .site-footer .footer-links a { max-width:100%; color:#c9c9c9; line-height:1.45; text-decoration:none; text-wrap:pretty; }
- .site-footer .footer-links a:hover { color:#fff; text-decoration:underline; text-underline-offset:3px; }
- .site-footer .footer-bottom { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.8fr) auto; align-items:start; gap:12px 28px; padding-top:20px; border-top:1px solid rgba(255,255,255,.16); color:#aaa; font-size:.76rem; line-height:1.55; }
+ .site-footer .footer-links > strong { margin-bottom:5px; color:var(--footer-text); font-size:.76rem; letter-spacing:.1em; text-transform:uppercase; }
+ .site-footer .footer-links a { max-width:100%; color:var(--footer-link); line-height:1.45; text-decoration:none; text-wrap:pretty; }
+ .site-footer .footer-links a:hover { color:var(--action); text-decoration:underline; text-underline-offset:3px; }
+ .site-footer .footer-bottom { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.8fr) auto; align-items:start; gap:12px 28px; padding-top:20px; border-top:1px solid var(--footer-border); color:var(--footer-muted); font-size:.76rem; line-height:1.55; }
  .site-footer .footer-copyright,.site-footer .footer-legal-note { min-width:0; max-width:none; margin:0; }
  .site-footer .footer-credit { margin:0; white-space:nowrap; }
- .site-footer .footer-credit a { display:inline-flex; align-items:center; gap:5px; color:#fff; text-decoration:none; }
- .site-footer .footer-credit a:hover { text-decoration:underline; }
+ .site-footer .footer-credit a { display:inline-flex; align-items:center; gap:5px; color:var(--footer-text); text-decoration:none; }
+ .site-footer .footer-credit a:hover { color:var(--action); text-decoration:underline; }
  @media(max-width:960px) {
   .site-footer .footer-grid { grid-template-columns:minmax(0,1.2fr) minmax(130px,.8fr); gap:30px; }
   .site-footer .footer-brand-column { grid-row:span 2; }
@@ -43,4 +70,3 @@
   .site-footer .footer-brand-lockup .kfc-lockup-wordmark { flex-basis:62px; width:62px; }
   .site-footer .footer-brand-location { padding-inline-start:10px; font-size:.62rem; }
  }
-}

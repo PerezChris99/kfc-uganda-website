@@ -462,3 +462,41 @@ test('internal page links reset scroll to the top on desktop and mobile',async({
   await expect.poll(()=>page.evaluate(()=>window.scrollY)).toBe(0);
  }
 });
+
+
+test('footer follows the actual theme control: whitesmoke and cream in light mode, black in dark mode',async({page})=>{
+ await page.emulateMedia({colorScheme:'light'});
+ await page.goto('/locations/');
+ const footer=page.locator('.site-footer');
+ const readColors=()=>footer.evaluate(node=>{
+  const footerStyle=getComputedStyle(node);
+  const brandStyle=getComputedStyle(node.querySelector('.footer-brand-column'));
+  return {
+   background:footerStyle.backgroundColor,
+   text:footerStyle.color,
+   brandBackground:brandStyle.backgroundColor
+  };
+ });
+ await expect(page.getByRole('button',{name:'Switch to dark theme'})).toBeVisible();
+ await expect.poll(async()=>readColors()).toMatchObject({
+  background:'rgb(245, 245, 245)',
+  brandBackground:'rgb(251, 247, 242)',
+  text:'rgb(32, 33, 36)'
+ });
+
+ await page.getByRole('button',{name:'Switch to dark theme'}).click();
+ await expect(page.getByRole('button',{name:'Switch to light theme'})).toBeVisible();
+ await expect.poll(async()=>readColors()).toMatchObject({
+  background:'rgb(8, 8, 8)',
+  brandBackground:'rgb(17, 17, 17)',
+  text:'rgb(250, 250, 250)'
+ });
+
+ await page.getByRole('button',{name:'Switch to light theme'}).click();
+ await expect(page.getByRole('button',{name:'Switch to dark theme'})).toBeVisible();
+ await expect.poll(async()=>readColors()).toMatchObject({
+  background:'rgb(245, 245, 245)',
+  brandBackground:'rgb(251, 247, 242)',
+  text:'rgb(32, 33, 36)'
+ });
+});
