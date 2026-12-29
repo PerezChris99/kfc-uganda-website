@@ -834,15 +834,21 @@
 .catalogue-page>.section-heading h1,
 .catalogue-page>.section-heading .muted {
  display:block;
- width:100%;
- margin-inline:0;
+ justify-self:center;
+ width:auto;
+ max-width:100%;
+ margin-inline:auto;
  text-align:center;
 }
 .catalogue-page>.section-heading h1 {
- max-width:none;
+ max-width:100%;
+ white-space:normal;
 }
 .catalogue-page>.section-heading .muted {
- max-width:none;
+ max-width:70ch;
+ white-space:normal;
+ overflow:visible;
+ text-overflow:clip;
 }
 
 @media(max-width:980px) {
