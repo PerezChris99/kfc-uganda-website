@@ -39,6 +39,7 @@
 | KFC-034 | P1 | Offers page drifted from the Menu catalogue experience | Offers had a bespoke card component and a search-only toolbar; markup and controls diverged from the menu cards. | Reuse `MenuCard`, the same catalogue grid, search field, category filters and price ordering. Preserve the source-backed offer badge and menu-reference disclaimer. Keep the static no-JavaScript Offers markup visually aligned. |
 | KFC-035 | P2 | Locations page repeated introductory content and promoted an unrelated fulfilment panel | The page repeated its location proposition in two separate blocks and inserted a Delivery / Pickup card before the map. A second fulfilment selector duplicated that choice in directory tools. | Keep the centred page title and intro at the top, place one centred “Find your nearest KFC” heading directly beneath it, then show the map. Remove the delivery/pickup card and location-level selector. |
 | KFC-036 | P2 | Catalogue controls and section dividers looked inconsistent | Search used a full pill shape; toolbar and section headings added horizontal rules that visually broke the catalogue into bands. | Use one restrained search treatment, consistent small-radius controls, continuous section spacing, soft card corners and subtle shadows; remove redundant horizontal rules. |
+| KFC-037 | P2 | Homepage photography had a full-frame black scrim | Root cause: `.hero-slideshow__scrim` applied a vertical black gradient across the whole image (20% at the top to 60% at the bottom), darkening the food photography irrespective of theme. | Retain readable hero copy with a left-side-only gradient that fades before the right half of the image. Verify the photo remains clear across themes and viewport widths. |
 
 ## Current design implementation — 29 December 2026
 
@@ -53,7 +54,12 @@ This section supersedes earlier release rows that refer to the pre-redesign layo
 | Menu and Offers controls | Shared search/category panel is static at every breakpoint; product images cannot scroll underneath it. | Playwright scroll/overlap checks at 320–1440px. |
 | Mobile navigation | Five-item row is placed in normal page flow below the header; More dialog only opens on explicit activation. | Verify focus, escape, scroll and safe-area behavior on real devices. |
 | Rewards page | Compact, centred introductory panel with a one-line title; no fixed mobile join overlay. | Visual review and responsive tests. |
-| Story page | Reduced top whitespace and shorter original Corbin opening copy. | Historical fact/asset rights review remains separate. |\n| Dark-mode catalogue photos | Product imagery uses normal compositing on a neutral image stage; no dark overlay is applied to catalogue photos. | Browser image-load and computed-style assertions in Light/Dark. |\n| Locations page | One centred location intro above the map; no fulfilment card or delivery/pickup selector. | Browser order, centring and responsive checks. |
+| Story page | Reduced top whitespace and shorter original Corbin opening copy. | Historical fact/asset rights review remains separate. |
+| Dark-mode catalogue photos | Product imagery uses normal compositing on a neutral image stage; no dark overlay is applied to catalogue photos. | Browser image-load and computed-style assertions in Light/Dark. |
+| Homepage hero image treatment | Full-frame black overlay replaced with a left-side text-contrast fade. | Verify full image visibility on small screens and wide screens. |
+| Locations page | One centred location intro above the map; no fulfilment card or delivery/pickup selector. | Browser order, centring and responsive checks. |
+| Dark-mode catalogue photos | Product imagery uses normal compositing on a neutral image stage; no dark overlay is applied to catalogue photos. | Browser image-load and computed-style assertions in Light/Dark. |
+| Locations page | One centred location intro above the map; no fulfilment card or delivery/pickup selector. | Browser order, centring and responsive checks. |
 
 The 95-record menu has 68 image URLs and 27 photo-pending entries. Image provenance and reuse rights remain a separate blocker; technical image availability is not a licence.
 
