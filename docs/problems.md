@@ -2,19 +2,21 @@
 
 | ID | Severity | Finding | Root cause | Resolution / evidence | Re-audit |
 |---|---|---|---|---|---|
-| KFC-001 | P2 | Repo slug differs from brief | kfc-uganda-web was not found in connected account | Use only matching empty repo, kfc-uganda-website; documented | Open — repo rename action unavailable |
-| KFC-002 | P2 | Licensed KFC fonts unavailable | No licensed font files supplied | DM Serif Display + Inter used as documented placeholders | Open — replace after approval |
-| KFC-003 | P2 | Approved hero footage unavailable | No real KFC footage URL supplied | Poster-first hero; video opt-in by environment variable | Open — supply footage |
-| KFC-004 | P2 | Branch address/hour/phone data incomplete | Public listing provides partial location details and conflicting count | 14 names retained with uncertain addresses flagged | Open — franchise directory required |
-| KFC-005 | P2 | Product photography incomplete | Only selected official KFC image URLs could be verified | Missing product photos are explicitly marked pending | Open — complete approved catalogue |
-| KFC-006 | P2 | Media reuse rights not confirmed | Public CDN access is not a commercial licence | Assets treated as references pending written approval | Open — obtain written permission |
-| KFC-007 | P2 | Menu data and modifiers are not live | Public menu snapshot is not POS source of truth | Prices marked reference-only; modifier deltas are demo values | Open — confirm POS/menu feed |
-| KFC-008 | P2 | Nutrition/allergen matrix absent | No verified dataset supplied | Disclosure states verified values are unavailable | Open — franchise-approved matrix |
-| KFC-009 | P2 | Delivery quoting and mapped branch pins absent | No delivery, geocoding or branch API | No false fee/ETA; links use public map search | Open — approved API and coordinates |
-| KFC-010 | P2 | Live order/payment/rewards/auth not integrated | No API contracts or sandbox credentials | Mock adapter only; no payment data stored and no order sent | Open — integrate with security review |
-| KFC-011 | P2 | Luganda content not fully translated | Locale scaffold contains only navigation terms | Switch and translation resources exist; coverage is marked partial | Open — professional translation |
-| KFC-012 | P2 | Local build/browser audit not executed | Shell could not resolve GitHub for clone/dependency installation | Check scripts, Vitest and Playwright configuration committed | Open — run checks in connected environment |
-| KFC-013 | P2 | Deployment not configured | Host/domain not selected and no deployment account details | Static Vite build and security headers included | Open — select host and connect domain |
-| KFC-014 | P1 → closed | Core layout stylesheet was not imported by the app entrypoint | Final styling file was created but the src/main.jsx import was omitted | Added ./styles/core-components.css to the entrypoint in commit 2aeb0bfdba7d57d689afe0a648fb65c6f046b642 | Closed by static source re-fetch: entrypoint contains the import; runtime visual verification remains pending |
+| KFC-001 | P2 | Repo slug differs from brief | kfc-uganda-web was not found in connected account | Use only matching repo, kfc-uganda-website; documented | Open — rename action unavailable |
+| KFC-002 | P2 | Licensed KFC fonts unavailable | No licensed font files supplied | DM Serif Display + Inter placeholders | Open — replace after approval |
+| KFC-003 | P2 | Approved hero footage unavailable | No real KFC footage URL supplied | Poster-first hero; optional footage via approved environment URL | Open — supply footage |
+| KFC-004 | P2 | Menu data and modifiers are not live | Public menu snapshot is not a POS feed | Prices marked reference-only; modifier deltas are demo values | Open — franchise POS feed |
+| KFC-005 | P2 | Product photography incomplete | Only selected official KFC CDN photos were verified | Missing product photos are explicitly marked pending | Open — approved product catalogue |
+| KFC-006 | P2 | Media reuse rights not confirmed | Public CDN accessibility is not a commercial licence | Reference-only use documented | Open — written KFC/Yum permission |
+| KFC-007 | P2 | Nutrition/allergen matrix absent | No verified nutrition dataset supplied | Item detail explicitly discloses that fact | Open — approved matrix |
+| KFC-008 | P2 | Live ordering, payment, rewards and authentication unavailable | No approved service contracts or credentials supplied | Mock-only flow; no order/payment submission | Open — approved integrations and security review |
+| KFC-009 | P2 | Full Luganda coverage incomplete | Only the navigation locale is translated | Language switch and scaffold present; incomplete coverage disclosed | Open — professional translation |
+| KFC-010 | P2 | Production deployment not configured | No production host/domain chosen | Static Vite build configured; no production deploy | Open — select host and domain |
+| KFC-011 | P2 | Runtime browser and performance audit pending | Dependencies and browser tests had not been run | Vitest/Playwright/Lighthouse plan recorded | Re-audit in preview deployment |
+| KFC-012 | P1 | Store list stale and incomplete | Existing branch data came from a third-party listing that conflicted with the official KFC locator | Replaced with all 19 stores listed by KFC Uganda; official names, addresses and public phone numbers preserved | Source verified; several coordinates remain explicitly approximate |
+| KFC-013 | P1 | Locations page had no interactive map or route finding | Previous UI only linked to external OSM text search | Added Leaflet + OSM tiles, 19 branch markers, opt-in browser geolocation, address search, road-time comparison, OSRM route geometry and animated snake trail | Source committed; map/browser interaction verification pending |
+| KFC-014 | P1 | Standard OSM tile and OSRM demo services are not production-grade commercial guarantees | Public tile service has best-effort availability; OSRM demo restricts use to reasonable non-commercial use | Public endpoints used only for pitch preview; provider/self-hosted routing and tiles are production prerequisites | Open — select commercial OSM tile/routing provider |
+| KFC-015 | P2 | Some exact store entrance coordinates are not published on KFC's locator | Official locator provides street/area or Plus Code but not GPS for every branch | Each coordinate has an origin/quality tag; map warns on approximate pins | Open — franchise confirms 19 lat/lon entrance pins |
+| KFC-016 | P2 | Live traffic and delivery-service availability not integrated | Public routing demo does not return KFC delivery coverage or traffic data | Route labelled as estimated driving time; no delivery fee/ETA is fabricated | Open — integrate approved traffic/delivery API |
 
-No P0/P1 findings are currently known to remain open from the source-level review. Runtime correctness, Lighthouse budgets and WCAG conformance are not certified until the application is installed, built and tested in a browser.
+The Locations map is a functional pitch implementation, not a production navigation or delivery guarantee. No production readiness, WCAG conformance or 100% correctness certification is claimed before runtime/browser testing and franchise validation.

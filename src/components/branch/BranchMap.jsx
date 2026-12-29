@@ -1,0 +1,353 @@
+import {useCallback,useEffect,useMemo,useRef,useState} from 'react';
+import L from 'leaflet';
+import 'leaflet/dist/leaflet.css';
+
+const TILE_URL = import.meta.env.VITE_OSM_TILE_URL || 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+const ROUTING_URL = import.meta.env.VITE_OSRM_URL || 'https://router.project-osrm.org';
+const GEOCODER_URL = 'https://nominatim.openstreetmap.org/search';
+
+const distanceKm = (a, b) => {
+  const radians = value => value * Math.PI / 180;
+  const dLat = radians(b.lat - a.lat);
+  const dLon = radians(b.lon - a.lon);
+  const lat1 = radians(a.lat);
+  const lat2 = radians(b.lat);
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(lat1) * Math.cos(lat2) * Math.sin(dLon / 2) ** 2;
+  return 6371 * 2 * Math.atan2(Math.sqrt(h), Math.sqrt(1 - h));
+};
+
+const formatDistance = metres => metres < 1000 ? `${Math.round(metres / 10) * 10} m` : `${(metres / 1000).toFixed(1)} km`;
+const formatDuration = seconds => {
+  const minutes = Math.max(1, Math.round(seconds / 60));
+  return minutes < 60 ? `${minutes} min drive` : `${Math.floor(minutes / 60)} hr ${minutes % 60} min drive`;
+};
+
+function popupContent(branch) {
+  const root = document.createElement('div');
+  root.className = 'kfc-map-popup';
+  const title = document.createElement('strong');
+  title.textContent = branch.name;
+  const address = document.createElement('span');
+  address.textContent = branch.address;
+  const phone = document.createElement('a');
+  phone.href = `tel:${branch.phone.replace(/\s/g, '')}`;
+  phone.textContent = branch.phone;
+  root.append(title, address, phone);
+  return root;
+}
+
+async function closestByDrive(origin, branches, signal) {
+  const coordinates = [origin, ...branches].map(point => `${point.lon},${point.lat}`).join(';');
+  const destinations = branches.map((_, index) => index + 1).join(';');
+  const url = `${ROUTING_URL}/table/v1/driving/${coordinates}?sources=0&destinations=${destinations}&annotations=distance,duration`;
+  const response = await fetch(url, {signal, headers: {Accept: 'application/json'}});
+  if (!response.ok) throw new Error('The route service is temporarily unavailable.');
+  const data = await response.json();
+  if (data.code !== 'Ok' || !Array.isArray(data.durations?.[0])) throw new Error('The route service returned no branch travel times.');
+  const candidates = data.durations[0].map((duration, index) => ({duration, distance: data.distances?.[0]?.[index], branch: branches[index]})).filter(item => Number.isFinite(item.duration));
+  candidates.sort((a, b) => a.duration - b.duration);
+  if (!candidates.length) throw new Error('No KFC branch could be reached on the road network.');
+  return {...candidates[0], selectionMethod: 'driving-time'};
+}
+
+async function fetchRoadRoute(origin, destination, signal) {
+  const path = `${origin.lon},${origin.lat};${destination.lon},${destination.lat}`;
+  const response = await fetch(`${ROUTING_URL}/route/v1/driving/${path}?overview=full&geometries=geojson&steps=false`, {signal, headers: {Accept: 'application/json'}});
+  if (!response.ok) throw new Error('A road route could not be loaded.');
+  const data = await response.json();
+  const route = data.routes?.[0];
+  if (data.code !== 'Ok' || !route?.geometry?.coordinates?.length) throw new Error('No drivable route was returned for this location.');
+  return {
+    coordinates: route.geometry.coordinates.map(([lon, lat]) => [lat, lon]),
+    distance: route.distance,
+    duration: route.duration
+  };
+}
+
+function branchIcon(selected) {
+  return L.divIcon({
+    className: 'kfc-map-pin-shell',
+    html: `<span class="kfc-map-pin${selected ? ' is-selected' : ''}" aria-hidden="true"><span>K</span></span>`,
+    iconSize: [34, 42],
+    iconAnchor: [17, 40],
+    popupAnchor: [0, -38]
+  });
+}
+
+export default function BranchMap({branches, selectedBranchId, onSelectBranch}) {
+  const mapElement = useRef(null);
+  const mapState = useRef({map: null, markers: new Map(), routeLayers: [], userLayers: []});
+  const requestRef = useRef(null);
+  const onSelectRef = useRef(onSelectBranch);
+  const [query, setQuery] = useState('');
+  const [origin, setOrigin] = useState(null);
+  const [originLabel, setOriginLabel] = useState('');
+  const [nearest, setNearest] = useState(null);
+  const [route, setRoute] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  const [locationMessage, setLocationMessage] = useState('Use your location to find the closest KFC and get a road route.');
+  const [geocodeBusy, setGeocodeBusy] = useState(false);
+
+  const selectedBranch = useMemo(() => branches.find(branch => branch.id === selectedBranchId), [branches, selectedBranchId]);
+  useEffect(() => { onSelectRef.current = onSelectBranch; }, [onSelectBranch]);
+
+  useEffect(() => {
+    if (!mapElement.current || mapState.current.map) return undefined;
+    const map = L.map(mapElement.current, {
+      center: [0.3136, 32.5811],
+      zoom: 11,
+      minZoom: 5,
+      maxZoom: 19,
+      scrollWheelZoom: false,
+      zoomControl: true,
+      preferCanvas: true
+    });
+    L.tileLayer(TILE_URL, {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+      referrerPolicy: 'strict-origin-when-cross-origin',
+      updateWhenIdle: true,
+      keepBuffer: 2
+    }).addTo(map);
+    mapState.current.map = map;
+    requestAnimationFrame(() => map.invalidateSize());
+    const resize = () => map.invalidateSize();
+    window.addEventListener('resize', resize);
+    return () => {
+      window.removeEventListener('resize', resize);
+      requestRef.current?.abort();
+      map.remove();
+      mapState.current = {map: null, markers: new Map(), routeLayers: [], userLayers: []};
+    };
+  }, []);
+
+  useEffect(() => {
+    const map = mapState.current.map;
+    if (!map) return;
+    mapState.current.markers.forEach(marker => marker.remove());
+    const markers = new Map();
+    branches.forEach(branch => {
+      const marker = L.marker([branch.lat, branch.lon], {icon: branchIcon(branch.id === selectedBranchId), title: branch.name, keyboard: true}).addTo(map);
+      marker.bindPopup(popupContent(branch), {autoPan: true, closeButton: true});
+      marker.on('click', () => onSelectRef.current?.(branch.id));
+      marker.on('popupopen', () => {
+        const popup = marker.getPopup()?.getElement();
+        popup?.classList.add('kfc-map-popup-wrap');
+      });
+      markers.set(branch.id, marker);
+    });
+    mapState.current.markers = markers;
+  }, [branches, selectedBranchId]);
+
+  useEffect(() => {
+    const map = mapState.current.map;
+    if (!map) return;
+    if (origin) return;
+    if (selectedBranch) {
+      map.flyTo([selectedBranch.lat, selectedBranch.lon], 15, {duration: 0.65});
+      mapState.current.markers.get(selectedBranch.id)?.openPopup();
+      return;
+    }
+    const bounds = L.latLngBounds(branches.map(branch => [branch.lat, branch.lon]));
+    map.fitBounds(bounds, {padding: [34, 34], maxZoom: 12});
+  }, [branches, selectedBranch, origin]);
+
+  const clearRouteLayers = useCallback(() => {
+    const map = mapState.current.map;
+    if (!map) return;
+    mapState.current.routeLayers.forEach(layer => layer.remove());
+    mapState.current.routeLayers = [];
+  }, []);
+
+  const clearUserLayers = useCallback(() => {
+    const map = mapState.current.map;
+    if (!map) return;
+    mapState.current.userLayers.forEach(layer => layer.remove());
+    mapState.current.userLayers = [];
+  }, []);
+
+  const drawUserAndRoute = useCallback((point, destination, routeGeometry) => {
+    const map = mapState.current.map;
+    if (!map) return;
+    clearUserLayers();
+    clearRouteLayers();
+    const user = L.circleMarker([point.lat, point.lon], {radius: 9, color: '#fff', weight: 3, fillColor: '#1677d2', fillOpacity: 1, pane: 'markerPane'}).addTo(map);
+    user.bindTooltip('Your location', {direction: 'top', offset: [0, -8]});
+    mapState.current.userLayers.push(user);
+    if (Number.isFinite(point.accuracy) && point.accuracy > 0) {
+      const accuracy = L.circle([point.lat, point.lon], {radius: Math.min(point.accuracy, 1500), color: '#1677d2', weight: 1, opacity: 0.45, fillColor: '#1677d2', fillOpacity: 0.07}).addTo(map);
+      mapState.current.userLayers.push(accuracy);
+    }
+    if (routeGeometry?.coordinates?.length) {
+      const casing = L.polyline(routeGeometry.coordinates, {color: '#fff', weight: 10, opacity: 0.9, lineCap: 'round', lineJoin: 'round'}).addTo(map);
+      const trail = L.polyline(routeGeometry.coordinates, {color: '#e4002b', weight: 5, opacity: 1, dashArray: '9 13', lineCap: 'round', lineJoin: 'round', className: 'kfc-snake-route'}).addTo(map);
+      mapState.current.routeLayers.push(casing, trail);
+    }
+    const destinationMarker = mapState.current.markers.get(destination.id);
+    destinationMarker?.openPopup();
+    const bounds = L.latLngBounds([[point.lat, point.lon], [destination.lat, destination.lon]]);
+    if (routeGeometry?.coordinates?.length) bounds.extend(routeGeometry.coordinates);
+    map.fitBounds(bounds, {padding: [42, 42], maxZoom: 15});
+  }, [clearRouteLayers, clearUserLayers]);
+
+  const routeToBranch = useCallback(async (point, branch, signal) => {
+    setBusy(true);
+    setError('');
+    setLocationMessage(`Finding a road route to ${branch.name}…`);
+    setNearest(prev => prev ? {...prev, branch} : {branch, selectionMethod: 'selected-branch'});
+    try {
+      const geometry = await fetchRoadRoute(point, branch, signal);
+      if (signal.aborted) return;
+      setRoute(geometry);
+      drawUserAndRoute(point, branch, geometry);
+      setLocationMessage(`Road route ready to ${branch.name}.`);
+    } catch (routeError) {
+      if (signal.aborted) return;
+      setRoute(null);
+      drawUserAndRoute(point, branch, null);
+      setError(`${routeError.message} You can still open turn-by-turn directions in OpenStreetMap.`);
+      setLocationMessage(`Selected branch: ${branch.name}.`);
+    } finally {
+      if (!signal.aborted) setBusy(false);
+    }
+  }, [drawUserAndRoute]);
+
+  const locateFrom = useCallback(async (point, label) => {
+    requestRef.current?.abort();
+    const controller = new AbortController();
+    requestRef.current = controller;
+    setOrigin(point);
+    setOriginLabel(label);
+    setNearest(null);
+    setRoute(null);
+    setError('');
+    setBusy(true);
+    setLocationMessage('Checking road travel times to the KFC branches…');
+    try {
+      let best;
+      try {
+        best = await closestByDrive(point, branches, controller.signal);
+      } catch (tableError) {
+        if (controller.signal.aborted) return;
+        best = branches.map(branch => ({branch, distance: distanceKm(point, branch) * 1000})).sort((a, b) => a.distance - b.distance)[0];
+        best.selectionMethod = 'straight-line-fallback';
+      }
+      if (controller.signal.aborted) return;
+      setNearest(best);
+      onSelectRef.current?.(best.branch.id);
+      await routeToBranch(point, best.branch, controller.signal);
+      if (best.selectionMethod === 'straight-line-fallback' && !controller.signal.aborted) {
+        setLocationMessage(`Closest mapped branch: ${best.branch.name}. Road travel-time lookup was unavailable, so branches were compared by straight-line distance.`);
+      }
+    } catch (lookupError) {
+      if (!controller.signal.aborted) setError(lookupError.message || 'Unable to find the closest KFC.');
+    } finally {
+      if (!controller.signal.aborted) setBusy(false);
+    }
+  }, [branches, routeToBranch]);
+
+  const locateMe = () => {
+    if (!navigator.geolocation) {
+      setError('This browser does not support location access. Search for a nearby area instead.');
+      return;
+    }
+    setError('');
+    setBusy(true);
+    setLocationMessage('Requesting permission to use your location…');
+    navigator.geolocation.getCurrentPosition(
+      position => locateFrom({lat: position.coords.latitude, lon: position.coords.longitude, accuracy: position.coords.accuracy}, 'Your current location'),
+      locationError => {
+        setBusy(false);
+        const messages = {
+          1: 'Location access was denied. Enable location permission in your browser or search for an area instead.',
+          2: 'Your location could not be determined. Try again outdoors or search for an area instead.',
+          3: 'The location request timed out. Try again or search for an area instead.'
+        };
+        setError(messages[locationError.code] || 'Location access is unavailable. Search for an area instead.');
+        setLocationMessage('Location not available.');
+      },
+      {enableHighAccuracy: true, timeout: 15000, maximumAge: 60000}
+    );
+  };
+
+  const searchAddress = async event => {
+    event.preventDefault();
+    if (query.trim().length < 3) {
+      setError('Enter at least three characters to search for a place.');
+      return;
+    }
+    setGeocodeBusy(true);
+    setBusy(true);
+    setError('');
+    setLocationMessage('Finding that place on OpenStreetMap…');
+    try {
+      const params = new URLSearchParams({format: 'jsonv2', limit: '1', countrycodes: 'ug', q: query.trim()});
+      const response = await fetch(`${GEOCODER_URL}?${params.toString()}`, {headers: {Accept: 'application/json'}});
+      if (!response.ok) throw new Error('OpenStreetMap search is temporarily unavailable.');
+      const results = await response.json();
+      if (!results.length) throw new Error('No Ugandan place matched that search. Try a neighbourhood, road or landmark.');
+      const result = results[0];
+      await locateFrom({lat: Number(result.lat), lon: Number(result.lon)}, result.display_name.split(',').slice(0, 3).join(', '));
+    } catch (searchError) {
+      setError(searchError.message || 'Unable to search for that location.');
+      setLocationMessage('Search did not return a location.');
+      setBusy(false);
+    } finally {
+      setGeocodeBusy(false);
+    }
+  };
+
+  const directionsUrl = origin && (nearest?.branch || selectedBranch)
+    ? `https://www.openstreetmap.org/directions?engine=fossgis_osrm_car&route=${origin.lat}%2C${origin.lon}%3B${(nearest?.branch || selectedBranch).lat}%2C${(nearest?.branch || selectedBranch).lon}`
+    : null;
+  const accuracyWarning = branches.some(branch => branch.coordinateQuality.includes('approximation'));
+
+  return <section className="branch-map-shell" aria-label="Interactive KFC Uganda branch map">
+    <div className="branch-map-toolbar">
+      <form className="branch-map-search" onSubmit={searchAddress}>
+        <div className="field">
+          <label htmlFor="map-location-search">Find a place</label>
+          <input id="map-location-search" type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Enter a neighbourhood, road or landmark" autoComplete="street-address" />
+        </div>
+        <button type="submit" className="button button--secondary" disabled={geocodeBusy || busy}>{geocodeBusy ? 'Searching…' : 'Search map'}</button>
+      </form>
+      <button className="button map-location-button" type="button" onClick={locateMe} disabled={busy}>
+        <span aria-hidden="true">◎</span> {busy ? 'Finding nearest KFC…' : 'Use my location'}
+      </button>
+    </div>
+    <div className="branch-map-status" aria-live="polite" role="status">
+      <span className={busy ? 'map-status-dot is-loading' : 'map-status-dot'} aria-hidden="true" />
+      <span>{locationMessage}</span>
+    </div>
+    {error && <p className="notice map-error" role="alert">{error}</p>}
+    {nearest?.branch && <div className="nearest-branch-card">
+      <div className="nearest-branch-copy">
+        <p className="eyebrow">Closest KFC for this location</p>
+        <h3>{nearest.branch.name}</h3>
+        <p>{nearest.branch.address}</p>
+        {Number.isFinite(nearest.duration) && Number.isFinite(nearest.distance) && <p className="nearest-metrics"><strong>{formatDuration(nearest.duration)}</strong><span>{formatDistance(nearest.distance)} by road</span></p>}
+        {nearest.selectionMethod === 'straight-line-fallback' && <small>Road travel-time service unavailable; nearest branch selected by straight-line distance.</small>}
+        {nearest.branch.coordinateQuality.includes('approximation') && <small>Branch pin is approximate. Confirm the exact entrance before travelling.</small>}
+      </div>
+      <div className="nearest-branch-actions">
+        <a className="button button--small" href={`tel:${nearest.branch.phone}`}>Call branch</a>
+        {directionsUrl && <a className="button button--secondary button--small" href={directionsUrl} target="_blank" rel="noreferrer">Open directions ↗</a>}
+      </div>
+    </div>}
+    <div className="branch-map-frame">
+      <div ref={mapElement} className="branch-map-canvas" role="application" aria-label="Map showing 19 KFC Uganda branches. Use the plus and minus controls to zoom, drag to pan, and select a KFC pin for its address." />
+      <div className="branch-map-legend" aria-label="Map legend">
+        <span><i className="legend-pin" aria-hidden="true" /> KFC branches</span>
+        <span><i className="legend-user" aria-hidden="true" /> Your location</span>
+        <span><i className="legend-route" aria-hidden="true" /> Driving route</span>
+      </div>
+    </div>
+    <div className="branch-map-footer">
+      <span><strong>{branches.length} KFC stores</strong> on the official Uganda locator</span>
+      <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noreferrer">Report a map issue ↗</a>
+    </div>
+    {accuracyWarning && <p className="map-accuracy-note">Some branch pins are area or road approximations because the public KFC store locator does not publish GPS coordinates for every store. These pins must be confirmed against the franchise’s exact entrance coordinates before production navigation.</p>}
+    <p className="map-provider-note">Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap contributors</a>. Road times are estimates and do not include live traffic. Location is used only after you choose “Use my location” or search for a place.</p>
+  </section>;
+}
