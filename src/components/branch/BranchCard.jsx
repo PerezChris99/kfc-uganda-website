@@ -1,6 +1,6 @@
 import {useBranchStore} from '../../store/useBranchStore.js';
 import Button from '../ui/Button.jsx';
-export default function BranchCard({branch,compact=false}){
+export default function BranchCard({branch}){
  const selected=useBranchStore(state=>state.selectedBranchId===branch.id);
  const setBranch=useBranchStore(state=>state.setBranch);
  const hasPin=Number.isFinite(branch.lat)&&Number.isFinite(branch.lon);
