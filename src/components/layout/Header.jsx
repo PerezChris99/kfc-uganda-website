@@ -5,7 +5,7 @@ import {useLocaleStore} from '../../store/useLocaleStore.js';
 import KfcLogo from '../brand/KfcLogo.jsx';
 import ThemeControl from './ThemeControl.jsx';
 
-const links=[['menu','/menu'],['offers','/offers'],['locations','/locations'],['ourStory','/story'],['account','/account']];
+const links=[['home','/'],['menu','/menu'],['offers','/offers'],['locations','/locations'],['ourStory','/story'],['account','/account']];
 
 export default function Header(){
  const [open,setOpen]=useState(false);
