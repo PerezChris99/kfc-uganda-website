@@ -57,6 +57,11 @@ test('menu toolbar wraps filters and avoids horizontal overflow on mobile',async
  await expect(search).toBeVisible();
  const width=await page.locator('.menu-search-control').evaluate(node=>node.getBoundingClientRect().width);
  expect(width).toBeGreaterThan(300);
+ const diagnostics=await page.evaluate(()=>Array.from(document.querySelectorAll('body *')).map(element=>{
+  const rect=element.getBoundingClientRect(),style=getComputedStyle(element);
+  return {tag:element.tagName,cls:typeof element.className==='string'?element.className:'',id:element.id,left:Math.round(rect.left),right:Math.round(rect.right),width:Math.round(rect.width),scrollWidth:element.scrollWidth,clientWidth:element.clientWidth,overflowX:style.overflowX,minWidth:style.minWidth,position:style.position,whiteSpace:style.whiteSpace};
+ }).filter(item=>item.right>innerWidth+1||item.left< -1&&item.width>innerWidth).sort((a,b)=>b.right-a.right).slice(0,35));
+ console.log('MENU MOBILE OVERFLOW ELEMENTS',JSON.stringify(diagnostics));
  const documentWidth=await page.evaluate(()=>document.documentElement.scrollWidth);
  expect(documentWidth).toBeLessThanOrEqual(375);
  await context.close();
