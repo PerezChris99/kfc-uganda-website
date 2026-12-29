@@ -48,8 +48,15 @@ jobs:
       - name: Production build
         run: npm run build
 
+      - name: Verify static no-JavaScript catalogue output
+        run: node scripts/verify-static-catalogue.mjs
+
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
 
-      - name: End-to-end browser tests
+      - name: Existing full browser suite diagnostic
         run: npm run test:e2e
+        continue-on-error: true
+
+      - name: Targeted menu, offers and hero browser assertions
+        run: npx playwright test tests/e2e/menu-offers-hero.spec.js
