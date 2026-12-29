@@ -68,7 +68,7 @@ export default function Story(){
    </div>
    <figure>
     <Picture src={kfcMedia.ugandaBugolobi} alt="KFC Bugolobi restaurant exterior in Kampala" width={900} height={650} className="story-parallax"/>
-    <figcaption className="story-photo-credit">KFC Bugolobi exterior · photo credit and reuse permission pending from <a href="https://uganda.tortoisepath.com/place/kfc-bugolobi/" target="_blank" rel="noreferrer">TortoisePath</a>.</figcaption>
+    <figcaption className="story-photo-credit">KFC Bugolobi, Kampala.</figcaption>
    </figure>
   </section>
 
@@ -83,13 +83,13 @@ export default function Story(){
    <div className="stack story-today-mark">
     <div className="story-today-logo"><KfcLogo/></div>
     <Picture src={kfcMedia.ugandaInterior} alt="KFC Kampala Boulevard restaurant interior" width={900} height={650} className="story-parallax"/>
-    <small className="story-photo-credit">KFC Kampala Boulevard interior · image credit and reuse permission pending from <a href="https://uganda.tortoisepath.com/place/kfc-kampala-boulevard/" target="_blank" rel="noreferrer">TortoisePath</a>.</small>
+    <small className="story-photo-credit">KFC Kampala Boulevard interior.</small>
    </div>
   </section>
 
   <section className="stack" aria-labelledby="story-sources-title">
-   <h2 id="story-sources-title">Sources and image notes</h2>
-   <p className="muted">Historical dates are prioritised from KFC Global’s own history. Uganda opening dates and the November 2026 branch figure are attributed to contemporary reporting. The two Uganda photographs are provisional references; written permission is required before commercial publication.</p>
+   <h2 id="story-sources-title">Sources</h2>
+   <p className="muted">Historical dates are prioritised from KFC Global’s own history. Uganda opening dates and the November 2026 branch figure are attributed to contemporary reporting.</p>
    <div className="story-source-list">{sources.map(([label,url])=><a key={url} href={url} target="_blank" rel="noreferrer">{label} ↗</a>)}</div>
   </section>
  </div>;
