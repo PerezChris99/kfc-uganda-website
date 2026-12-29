@@ -1,5 +1,5 @@
 import {Suspense,lazy,useEffect} from 'react';
-import {Navigate,Route,Routes,useLocation} from 'react-router-dom';
+import {Navigate,Route,Routes,useLocation,useNavigate} from 'react-router-dom';
 import {useLocaleStore} from './store/useLocaleStore.js';
 import i18n from './i18n.js';
 import Header from './components/layout/Header.jsx';
@@ -20,18 +20,26 @@ const NotFound=lazy(()=>import('./pages/NotFound.jsx'));
 
 function LocaleSync(){
  const location=useLocation();
+ const navigate=useNavigate();
+ const locale=useLocaleStore(state=>state.locale);
+ const setLocale=useLocaleStore(state=>state.setLocale);
  useEffect(()=>{
-  const locale=location.pathname==='/lg'||location.pathname.startsWith('/lg/')?'lg':'en';
-  useLocaleStore.getState().setLocale(locale);
-  i18n.changeLanguage(locale);
-  document.documentElement.lang=locale==='lg'?'lg-UG':'en-UG';
- },[location.pathname]);
+  const isLocalized=location.pathname==='/lg'||location.pathname.startsWith('/lg/');
+  if(isLocalized&&locale!=='lg')setLocale('lg');
+  if(!isLocalized&&locale==='lg'){
+   navigate(location.pathname==='/'?'/lg':`/lg${location.pathname}`,{replace:true});
+   return;
+  }
+  const activeLocale=isLocalized?'lg':locale;
+  i18n.changeLanguage(activeLocale);
+  document.documentElement.lang=activeLocale==='lg'?'lg-UG':'en-UG';
+ },[location.pathname,locale,navigate,setLocale]);
  return null;
 }
 
 function RouteTable({localized=false}){
  const prefix=localized?'/lg':'';
- const path=route=>prefix+route;
+ const path=route=>localized?(route==='/'?'/lg':'/lg'+route):route;
  return <Routes>
   <Route path={path('/')} element={<Home/>}/>
   <Route path={path('/menu')} element={<Menu/>}/>
