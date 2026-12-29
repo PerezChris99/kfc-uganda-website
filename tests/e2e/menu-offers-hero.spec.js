@@ -10,6 +10,32 @@ test('menu renders the complete catalogue page with cards that survive missing p
  await expect(cards.first().getByRole('link',{name:/View item/i})).toBeVisible();
 });
 
+test('full menu is price sorted from lowest to highest',async({page})=>{
+ await page.goto('/menu/');
+ const prices=await page.locator('.menu-grid > .menu-card').evaluateAll(cards=>cards.map(card=>Number(card.querySelector('.price-chip strong')?.textContent.replace(/\\D/g,'')||0)));
+ expect(prices).toHaveLength(95);
+ expect(prices).toEqual([...prices].sort((a,b)=>a-b));
+ await page.getByRole('button',{name:/Buckets/}).click();
+ const filtered=await page.locator('.menu-grid > .menu-card').evaluateAll(cards=>cards.map(card=>Number(card.querySelector('.price-chip strong')?.textContent.replace(/\\D/g,'')||0)));
+ expect(filtered.length).toBeGreaterThan(0);
+ expect(filtered).toEqual([...filtered].sort((a,b)=>a-b));
+});
+
+test('menu and offers use compact single-line page headings',async({page})=>{
+ for(const route of ['/menu/','/offers/']){
+  await page.setViewportSize({width:1440,height:900});
+  await page.goto(route);
+  const heading=page.locator('.catalogue-page>.section-heading h1');
+  await expect(heading).toBeVisible();
+  const dimensions=await heading.evaluate(node=>({height:node.getBoundingClientRect().height,lineHeight:parseFloat(getComputedStyle(node).lineHeight)}));
+  expect(dimensions.height).toBeLessThanOrEqual(dimensions.lineHeight*1.25);
+  const firstCard=page.locator('.menu-grid > .menu-card').first();
+  await expect(firstCard).toBeVisible();
+  const gap=await page.locator('.catalogue-source-note').evaluate((note,card)=>card.getBoundingClientRect().top-note.getBoundingClientRect().bottom,await firstCard.elementHandle());
+  expect(gap).toBeLessThanOrEqual(24);
+ }
+});
+
 test('menu category and search state do not produce an accidental blank result',async({page})=>{
  await page.goto('/menu/?category=not-a-real-category');
  await expect(page.locator('.menu-grid > .menu-card')).toHaveCount(95);
