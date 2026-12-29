@@ -1,0 +1,2 @@
+import {create} from 'zustand';
+export const useBranchStore=create(set=>({selectedBranchId:null,fulfilment:'delivery',deliveryAddress:'',setBranch:selectedBranchId=>set({selectedBranchId}),setFulfilment:fulfilment=>set({fulfilment}),setDeliveryAddress:deliveryAddress=>set({deliveryAddress})}));

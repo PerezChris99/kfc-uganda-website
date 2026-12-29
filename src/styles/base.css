@@ -1,0 +1,12 @@
+@layer base {
+ html{background:var(--kfc-white);scroll-padding-top:84px}
+ body{min-width:320px;background:var(--kfc-white);color:var(--kfc-black);font-family:var(--body-font);font-size:1rem;line-height:1.6;text-rendering:optimizeLegibility}
+ h1,h2,h3,h4{color:var(--kfc-black);font-family:var(--display-font);font-weight:400;line-height:1.06}
+ h1{font-size:clamp(2.8rem,7vw,6.5rem);letter-spacing:-.035em}
+ h2{font-size:clamp(2rem,4.5vw,4rem);letter-spacing:-.025em}
+ h3{font-size:clamp(1.35rem,2.2vw,1.8rem)}
+ p{max-width:68ch}
+ a{text-decoration-thickness:.08em;text-underline-offset:.2em}
+ :focus-visible{outline:3px solid var(--kfc-red);outline-offset:3px}
+ ::selection{background:var(--kfc-red);color:var(--kfc-white)}
+}

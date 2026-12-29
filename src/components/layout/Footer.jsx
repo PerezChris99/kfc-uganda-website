@@ -1,0 +1,6 @@
+import {Link} from 'react-router-dom';
+export default function Footer(){return <footer className="site-footer"><div className="container"><div className="footer-grid">
+ <div className="stack"><Link className="brand" to="/"><span className="brand-mark">K</span><span>KFC UGANDA</span></Link><p className="footer-muted">The Colonel's kitchen. Made for sharing, made for Kampala.</p><p className="footer-muted">Franchise pitch demonstration. Ordering, pricing and rewards are not live.</p></div>
+ <nav className="footer-links" aria-label="Explore"><strong>Explore</strong><Link to="/menu">Menu</Link><Link to="/offers">Offers</Link><Link to="/locations">Find a KFC</Link><Link to="/story">Our story</Link></nav>
+ <nav className="footer-links" aria-label="Information"><strong>Information</strong><Link to="/privacy">Privacy</Link><Link to="/terms">Terms</Link><Link to="/cookies">Cookies</Link><Link to="/accessibility">Accessibility</Link></nav>
+ </div><div className="footer-bottom"><span>© {new Date().getFullYear()} KFC Uganda concept build.</span><span>KFC trademarks and media belong to their respective owners.</span></div></div></footer>;}

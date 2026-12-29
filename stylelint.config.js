@@ -1,0 +1,1 @@
+export default {extends:['stylelint-config-standard'],rules:{'declaration-no-important':true,'selector-class-pattern':null,'custom-property-pattern':null,'color-function-notation':'modern','alpha-value-notation':'number'}};

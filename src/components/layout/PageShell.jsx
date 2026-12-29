@@ -1,0 +1,1 @@
+export default function PageShell({eyebrow,title,intro,children}){return <div className="container section"><header className="section-heading"><div className="stack">{eyebrow&&<p className="eyebrow">{eyebrow}</p>}<h1>{title}</h1>{intro&&<p className="muted">{intro}</p>}</div></header>{children}</div>;}

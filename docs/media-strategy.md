@@ -1,0 +1,3 @@
+# Media strategy
+
+The prototype uses public KFC Uganda/Tictuk CDN product photography as visual references. CDN accessibility is not proof of commercial reuse rights. Obtain written franchise/brand approval before production. No AI-generated food or video. Hero footage is disabled until a real, approved KFC video asset is supplied. Record source, licence, alt text, dimensions and crop for every asset.
