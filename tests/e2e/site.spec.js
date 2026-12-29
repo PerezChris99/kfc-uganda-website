@@ -86,9 +86,34 @@ test.describe('mobile-first navigation',()=>{
  });
 });
 
-test('locator distinguishes mapped pins from unpinned directory records',async({page})=>{
+test('locations intro is centred above the map with no delivery/pickup panel',async({page})=>{
  await page.goto('/locations');
- await expect(page.getByRole('heading',{name:/Find your nearest KFC/i})).toBeVisible();
+ const pageHeading=page.locator('.page-shell > .section-heading h1');
+ const pageIntro=page.locator('.page-shell > .section-heading .muted');
+ const nearest=page.getByRole('heading',{name:'Find your nearest KFC.'});
+ await expect(pageHeading).toHaveText('A good thing is never far.');
+ await expect(pageIntro).toContainText('Explore KFC locations across Uganda');
+ await expect(nearest).toBeVisible();
+ await expect(page.locator('.branch-map-shell')).toBeVisible();
+ const layout=await page.evaluate(()=>{
+  const box=selector=>document.querySelector(selector).getBoundingClientRect();
+  return {
+   title:box('.page-shell > .section-heading h1'),
+   subtitle:box('.page-shell > .section-heading .muted'),
+   nearest:box('.locator-intro h2'),
+   map:box('.branch-map-shell'),
+   titleAlign:getComputedStyle(document.querySelector('.page-shell > .section-heading')).textAlign,
+   introAlign:getComputedStyle(document.querySelector('.locator-intro')).textAlign
+  };
+ });
+ expect(layout.titleAlign).toBe('center');
+ expect(layout.introAlign).toBe('center');
+ expect(layout.title.top).toBeLessThan(layout.subtitle.top);
+ expect(layout.subtitle.bottom).toBeLessThan(layout.nearest.top);
+ expect(layout.nearest.bottom).toBeLessThan(layout.map.top);
+ await expect(page.locator('.locator-service-card')).toHaveCount(0);
+ await expect(page.getByText(/Delivery or pickup/i)).toHaveCount(0);
+ await expect(page.locator('#fulfilment-location')).toHaveCount(0);
  await expect(page.getByRole('application',{name:/22 mapped KFC Uganda locations/i})).toBeVisible();
  await expect(page.getByText(/28 publicly identified branch records/i)).toBeVisible();
  await expect(page.getByText('Pin pending').first()).toBeVisible();
@@ -189,6 +214,21 @@ test('non-home page titles and subtitles are centred and remain on one line',asy
    expect(metrics.height).toBeLessThanOrEqual(metrics.lineHeight*1.25);
    expect(metrics.textAlign).toBe('center');
   }
+ }
+});
+
+test('locations search and map remain responsive across small phones and tablets',async({page})=>{
+ for(const width of [320,360,375,390,430,768,1024,1440]){
+  await page.setViewportSize({width,height:900});
+  await page.goto('/locations/');
+  await expect(page.locator('.locator-intro')).toBeVisible();
+  await expect(page.locator('.branch-map-shell')).toBeVisible();
+  const dimensions=await page.evaluate(()=>({scrollWidth:document.documentElement.scrollWidth,innerWidth:innerWidth}));
+  expect(dimensions.scrollWidth).toBeLessThanOrEqual(dimensions.innerWidth);
+  const search=page.getByRole('searchbox',{name:'Search the store list'});
+  await expect(search).toBeVisible();
+  const searchWidth=await search.evaluate(node=>node.getBoundingClientRect().width);
+  expect(searchWidth).toBeGreaterThan(180);
  }
 });
 
