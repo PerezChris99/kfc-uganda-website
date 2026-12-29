@@ -34,6 +34,24 @@
 | KFC-030 | P1 | Performance and accessibility metrics are unmeasured | Slideshow is pauseable, reduced-motion/data-saving-aware; no WebGL is used. | Run Lighthouse/CrUX where applicable, axe, keyboard, screen-reader, mobile network and real-device tests. |
 | KFC-031 | P1 | No local CI/runtime test evidence in this execution | Repository scripts include ESLint, Stylelint, Vitest and Playwright; no GitHub Actions workflows are part of this project. | Run `npm run check:all` in a Node 22.23.4 environment after committing the lockfile and fix every failure. |
 
+
+## Current design implementation — 29 December 2026
+
+This section supersedes earlier release rows that refer to the pre-redesign layout or the older one-page menu.
+
+| Area | Current implementation | Remaining acceptance evidence |
+|---|---|---|
+| Menu pagination | 12 products per page; 95 records produce eight pages (seven pages of 12, final page of 11); price order is preserved across pages. | Full Playwright run and static no-JavaScript verifier on the latest commit. |
+| Static catalogue | Generated English and partial Luganda page routes include working numbered links, metadata and every product exactly once. | Build and generated-output verification. |
+| Interior page layout | Page titles and short intros are centred; home page retains its editorial composition. | Review all routes and localized routes at 320–1440px. |
+| Mobile header | KFC lockup and Uganda label retain their hierarchy; language and theme controls compact at narrow widths. | Playwright box-overlap checks and real Safari/Chrome review. |
+| Mobile menu filters | Filter toolbar is non-sticky and remains in document flow. | Verify scrolling and filter operation on real devices. |
+| Mobile navigation | Five-item row is placed in normal page flow below the header; More dialog only opens on explicit activation. | Verify focus, escape, scroll and safe-area behavior on real devices. |
+| Rewards page | Compact, centred introductory panel with a one-line title; no fixed mobile join overlay. | Visual review and responsive tests. |
+| Story page | Reduced top whitespace and shorter original Corbin opening copy. | Historical fact/asset rights review remains separate. |
+
+The 95-record menu has 68 image URLs and 27 photo-pending entries. Image provenance and reuse rights remain a separate blocker; technical image availability is not a licence.
+
 ## Release decision
 
-PR #10 is a draft review candidate. A successful Netlify Deploy Preview proves that Vite built and Netlify published the static preview; it does **not** prove full feature correctness, accessibility conformance, Core Web Vitals, complete localization, media licensing or commercial production readiness. Production `main` stays unchanged until the outstanding checks and approvals are complete.
+The redesign is being prepared on the existing perez branch. Do not merge to main until the latest branch's lint, unit, build, static-catalogue and Playwright checks pass and the Netlify preview is reviewed. The project remains an independent concept and not an authorised KFC Uganda ordering service.
