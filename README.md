@@ -1,113 +1,249 @@
-# KFC Uganda — Independent Website Concept
+# KFC Uganda — Proposed Digital Experience Concept
 
 **The Colonel’s recipe. Uganda’s table.**
 
-An independent franchise-pitch concept built with React 18, JSX, Vite and hand-written CSS. It is not an official KFC Uganda website and is not connected to KFC ordering, account, delivery, rewards or payment systems.
+> [!IMPORTANT]
+> **This repository presents an independent, proposed concept design for a possible KFC Uganda digital experience.** It is a visual and functional proposal for discussion, not an official KFC Uganda website, an approved franchise product, or a live customer service. It is not represented as commissioned, endorsed, sponsored, or operated by KFC, Yum! Brands, or a KFC franchise operator.
+>
+> KFC names, trademarks, logos, product imagery, restaurant photography, and other third-party materials remain the property of their respective rights holders. Their appearance here does not grant permission to reuse them. Written brand and asset approval is required before any authorised public or commercial release.
 
-> **Concept only.** No order is transmitted, no payment is processed, and the menu prices are public references rather than live branch quotations. KFC trademarks, logos and photography remain the property of their respective rights holders. Franchise and asset approval is required before commercial use.
+This project explores how a modern, mobile-first KFC Uganda web experience could bring together menu discovery, branch discovery, brand storytelling, and a clearly labelled demonstration checkout. It deliberately separates the proposed customer journey from services that would require franchise approval, verified operational data, and production integrations.
 
-## Routes
+---
+
+## Project at a glance
+
+| Area | Current concept scope |
+|---|---|
+| Product type | Responsive customer-facing website concept |
+| Application | React 18 single-page application with route-aware static HTML fallbacks |
+| Interface | Hand-authored CSS, responsive layouts, System / Light / Dark appearance |
+| Application state | Zustand stores for session-level basket, branch and fulfilment state |
+| Content | Local structured JSON for menu, offers and branch reference data |
+| Mapping | Leaflet with OpenStreetMap tiles, Nominatim place search and OSRM route estimates |
+| Ordering | Local mock adapter only; no order or payment is transmitted |
+| Catalogue | 95 reference records; 61 have a distinct product image; 34 are withheld from the photo grid pending matching photography |
+| Hero media | Seven distinct high-resolution slides; the ten-image target remains three images short |
+| Branch reference data | 28 records; 22 have map coordinates; seven mapped pins are marked approximate |
+| Localisation | English experience with a partial Luganda route and navigation scaffold |
+| Accessibility | WCAG 2.2 AA is the design target, not a certification or verified conformance claim |
+
+The figures above describe the current repository snapshot. They are not official KFC Uganda operating figures.
+
+## What the concept demonstrates
+
+- A brand-led home experience with a responsive, image-led hero, pause control, and reduced-motion considerations.
+- A structured menu reference with category grouping, product detail pages, variant price presentation, and source-aware price ranges where public references disagree.
+- A small set of editorial menu highlights. These are not live promotions, redeemable offers, or time-limited campaigns.
+- A branch directory with mapped locations, manual place search, opt-in device location, nearest-mapped-branch comparison, and road-route visualisation.
+- A staged checkout journey that ends in an explicitly labelled local demonstration receipt.
+- An illustrative account and rewards experience that does not assume a verified Uganda rewards programme.
+- Draft customer policy pages intended for franchise and legal review.
+- A partial Luganda route structure and a theme control for System, Light, and Dark appearance.
+- Static menu, pagination, offers, and product-detail documents so important catalogue links remain navigable when JavaScript is unavailable.
+
+## System architecture
+
+The concept is intentionally browser-led. The application reads its reference data from repository files, keeps interactive state in the visitor’s browser, and uses a local mock service for the demonstration checkout. The map is the only major feature that sends visitor-provided location or search information to external service providers.
+
+~~~mermaid
+flowchart TB
+    V[Visitor] --> B[Browser]
+    B --> S[Static HTML catalogue pages]
+    B --> A[React application]
+    A --> R[Route and page components]
+    R --> D[Local JSON reference data]
+    R --> Z[Zustand session state]
+    R --> M[Local mock API]
+    M --> C[Demo confirmation only]
+    R --> G[Browser Geolocation API]
+    R --> Q[Manual place search]
+    R --> T[Map tiles]
+    G --> O[Public OSRM routing service]
+    Q --> N[OpenStreetMap Nominatim]
+    T --> OSM[OpenStreetMap tile service]
+    R --> I[External image hosts]
+    A -. no live connection .-> KFC[KFC POS / ordering / payments / accounts]
+~~~
+
+**Important boundary:** there is no KFC point-of-sale, inventory, ordering, delivery, payment, identity, rewards, CRM, or customer database integration in this concept. The dashed connection represents a future integration boundary only; it is not implemented.
+
+### Demonstration checkout journey
+
+~~~mermaid
+flowchart TD
+    H[Discover menu] --> B[Select a branch]
+    B --> C[Add items to browser basket]
+    C --> F[Choose delivery or pickup]
+    F --> P[Review visual payment option]
+    P --> R[Review demonstration order]
+    R --> V{Required demo fields present?}
+    V -- No --> E[Show validation message]
+    E --> R
+    V -- Yes --> M[Local mock API]
+    M --> D[Display DEMO confirmation]
+    D --> N[No KFC order, payment, or delivery request]
+~~~
+
+The payment screen is illustrative. It does not collect card numbers, mobile-money PINs, payment credentials, or other payment secrets. A successful confirmation is a local demo receipt, not proof of a purchase.
+
+### Location and routing journey
+
+~~~mermaid
+flowchart TD
+    U[Visitor chooses Use precise device location] --> P[Browser requests location permission]
+    P --> W[Fresh high-accuracy Geolocation watch]
+    W --> A{Position timestamp fresh and reported accuracy ≤ 2 m?}
+    A -- No --> X[Ignore update and continue waiting]
+    X --> W
+    A -- Yes --> O[Accept device-reported fix]
+    O --> R[Send coordinates to public OSRM for branch comparison]
+    R --> B[Compare mapped branch records]
+    B --> D[Request road route to selected branch]
+    D --> M[Render route and reported accuracy]
+    W --> T{90-second limit reached?}
+    T -- Yes --> F[Reject; do not accept a lower-accuracy fix]
+    S[Visitor submits a place name] --> N[Send query to Nominatim]
+    N --> R2[Use returned place coordinates for route comparison]
+~~~
+
+The location gate is deliberately strict, but it is not a certified GPS-only measurement. See [Location accuracy and branch data](#location-accuracy-and-branch-data) and the [media and map strategy](docs/media-strategy.md).
+
+## Menu catalogue and pricing
+
+The catalogue is stored in **src/data/menu.json** and currently contains 95 product and promotion reference records across 14 categories. The visual product grid includes 61 records with distinct product-specific photo URLs. The remaining 34 records stay in the underlying catalogue but are not given unrelated or duplicated photographs.
+
+Publicly available price sources do not always agree. Where the source ledger records a difference, the presentation retains a price range instead of silently choosing one figure. An absent price remains unknown rather than being invented. The menu is a composite Kampala-market reference, not a national KFC point-of-sale feed.
+
+- Menu prices and availability may change by branch and date.
+- Menu item names, meal contents, modifiers, SKUs, and current prices require franchise/POS confirmation.
+- The offers view presents editorial menu highlights, not verified live discounts.
+- The source snapshot, price disagreements, image coverage, and refresh rules are documented in [Menu catalogue provenance](docs/menu-catalogue-provenance.md).
+
+## Media, brand assets, and usage rights
+
+The current hero manifest contains seven distinct high-resolution images. Three additional approved high-resolution originals are still required to complete the ten-slide target. The menu grid uses distinct product-matched photographs where a usable match is present; missing images are not replaced with generic food photography.
+
+Some referenced assets originate from KFC Global media resources, product/CDN sources, and third-party restaurant photography. A publicly reachable image or logo file is not a licence to copy, modify, publish, or commercially exploit it. KFC Global’s media library describes restrictions for approved KFC brand use; separate approval may be required for franchise, partner, or independent concept use.
+
+**Before publication or commercial use:** obtain written permission for every KFC mark, logo, photograph, font, and third-party asset; use approved high-resolution masters; and retain any required attribution. See [Media and map strategy](docs/media-strategy.md) and [LICENSE](LICENSE).
+
+## Location accuracy and branch data
+
+The working branch dataset in **src/data/branches.json** contains 28 records. Twenty-two have map coordinates; six have no coordinates and cannot appear as map pins. Seven of the mapped records are explicitly marked as approximate. These values are a research working set, not a franchise-certified store directory or surveyed entrance dataset.
+
+The device-location control:
+
+1. Runs only after the visitor selects the location action and grants browser permission.
+2. Requests a high-accuracy Geolocation API update with a zero-millisecond cache age.
+3. Ignores invalid or stale updates, including results more than ten seconds old.
+4. Accepts only a device-reported horizontal accuracy of **2.0 metres or better**.
+5. Waits up to 90 seconds and rejects the position if the threshold is not reached; it does not deliberately fall back to a less accurate Geolocation API result or IP lookup.
+6. Sends an accepted origin to the configured public OSRM service to compare mapped branch routes.
+
+A website cannot force the browser or operating system to use GNSS satellites only. The Geolocation API is source-agnostic: the operating system may combine satellite, Wi-Fi, cellular, Bluetooth, or other positioning signals, and the browser does not reveal the source. “≤ 2 m” therefore means the reported uncertainty value passed the application gate; it does not prove the physical position is within two metres.
+
+Branch destination quality is separate from the visitor’s origin accuracy. A precise origin cannot correct an approximate branch pin. The current nearest-branch result compares only the 22 mapped records, not every KFC in Uganda. Confirm the complete branch list and survey each storefront entrance before using the locator for operational navigation.
+
+## External services and data boundaries
+
+| Service or source | Current purpose | Important limitation |
+|---|---|---|
+| OpenStreetMap tile service | Map background tiles | Public tile service; follow the tile usage policy and attribution requirements |
+| Nominatim | Visitor-submitted neighbourhood, road, or landmark search | Search text is sent to an external provider; public service is not a production SLA |
+| OSRM public demo service | Route matrix, road distance, and estimated driving duration | Origin and destination coordinates are sent to the service; no live-traffic guarantee or production SLA |
+| Image/CDN hosts | Brand, menu, and editorial imagery | Public availability does not grant reuse rights |
+| Google Fonts | Barlow Condensed and Source Sans 3 typefaces | External font request and upstream font terms apply |
+
+The current map integrations are demonstrators. A real customer service would need franchise-approved providers, commercial terms, service-level commitments, privacy review, capacity planning, and monitoring.
+
+## JavaScript-disabled experience
+
+The build creates static HTML for the menu listing and numbered menu pages, photo-backed product detail pages, and the editorial offers page, including the available localized route variants. Ordinary links and numbered pagination remain usable without JavaScript.
+
+The following remain JavaScript-dependent: live search, category filtering, map interaction, device geolocation, theme switching, language switching, basket controls, and the demonstration checkout. The static pages identify functions that are unavailable in the no-JavaScript view; they do not pretend to provide a live ordering service.
+
+## Routes and page map
 
 | Route | Purpose |
 |---|---|
-| `/` | Dark editorial home, responsive poster-first food slideshow, menu references and story discovery |
-| `/menu` | Compact menu grid using only products with a matching photo in the current asset manifest |
-| `/menu/:slug` | Product detail for photo-backed items; unsupported image entries are withheld |
-| `/offers` | Three evergreen menu-reference highlights; no unsourced or expiring discounts |
-| `/locations` | 28-record public working directory, 22 mapped pins, opt-in nearest-branch comparison and directions |
-| `/story` | Sourced Colonel Sanders, franchise and KFC Uganda story |
-| `/checkout` | Branch-first demonstration flow; no live order or payment submission |
-| `/account` | Non-live rewards concept with illustrative tiers and FAQs; no live Uganda programme assumptions |
-| `/legal`, `/privacy`, `/terms`, `/cookies` | Draft legal/customer-policy pages |
-| `/delivery`, `/refunds`, `/allergens` | Draft delivery, refund, nutrition and allergen notices |
-| `/accessibility`, `/legal-notice` | Accessibility and trademark/media-rights notice |
-| `/lg/*` | Luganda route scaffold; professional full-page translation and native review are not complete |
-| `/rewards` | Legacy path redirects to `/account` |
+| **/** | Home and concept introduction |
+| **/menu/** | Photo-backed menu catalogue |
+| **/menu/page/:page/** | Numbered menu pages |
+| **/menu/:slug/** | Photo-backed product detail |
+| **/offers/** | Editorial menu highlights, not live promotions |
+| **/locations/** | Branch directory, map, and location tools |
+| **/story/** | Colonel Sanders and KFC Uganda story |
+| **/checkout/** | Demonstration basket and checkout journey |
+| **/account/** | Illustrative account and rewards concept |
+| **/legal/** | Draft customer policy index |
+| **/privacy/**, **/terms/**, **/cookies/** | Draft privacy, terms, and cookie notices |
+| **/delivery/**, **/refunds/**, **/allergens/** | Draft delivery, refund, and allergen notices |
+| **/accessibility/**, **/legal-notice/** | Website accessibility and brand/legal notices |
+| /lg/* | Partial Luganda route scaffold; not complete translation |
 
-## Brand and design
+The Luganda route structure and a small navigation dictionary exist, but body copy, product descriptions, forms, metadata, policy content, and accessibility strings are not fully translated or native-speaker reviewed. Do not present the localized routes as launch-ready.
 
-The header/footer use the exact primary KFC Colonel-and-stripes asset and separate KFC wordmark from KFC Global's official Brand Assets page. The dark theme makes the official wordmark white while keeping the red-striped Colonel mark on a light field for contrast. The standard wordmark remains red on light surfaces. The legacy 1978 logo appears only in the historical story chapter.
+## Design and accessibility approach
 
-The main palette is KFC Red `#E4002B`, off-black `#0A0A0A`, charcoal `#111111` and off-white `#FAFAFA`. Barlow Condensed + Source Sans 3 are temporary substitutes because licensed Kentucky Fried Serif/Sans files were not supplied. The site includes System / Light / Dark theme choices; the visual result still requires full browser QA in both themes.
+The interface uses a restrained KFC-inspired palette, responsive typography, custom CSS, and three appearance modes: System, Light, and Dark. The component set includes semantic page landmarks, a skip link, labelled fields, visible keyboard focus, status announcements, keyboard-operable links and buttons, reduced-motion styling, and an independent branch directory alongside the interactive map.
 
-## Home, menu and imagery
+The accessibility target is **WCAG 2.2 AA**. That is a design target only. No certification or complete conformance claim is made. Manual keyboard and assistive-technology testing, contrast measurement, reflow/zoom checks, and map/dialog review remain necessary. See [Accessibility statement and review checklist](ACCESSIBILITY.md).
 
-The home hero uses four distinct images from KFC Global's current media library, with responsive AVIF/WebP source sets, a high-priority first image, timed crossfade, pause control, visibility pause and reduced-motion / Save-Data / low-memory fallback. No unapproved video is requested.
+## Security and privacy summary
 
-The data catalogue currently contains 23 records. Four currently have a matching image in the local manifest and appear in the photo-led menu: Colonel Burger (USh 20,000), Colonel Burger Meal (USh 27,000), Chicken Lunch Box (USh 37,000) and Bucket for Everyone (USh 89,000). Lunchbox 2pc (USh 26,000) remains a distinct record. Products without a matching image are withheld from the visual grid, not replaced with unrelated food or placeholder cards. Other supplied price references are recorded separately; unknown prices are null rather than guessed.
+- The current product is a client-side concept with no application server, database, authentication provider, or server-side customer records.
+- The basket, selected branch, fulfilment choice, and delivery address are held in browser application state. Theme and locale preferences use browser local storage.
+- The account form is demonstrative and does not submit or retain the entered email address.
+- The checkout uses a local mock adapter and returns a demonstration receipt only. No order, payment, or delivery request is sent to KFC.
+- Device coordinates are requested only after visitor action. Accepted coordinates are sent to the public route service; manually submitted place-search text is sent to Nominatim.
+- Response headers include a Content Security Policy, frame restrictions, MIME-sniffing protection, referrer policy, transport security, and a restrictive Permissions Policy. The effective browser policy still requires CSP console verification before release.
 
-The offers page contains three evergreen menu highlights, not live promotions. No false discount, countdown, scarcity or active campaign is shown. Six to eight promotional cards will require current KFC Uganda/official-app/approved delivery partner sources, dates and terms.
+See [SECURITY.md](SECURITY.md) for the implemented controls, data flows, known limitations, and responsible disclosure guidance.
 
-The story retains the verified historical dates: Colonel Sanders was born in 1890; KFC's first franchise opened in 1952 near Salt Lake City; Uganda's first restaurant opened on 10 December 2013 at Village Mall, Bugolobi, through Kuku Foods East Africa. The 28-branch figure is attributed to reporting on 6 November 2026, not presented as a live official count. The current global scale figure in the page is dated to Yum! Brands' Q3 2026 report.
+## What must be resolved before a real launch
 
-## Locations
+This concept is not production-ready as a KFC customer service. At minimum, a franchise-approved release would require:
 
-The working public directory contains 28 records; 22 have coordinates suitable for map display and six do not yet have pins. Some mapped points are approximate host-premises/area locations, not verified storefront entrances. Nearest-branch routing compares the 22 mapped pins only. The exact franchise master directory, current branch count and all entrance coordinates require KFC Uganda confirmation.
+1. Written franchise, brand, trademark, logo, photography, and content permissions.
+2. A verified national branch directory, confirmed operating details, and surveyed entrance coordinates.
+3. An approved product/SKU catalogue, ingredients and allergen matrix, current branch pricing, stock and availability rules.
+4. Matching, licensed high-resolution photography for the 34 catalogue records currently excluded from the photo grid, plus three approved hero images.
+5. Real ordering, POS, inventory, delivery, identity, rewards, and payment integrations, with server-side validation and transaction controls.
+6. An identified data controller, approved privacy notices, retention schedule, customer support channels, and applicable legal review.
+7. A contracted mapping/geocoding/routing service and a clear location-data governance model.
+8. Complete Luganda translation with professional and native-speaker review.
+9. Independent security testing, full browser QA, accessibility testing with people using assistive technologies, and operational acceptance by the franchise owner.
 
-Map interaction is built with Leaflet and OpenStreetMap; place search uses public Nominatim and route estimates use public OSRM. These endpoints are preview integrations, not a production SLA. The branch directory remains available if the map service is unavailable.
+No live integration, approval, licence, or operational commitment is implied by this repository.
 
-## Theme, accessibility and localisation
+## Repository guide
 
-The appearance control has System / Light / Dark modes, localStorage persistence, cross-tab sync and a pre-paint preference script. Main surfaces use semantic theme variables and map tiles adapt for dark appearance. This is an implementation, not a WCAG certification: contrast measurement, keyboard/focus review, mobile screen-reader testing and modal/map testing remain outstanding.
+| Location | Responsibility |
+|---|---|
+| **src/App.jsx** | Route map, lazy-loaded page composition, and locale synchronisation |
+| **src/pages/** | Home, menu, product, offers, locations, story, checkout, account, and policy pages |
+| **src/components/** | Shared layout, brand, menu, branch, media, checkout, and interface components |
+| **src/data/** | Structured menu, branch, and offer reference datasets |
+| **src/assets/mediaManifest.js** | Image sources, responsive image variants, and media rights note |
+| **src/services/api.js** and **src/services/mockApi.js** | Explicit mock-only ordering boundary |
+| **src/store/** | Browser-session state for the basket, selected branch, fulfilment, and locale |
+| **scripts/generate-pages-metadata.mjs** | Static catalogue pages, page metadata, sitemap, robots output, and CSP hash generation |
+| **public/_headers** | Browser response security headers and Content Security Policy |
+| **docs/menu-catalogue-provenance.md** | Data sources, catalogue coverage, price conflicts, and refresh process |
+| **docs/media-strategy.md** | Media permissions, image coverage, map accuracy, and external map-service notes |
+| **SECURITY.md** | Security posture and vulnerability reporting |
+| **ACCESSIBILITY.md** | Accessibility target, included practices, known gaps, and feedback route |
+| **LICENSE** | Proprietary project terms and third-party rights exclusions |
 
-The English/Luganda route structure is page-aware and persists the selected locale. Only a small navigation dictionary is present. Body copy, forms, metadata, accessibility strings and product descriptions are not fully translated. **Do not treat the Luganda routes as launch-ready** until a professional translator and native speaker review the complete string table in context.
+## Project documentation
 
-## Netlify deployment
+- [Security policy](SECURITY.md)
+- [Accessibility statement](ACCESSIBILITY.md)
+- [Project licence and third-party rights](LICENSE)
+- [Menu catalogue provenance](docs/menu-catalogue-provenance.md)
+- [Media and map strategy](docs/media-strategy.md)
 
-Netlify project: [kfc-uganda-web](https://app.netlify.com/projects/kfc-uganda-web)
+---
 
-- Production site: [https://kfc-uganda-web.netlify.app](https://kfc-uganda-web.netlify.app)
-- Development branch: `perez`
-- Production branch: `main`
-- Current concept changes: [PR #10](https://github.com/PerezChris99/kfc-uganda-website/pull/10) (draft; not merged)
-- Deploy Preview: [https://deploy-preview-10--kfc-uganda-web.netlify.app](https://deploy-preview-10--kfc-uganda-web.netlify.app)
-
-The current PR preview build completed successfully on commit `a63b6df8a6f1bd2611ad2eeebd8cfb57be0b5604`. Later story/footer documentation edits may trigger a newer preview; check the PR's latest Netlify status before reviewing. The production `main` branch remains on the earlier deploy and has not been changed by PR #10.
-
-The committed `netlify.toml` sets Node.js `22.23.4`, `npm run build`, publish directory `dist`, production indexing, preview noindex and SPA routing. The `/rewards` redirect is configured to `/account`. Production indexing is enabled for the concept hostname; review the non-official-site disclaimer and brand rights before promoting or sharing the site as a KFC property.
-
-## Local development and checks
-
-```bash
-npm install
-npm run dev
-npm run check:all
-```
-
-Scripts:
-- `npm run lint` — ESLint
-- `npm run lint:css` — Stylelint
-- `npm run test` — Vitest
-- `npm run build` — Vite production build and sitemap/robots metadata
-- `npm run test:e2e` — Playwright
-- `npm run check:all` — combined checks
-
-The Netlify preview confirms the production Vite build and static deploy complete. ESLint, Stylelint, Vitest, Playwright, axe, Lighthouse, manual device QA and Core Web Vitals have **not** been run in this execution. No passing result is implied for those checks. The repo still needs a committed package-manager lockfile before a reproducible clean install.
-
-## Data, rights and integration status
-
-- The KFC Global Brand Assets page supplies the current official primary logo and wordmark. The photo library states a limited-term licence for approved KFC brand purposes through 26 April 2029. That notice is not blanket permission for an independent third-party concept site. Obtain written KFC/Yum approval before publishing the marks or photos commercially.
-- Tictuk product imagery and TortoisePath Uganda restaurant photos also need rights confirmation. No generated or duplicate food photography has been introduced.
-- The four visible menu images are a curated subset, not the full 23-record catalogue. Obtain matching, high-resolution, branch-approved image files for every product before expanding the grid.
-- Menu prices and descriptions are public references and may not match current POS records. Confirm SKUs, meal contents, modifiers, prices, stock and branch availability with KFC Uganda.
-- No verified Uganda Rewards eligibility, earn/redemption terms, tiers or expiry rules have been supplied. Rewards remain a visual concept; no balances or points are fabricated.
-- Branch opening hours, phone numbers, exact entrance coordinates, live store count and delivery coverage need franchise verification.
-- No ordering, payment, customer account, rewards, delivery quote or analytics API is connected.
-- Draft legal pages require franchise operator details and legal counsel approval.
-- Use a contracted/self-hosted mapping and routing provider before commercial traffic.
-
-## Branch policy
-
-- `main`: production branch; do not merge until code review, full browser/runtime/accessibility checks, data validation, asset licences, native-speaker review and legal/franchise approval pass.
-- `perez`: development branch; all PR #10 work is isolated here.
-
-## Licence
-
-Proprietary concept build. KFC trademarks, logos and media remain the property of their respective owners.
-
-
-## Menu catalogue provenance
-
-The menu route uses the structured reference catalogue in `src/data/menu.json`. Product records include price source, retrieval date, alternative prices where references disagree, and image availability. This is a composite public reference, not an official nationally complete KFC point-of-sale feed.
-
-See [the menu catalogue provenance and media audit](docs/menu-catalogue-provenance.md) for source links, category counts, unresolved price differences, image coverage, and the process for refreshing the catalogue.
+**Concept statement:** This is a proposed design for discussion and evaluation. It must not be represented as the official KFC Uganda website or used as a live ordering, payment, rewards, or customer-information service without written authorisation and the operational work described above.
