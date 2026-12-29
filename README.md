@@ -24,7 +24,7 @@ This project explores how a modern, mobile-first KFC Uganda web experience could
 | Ordering | Local mock adapter only; no order or payment is transmitted |
 | Catalogue | 95 reference records; 68 have a product-matched image URL; 27 use an explicit photo-pending treatment; 12 products per page across 8 pages |
 | Hero media | Seven distinct high-resolution slides; the ten-image target remains three images short |
-| Branch reference data | 28 records; 22 have map coordinates; seven mapped pins are marked approximate |
+| Branch reference data | 28 records; 26 have map coordinates; eight mapped pins are marked approximate |
 | Localisation | English experience with a partial Luganda route and navigation scaffold |
 | Accessibility | WCAG 2.2 AA is the design target, not a certification or verified conformance claim |
 
@@ -130,7 +130,7 @@ Some referenced assets originate from KFC Global media resources, product/CDN so
 
 ## Location accuracy and branch data
 
-The working branch dataset in **src/data/branches.json** contains 28 records. Twenty-two have map coordinates; six have no coordinates and cannot appear as map pins. Seven of the mapped records are explicitly marked as approximate. These values are a research working set, not a franchise-certified store directory or surveyed entrance dataset.
+The working branch dataset in **src/data/branches.json** contains 28 records. Twenty-six have map coordinates; two have no coordinates and cannot appear as map pins. Seven of the mapped records are explicitly marked as approximate. These values are a research working set, not a franchise-certified store directory or surveyed entrance dataset.
 
 The device-location control:
 
@@ -143,7 +143,7 @@ The device-location control:
 
 A website cannot force the browser or operating system to use GNSS satellites only. The Geolocation API is source-agnostic: the operating system may combine satellite, Wi-Fi, cellular, Bluetooth, or other positioning signals, and the browser does not reveal the source. “≤ 2 m” therefore means the reported uncertainty value passed the application gate; it does not prove the physical position is within two metres.
 
-Branch destination quality is separate from the visitor’s origin accuracy. A precise origin cannot correct an approximate branch pin. The current nearest-branch result compares only the 22 mapped records, not every KFC in Uganda. Confirm the complete branch list and survey each storefront entrance before using the locator for operational navigation.
+Branch destination quality is separate from the visitor’s origin accuracy. A precise origin cannot correct an approximate branch pin. The current nearest-branch result compares only the 26 mapped records, not every KFC in Uganda. Confirm the complete branch list and survey each storefront entrance before using the locator for operational navigation.
 
 ## External services and data boundaries
 
