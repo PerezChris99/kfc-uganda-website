@@ -4,7 +4,6 @@ on:
   push:
     branches:
       - perez
-      - perez-menu-layout-media
   pull_request:
     branches:
       - main
