@@ -15,7 +15,8 @@
     "test:e2e": "playwright test",
     "check": "npm run lint && npm run lint:css && npm run test && npm run build",
     "pages:dev": "npm run build && wrangler pages dev dist --port 8788",
-    "check:all": "npm run check && npm run test:e2e"
+    "check:all": "npm run check && npm run test:e2e",
+    "deploy:pages": "wrangler pages deploy dist --project-name=kfc-uganda-web"
   },
   "dependencies": {
     "i18next": "^25.5.2",
