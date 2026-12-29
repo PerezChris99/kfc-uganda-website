@@ -15,10 +15,11 @@ const images={
 
 export default function Offers(){
  const [category,setCategory]=useState('All');
+ const [failedImages,setFailedImages]=useState({});
  const visible=useMemo(()=>offers.filter(offer=>{
   const product=menuData.items.find(item=>item.slug===offer.id);
-  return category==='All'||product?.category===category;
- }),[category]);
+  return !failedImages[offer.id]&&(category==='All'||product?.category===category);
+ }),[category,failedImages]);
 
  return <PageShell className="catalogue-page offers-page" eyebrow="Menu inspiration" title="Favourites worth gathering for." intro="A short list of KFC favourites with public price references. These are not live promotions or branch quotations.">
   <nav className="catalogue-tag-filters offers-filter-nav" aria-label="Filter menu highlights">
@@ -31,7 +32,7 @@ export default function Offers(){
    if(!image?.src)return null;
    return <article className="card offer-tile" key={offer.id}>
     <div className="offer-visual">
-     <Picture src={image.src} alt={`KFC ${offer.title} menu reference photography`} width={900} height={900} className="offer-photo" avifSrcSet={image.avif} webpSrcSet={image.webp} sizes="(max-width: 760px) 100vw, (max-width: 1200px) 50vw, 33vw" priority={index<3}/>
+     <Picture src={image.src} alt={`KFC ${offer.title} menu reference photography`} width={900} height={900} className="offer-photo" avifSrcSet={image.avif} webpSrcSet={image.webp} sizes="(max-width: 760px) 100vw, (max-width: 1200px) 50vw, 33vw" priority={index<3} onError={()=>setFailedImages(previous=>({...previous,[offer.id]:true}))}/>
     </div>
     <div className="card-body offer-card-body">
      <span className="offer-visual-badge">{offer.badge}</span>
