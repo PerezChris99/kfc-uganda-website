@@ -8,9 +8,9 @@ import {formatUGX} from '../store/useCartStore.js';
 import Picture from '../components/media/Picture.jsx';
 
 const images={
- offerBurger:{src:kfcMedia.offerBurger,webp:kfcMedia.offerBurgerWebpSrcSet},
- offerBucket:{src:kfcMedia.offerBucket,webp:kfcMedia.offerBucketWebpSrcSet},
- offerZinger:{src:kfcMedia.offerZinger,webp:kfcMedia.offerZingerWebpSrcSet}
+ offerBurger:{src:kfcMedia.offerBurger,avif:kfcMedia.offerBurgerAvifSrcSet,webp:kfcMedia.offerBurgerWebpSrcSet},
+ offerBucket:{src:kfcMedia.offerBucket,avif:kfcMedia.offerBucketAvifSrcSet,webp:kfcMedia.offerBucketWebpSrcSet},
+ offerZinger:{src:kfcMedia.offerZinger,avif:kfcMedia.offerZingerAvifSrcSet,webp:kfcMedia.offerZingerWebpSrcSet}
 };
 
 export default function Offers(){
@@ -31,7 +31,7 @@ export default function Offers(){
    if(!image?.src)return null;
    return <article className="card offer-tile" key={offer.id}>
     <div className="offer-visual">
-     <Picture src={image.src} alt={`KFC ${offer.title} menu reference photography`} width={900} height={900} className="offer-photo" webpSrcSet={image.webp} sizes="(max-width: 760px) 100vw, (max-width: 1200px) 50vw, 33vw" priority={index<3}/>
+     <Picture src={image.src} alt={`KFC ${offer.title} menu reference photography`} width={900} height={900} className="offer-photo" avifSrcSet={image.avif} webpSrcSet={image.webp} sizes="(max-width: 760px) 100vw, (max-width: 1200px) 50vw, 33vw" priority={index<3}/>
     </div>
     <div className="card-body offer-card-body">
      <span className="offer-visual-badge">{offer.badge}</span>
