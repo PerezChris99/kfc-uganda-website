@@ -1,6 +1,6 @@
 # Locations layout and performance refinement
 
-**Status:** Implemented on `perez`; awaiting CI and production acceptance.
+**Status:** Implemented on `perez`; final validation and deployment are pending.
 
 ## Locations page diagnosis
 
@@ -60,6 +60,29 @@ The Playwright suite checks:
 ## Measurement boundary
 
 The repository's CI verifies build output size, correctness, layout and browser behaviour. No Lighthouse score, Core Web Vitals result, or real-device performance figure is claimed by this change. Map tile, geocoding and routing latency also depends on the visitor's network and the public OpenStreetMap/OSRM services; this site cannot control those external response times.
+
+## Map coordinate coverage and selection
+
+- The working directory has 28 branch records. 26 have map coordinates; KFC Ntinda and KFC Mbarara remain directory-only until reliable storefront coordinates are confirmed.
+- Every selection recentres the Leaflet map on the selected marker's exact stored coordinate using an immediate, non-animated `setView`.
+- Zoom is adjusted by source confidence: approximate area/road/host-premises pins use zoom 13, Plus Code pins use zoom 15, and other mapped place/premises references use zoom 16.
+- Kira Road, Forest Mall/Lugogo, and Tula Road were added using OpenStreetMap place references or a full decoded Plus Code. Kampala Boulevard uses the mapped mall footprint and is explicitly labelled approximate, not as an exact restaurant entrance.
+- A browser test iterates over all 26 mapped branches and compares the map's centre and zoom to each data record after selection.
+
+## Homepage content after the hero
+
+The post-hero sequence now has a clear editorial hierarchy: a concise trust strip; one large food-photography feature with two supporting product features; the category discovery rail; a short brand-story panel; and a compact searchable nearby-branch section. The redundant app-store placeholder handoff was removed from the homepage.
+
+## Image quality and delivery
+
+- The hero and signature food cards use existing high-resolution Sanity originals with responsive AVIF/WebP width candidates and lazy loading for non-leading imagery.
+- Glovo product image URLs now generate responsive 320/640/960/1280 width candidates from their provider transform parameters. React cards and statically generated catalogue/detail pages both request those variants and provide intrinsic dimensions, `sizes`, and asynchronous decoding.
+- Only one hero image is preloaded at high priority. The next slide is deferred to the slideshow's existing idle preloader so initial navigation does not request an unnecessary 1920px image.
+- This is a resolution/delivery improvement, not a claim that every underlying source is HD. 27 of 95 menu records still lack an exact product-matched photograph, and external image permissions remain an approval requirement. Responsive transformations cannot create detail absent from the source image.
+
+## Security policy verification
+
+The Netlify header policy now authorises only the exact SHA-256 hash of the theme/locale bootstrap and the JSON-LD data block, and forbids inline event-handler scripts. The new `scripts/verify-security-headers.mjs` build check validates the generated CSP hashes, safe embedding directives, map/geocoder/routing endpoints and immutable asset caching. No `unsafe-inline` or `unsafe-eval` allowance exists in `script-src`.
 
 ## Development workflow
 
