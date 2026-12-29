@@ -40,6 +40,48 @@ test('menu and offers use compact single-line page headings',async({page})=>{
  }
 });
 
+test('menu and offers headings, subheadings and catalogue spacing stay compact',async({page})=>{
+ for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
+  await page.setViewportSize(viewport);
+  for(const route of ['/menu/','/offers/']){
+   await page.goto(route);
+   const header=page.locator('.catalogue-page>.section-heading');
+   const title=header.locator('h1');
+   const subtitle=header.locator('.muted');
+   await expect(title).toBeVisible();
+   await expect(subtitle).toBeVisible();
+   const metrics=await header.evaluate(node=>{
+    const title=node.querySelector('h1'),sub=node.querySelector('.muted');
+    const lineHeight=element=>parseFloat(getComputedStyle(element).lineHeight);
+    return {
+     height:node.getBoundingClientRect().height,
+     minHeight:getComputedStyle(node).minHeight,
+     titleHeight:title.getBoundingClientRect().height,
+     titleLine:lineHeight(title),
+     subtitleHeight:sub.getBoundingClientRect().height,
+     subtitleLine:lineHeight(sub),
+     titleWhiteSpace:getComputedStyle(title).whiteSpace,
+     subtitleWhiteSpace:getComputedStyle(sub).whiteSpace
+    };
+   });
+   expect(metrics.minHeight).toBe('0px');
+   expect(metrics.height).toBeLessThan(100);
+   expect(metrics.titleHeight).toBeLessThanOrEqual(metrics.titleLine*1.3);
+   expect(metrics.subtitleHeight).toBeLessThanOrEqual(metrics.subtitleLine*1.3);
+   expect(metrics.titleWhiteSpace).toBe('nowrap');
+   expect(metrics.subtitleWhiteSpace).toBe('nowrap');
+   const grid=page.locator('.menu-grid').first();
+   await expect(grid.locator('>.menu-card').first()).toBeVisible();
+   const spacing=await grid.evaluate(node=>({
+    rowGap:parseFloat(getComputedStyle(node).rowGap),
+    sectionPadding:getComputedStyle(node.parentElement).paddingBlockStart
+   }));
+   expect(spacing.rowGap).toBeLessThanOrEqual(7);
+   expect(spacing.sectionPadding).toBe('0px');
+  }
+ }
+});
+
 test('menu category and search state do not produce an accidental blank result',async({page})=>{
  await page.goto('/menu/?category=not-a-real-category');
  await expect(page.locator('.menu-grid > .menu-card')).toHaveCount(95);
