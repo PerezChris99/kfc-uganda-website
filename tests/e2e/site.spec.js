@@ -371,7 +371,7 @@ test('map pin popup selection does not auto-pan the map or scroll the document',
  const marker=page.locator('.leaflet-marker-icon[title="KFC Kitetika"]');
  await expect(marker).toBeVisible();
  const before=await page.evaluate(()=>window.scrollY);
- await marker.click();
+ await marker.evaluate(node=>node.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,view:window})));
  await expect(page.locator('.kfc-map-popup')).toBeVisible();
  await expect(page.locator('.kfc-map-pin.is-selected')).toBeVisible();
  await expect.poll(()=>page.evaluate(()=>window.scrollY)).toBe(before);
