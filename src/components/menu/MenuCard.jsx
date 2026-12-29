@@ -5,12 +5,12 @@ import {formatUGX,useCartStore} from '../../store/useCartStore.js';
 import {useBranchStore} from '../../store/useBranchStore.js';
 import Picture from '../media/Picture.jsx';
 import Button from '../ui/Button.jsx';
-const media={burger:kfcMedia.burger,lunchbox:kfcMedia.lunchbox,hero:kfcMedia.hero,bucket:kfcMedia.bucket,loadedBurger:kfcMedia.loadedBurger};
+const media={burger:kfcMedia.burger,lunchbox:kfcMedia.lunchbox,hero:kfcMedia.hero,bucket:kfcMedia.bucket,redBurgerCombo:kfcMedia.redBurgerCombo,loadedBurger:kfcMedia.loadedBurger};
 function ProductVisual({item}){
  const source=item.photo?media[item.photo]:null;
  const badge=item.tags.includes('Sharing')?'Made for sharing':item.tags.includes('Spicy')?'Bring the heat':item.tags.includes('Value')?'Everyday favourite':item.category;
  return <div className={`product-visual ${source?'has-photo':'photo-pending-visual'}`}>
-  {source?<Picture src={source} alt={`KFC ${item.name} product reference photography`} width={760} height={600} className="product-image"/>:<div className="product-photo-pending"><span className="product-photo-kicker">KFC · ${item.category}</span><span className="product-photo-title">{item.name}</span><span className="product-photo-caption">Official product photography to be supplied</span></div>}
+  {source?<Picture src={source} alt={`KFC ${item.name} product reference photography`} width={760} height={600} className="product-image"/>:<div className="product-photo-pending"><span className="product-photo-kicker">KFC · {item.category}</span><span className="product-photo-title">{item.name}</span><span className="product-photo-caption">Official product photography to be supplied</span></div>}
   <span className="product-visual-badge">{badge}</span>
  </div>;
 }

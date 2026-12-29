@@ -11,12 +11,12 @@ import './styles/core-components.css';
 import './styles/components.css';
 import './styles/checkout.css';
 import './styles/branch-map.css';
+import './styles/product-experience.css';
+import './styles/mobile-first.css';
 import './styles/utilities.css';
 
 createRoot(document.getElementById('root')).render(
-  <React.StrictMode>
-    <BrowserRouter>
-      <App />
-    </BrowserRouter>
-  </React.StrictMode>
+ <React.StrictMode>
+  <BrowserRouter><App/></BrowserRouter>
+ </React.StrictMode>
 );

@@ -1,5 +1,5 @@
 [
- {"id":"streetwise-7","title":"Streetwise 7","description":"Seven pieces of chicken, family chips and a 2L soda.","price":55500,"badge":"For the table","imageKey":"lunchbox","sourceNote":"Public KFC Uganda menu snapshot; confirm current price and availability."},
- {"id":"big-six","title":"Big Six","description":"A generous chicken choice for sharing.","price":57000,"badge":"Made to share","imageKey":"hero","sourceNote":"Public KFC Uganda menu snapshot; confirm current price and availability."},
- {"id":"big-boss","title":"Big Boss Burger Meal","description":"A bigger burger moment with a meal side.","price":42000,"badge":"Big appetite","imageKey":"burger","sourceNote":"Public KFC Uganda menu snapshot; confirm current price and availability."}
+ {"id":"streetwise-7","title":"Streetwise 7","description":"Seven pieces of chicken, family chips and a 2L soda. A generous spread for the table.","price":55500,"badge":"For the table","imageKey":"bucket","sourceNote":"Public KFC Uganda menu snapshot; confirm current price, product image and availability."},
+ {"id":"big-six","title":"Big Six","description":"A generous chicken choice for sharing. Check the current menu for the exact meal contents.","price":57000,"badge":"Made to share","imageKey":"hero","sourceNote":"Public KFC Uganda menu snapshot; confirm current price, product image and availability."},
+ {"id":"big-boss","title":"Big Boss Burger Meal","description":"A bigger burger moment with a meal side. Confirm the current build and branch availability.","price":42000,"badge":"Big appetite","imageKey":"loadedBurger","sourceNote":"Public KFC Uganda menu snapshot; confirm current price, product image and availability."}
 ]
