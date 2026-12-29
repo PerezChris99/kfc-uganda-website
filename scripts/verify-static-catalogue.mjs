@@ -45,7 +45,7 @@ const offerCards=(offersHtml.match(/<article class="card menu-card">/g)||[]).len
 const offerImages=(offersHtml.match(/<article class="card menu-card">[\s\S]*?<img src=/g)||[]).length;
 if(offerCards!==offers.length)throw new Error('Static offers card mismatch: expected '+offers.length+', found '+offerCards+'.');
 if(offerImages!==offers.length)throw new Error('Static offers image-card mismatch: expected '+offers.length+', found '+offerImages+'.');
-if(!offersHtml.includes('not active discounts or redeemable promotions'))throw new Error('Static offers page is missing the menu-reference disclaimer.');
+if(offersHtml.includes('not active discounts or redeemable promotions'))throw new Error('Static offers page still includes a removed promotional disclaimer.');
 if(!offersHtml.includes('<h1>Explore the offers</h1>'))throw new Error('Static offers page is missing the shared catalogue heading.');
 if(!offersHtml.includes('class="menu-grid"')||offersHtml.includes('menu-toolbar')||offersHtml.includes('offer-card'))throw new Error('Static offers page does not match the shared menu catalogue layout.');
 const sitemap=await readFile(join(dist,'sitemap.xml'),'utf8');
