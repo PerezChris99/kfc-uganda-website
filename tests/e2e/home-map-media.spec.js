@@ -25,6 +25,21 @@ test('each selected mapped branch becomes the exact map centre at its appropriat
  }
 });
 
+test('a branch selected before opening Locations is centred and highlighted on first map mount',async({page})=>{
+ await page.setViewportSize({width:1440,height:1000});
+ await page.goto('/');
+ const branch=page.getByRole('article',{name:'KFC Kitetika'});
+ await branch.getByRole('button',{name:'Choose branch'}).click();
+ await page.getByRole('link',{name:/Find your KFC/i}).first().click();
+ const map=page.getByRole('application',{name:/Map showing 26 mapped KFC Uganda locations/i});
+ await expect(map).toHaveAttribute('data-selected-branch-id','kitetika');
+ const view=await map.evaluate(node=>({lat:Number(node.dataset.mapCenterLat),lon:Number(node.dataset.mapCenterLon),zoom:Number(node.dataset.mapZoom)}));
+ expect(view.lat).toBeCloseTo(0.4051875,6);
+ expect(view.lon).toBeCloseTo(32.5881875,6);
+ expect(view.zoom).toBe(15);
+ await expect(page.locator('.kfc-map-pin.is-selected')).toBeVisible();
+});
+
 test('homepage sections follow an editorial discovery sequence and stay responsive',async({page})=>{
  for(const width of [320,360,375,390,430,768,900,1024,1440]){
   await page.setViewportSize({width,height:900});
