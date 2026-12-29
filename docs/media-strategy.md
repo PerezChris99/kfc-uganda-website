@@ -1,22 +1,29 @@
 # Media and map strategy
 
-## Food and brand media
-The prototype uses selected real KFC Uganda/Tictuk CDN food photographs as visual references. Public CDN access is not a commercial reuse licence. Secure written KFC/Yum/franchise approval before presenting this work publicly or in a commercial pitch. Do not use AI-generated food or unrelated stock food. Missing catalogue photos remain visibly marked as pending approved assets. Licensed Kentucky Fried Serif/Sans and approved kitchen footage were not supplied.
+## Hero and food photography
+The current hero manifest contains **7 distinct high-resolution images wider than 1,920px**. The requested 10-slide gallery remains three images short.
 
-## Interactive store locator
-- Branch directory sources: an older KFC Uganda store-locator snapshot, KFC Uganda public announcements, public business listings and host-premises references. The old locator URL now redirects to kfc.ug and no longer exposes a static comprehensive list. The current exact total and full branch list require franchise confirmation.
-- Map library: Leaflet.
-- Map data and standard raster tiles: OpenStreetMap, using https://tile.openstreetmap.org/{z}/{x}/{y}.png.
-- Visible attribution: © OpenStreetMap contributors, linked to the OSM copyright/licence page.
-- Device location is requested only after a person presses “Use my location”. No location is read on page load.
-- Address/neighbourhood search is submitted by the user to Nominatim; there is no continuous autocomplete.
-- Driving-time comparison selects only among branches with usable map coordinates; unpinned directory entries are excluded. Road geometry in the pitch preview uses the public OSRM demo endpoint.
-- The working directory currently contains 28 publicly identified records, with 22 mapped pins and six entries awaiting verified coordinates. Pins based on Plus Codes, mapped POIs, roads, host premises and area centres are tagged with coordinate quality. They require exact franchise entrance GPS confirmation before production.
+KFC Global media assets are not automatically licensed for an independent commercial concept. The public media-assets notice limits images to approved KFC brand purposes; the [KFC Global Terms of Use](https://global.kfc.com/terms-of-use) also restrict public/commercial use. Do not import candidate KFC press/library files into this project until KFC/Yum or the franchise owner confirms permission in writing. See [KFC Global media assets](https://global.kfc.com/media-assets).
 
-## Production restrictions
-OpenStreetMap data is available under ODbL with attribution, but the standard community tile service is funded by donations, has limited capacity and provides no SLA. Do not rely on it for a high-traffic commercial franchise site. Use a commercial OSM-derived tile provider or host tiles, following that provider's terms.
+ChickenStock thumbnails found through the KFC Arabia article are small article previews, not original high-resolution photography. Do not upscale them and label them HD.
 
-The public OSRM demo server is for reasonable non-commercial use, has no uptime/latency guarantee and should not be used as the KFC production routing service. Replace it with a contracted routing provider or self-hosted OSRM/Valhalla/GraphHopper before production. Address geocoding at scale also requires a suitable contracted or self-hosted service.
+The menu grid renders only product-matched photos with distinct URLs. Thirty-four catalogue entries currently remain withheld from the photo grid until corresponding product-specific images are found. No generic or reused images are used.
+
+KFC/Tictuk/Sanity public CDN availability is not a commercial reuse licence. Obtain written KFC/Yum/franchise approval before public promotional or commercial use.
+
+## Interactive locator and device coordinates
+- The working directory contains 28 public branch records. Six lack coordinates and several other pins use Plus Codes, POIs, road/host-premises references or area approximations. The accuracy of a user's origin fix does not make a destination pin exact.
+- “Use precise device location” is user initiated and requires HTTPS and user permission.
+- The locator watches for a fresh result with `enableHighAccuracy: true` and `maximumAge: 0`. It accepts only a Geolocation API result whose timestamp is no more than 10 seconds old and whose reported horizontal accuracy is at or below 2.0 metres. If the device cannot meet that threshold within 90 seconds, it rejects the position and does not route using a less accurate result.
+- A web page cannot guarantee GPS-only coordinates. The browser Geolocation API is source-agnostic and does not expose whether the operating system used GNSS satellites, Wi-Fi, cellular signals, Bluetooth or a fused provider. “2 m” therefore means the device-reported uncertainty value passed the threshold, not an independently certified physical GPS measurement.
+- Nearest-branch and route calls send the accepted device coordinates to the configured routing service. Manual address search is separate and must not be described as GPS.
+- Branch pin accuracy remains unverified until each storefront entrance is surveyed and franchise-confirmed. Do not claim the current directory is 2 m accurate.
+
+## Map and routing services
+- Leaflet map library; OpenStreetMap base tiles with visible attribution.
+- Nominatim is used for manually submitted address/neighbourhood search.
+- The public OSRM demo endpoint estimates driving times and routes.
+- OSM public tile and OSRM demo endpoints are not production-grade services. Use a contracted or self-hosted tile/routing/geocoding provider before commercial scale.
 
 References:
 - OpenStreetMap Tile Usage Policy: https://operations.osmfoundation.org/policies/tiles/

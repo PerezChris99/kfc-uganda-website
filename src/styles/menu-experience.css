@@ -83,3 +83,21 @@
 @media(max-width:639px){.catalogue-page>.section-heading h1{font-size:clamp(2.2rem,11vw,3.2rem)}.menu-grid{gap:12px}.menu-card-content{padding:12px}.menu-card h3{font-size:.96rem}.catalogue-missing-photos ul{grid-template-columns:1fr}.menu-section-heading{align-items:flex-start;flex-direction:column}.hero-slideshow__indicators{bottom:clamp(12px,3vw,20px);max-width:calc(100% - 110px);gap:4px}.hero-slideshow__indicator{flex-basis:9px;width:9px;height:9px}}
 @media(max-width:479px){.menu-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.menu-card,.menu-card-image img,.hero-slideshow__slide--active,.hero-slideshow__slide--previous,.hero-slideshow__slide--active img{animation:none!important;transition:none!important;transform:none!important}}
+
+
+/* Static HTML generated at build time keeps menu pagination available without JavaScript. */
+.static-fallback-header,.static-fallback-footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;padding:14px clamp(16px,3vw,40px);border-bottom:1px solid var(--border-subtle);background:var(--surface);color:var(--text)}
+.static-fallback-header>a{color:var(--text);font-weight:800;letter-spacing:.04em;text-decoration:none}
+.static-fallback-header>a span{color:var(--action)}
+.static-fallback-header nav{display:flex;flex-wrap:wrap;gap:16px}
+.static-fallback-header nav a{color:var(--text);font-size:.9rem;text-decoration:none}
+.static-fallback-header nav a:hover{color:var(--action);text-decoration:underline}
+.static-menu-page{padding-block:28px 48px}
+.static-menu-page>.section-heading{display:grid;gap:8px;margin-bottom:24px}
+.static-menu-page>.section-heading h1{margin:0;font-size:clamp(2.2rem,5vw,4rem);line-height:.98}
+.static-menu-page>.section-heading p:last-child{margin:0;color:var(--text-muted)}
+.static-menu-page .catalogue-source-note{margin-block:12px 18px}
+.static-fallback-footer{border-top:1px solid var(--border-subtle);border-bottom:0;color:var(--text-muted);font-size:.8rem}
+.static-fallback-footer .footer-credit{margin:0}
+@media(max-width:640px){.static-fallback-header{align-items:flex-start;flex-direction:column}.static-fallback-header nav{gap:12px}.static-fallback-footer{align-items:flex-start;flex-direction:column}}
+.map-accuracy-note{padding:10px 12px;border:1px solid var(--border-subtle);border-left:3px solid var(--action);border-radius:8px;background:var(--surface-raised);color:var(--text-muted);font-size:.82rem;line-height:1.5}
