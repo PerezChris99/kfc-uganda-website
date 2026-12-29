@@ -25,7 +25,7 @@ If Cloudflare reports that the project name is unavailable, choose another uniqu
 3. Authorize Cloudflare Pages to access the GitHub repository `PerezChris99/kfc-uganda-website`.
 4. Select the repository and set the build values from the table above.
 5. Set `main` as the production branch. Do not let the branch first pushed become production by accident.
-6. Under **Settings → Build → Branch control**, enable preview deployments for the `perez` branch (or use a custom-branch allow-list containing `perez`).
+6. Under **Settings → Build → Branch control**, confirm `main` is the production branch. For previews, select **Custom branches**, include `perez`, and leave the exclude list empty. This limits automatic preview deployments to the development branch instead of deploying every branch.
 7. Save and deploy. Cloudflare will build `main` as the production branch and `perez` as a preview; preview commits do not replace production.
 
 ## Environment variables
@@ -44,7 +44,7 @@ Add these in **Settings → Variables and Secrets** for the relevant deployment 
 
 All `VITE_*` values are public build-time configuration and are embedded in client-side assets. Never put API keys, Cloudflare tokens, payment credentials, private signing keys or other secrets in them.
 
-The build generates `sitemap.xml` and `robots.txt` using `VITE_SITE_URL`. Unconfigured builds default to `noindex,nofollow`. Preview builds should set `VITE_SITE_INDEXABLE=false`, which emits a disallow-all `robots.txt`; production should explicitly set it to `true` only after the approved production domain is connected.
+The build generates `sitemap.xml` and `robots.txt` using `VITE_SITE_URL`. Unconfigured builds default to `noindex,nofollow`. Set `VITE_SITE_INDEXABLE=false` for `perez` previews; set it to `true` only for the approved production environment after its domain is connected.
 
 ## SPA routing, headers and caching
 

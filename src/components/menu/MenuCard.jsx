@@ -29,7 +29,7 @@ export default function MenuCard({item}){
    <div className="product-card-heading"><div className="cluster">{item.tags.map(tag=><span className="tag" key={tag}>{tag}</span>)}</div><span className="product-category">{item.category}</span></div>
    <h3><Link className="product-title-link" to={`/menu/${item.slug}`}>{item.name}</Link></h3>
    <p className="product-description">{item.description}</p>
-   <div className="product-card-bottom"><p className="price">{formatUGX(item.price)}</p><div className="menu-card-actions"><Link className="product-customise-link" to={`/menu/${item.slug}`}>View meal <span aria-hidden="true">↗</span></Link><Button size="small" onClick={add}>{added?'Added ✓':branchId?'Add':'Choose branch'}</Button></div></div>
+   <div className="product-card-bottom"><p className="price">{formatUGX(item.price)}</p><div className="menu-card-actions"><Link className="product-view-link" to={`/menu/${item.slug}`}>View meal <span aria-hidden="true">↗</span></Link><Button size="small" onClick={add}>{added?'Added ✓':branchId?'Add':'Choose branch'}</Button></div></div>
    <span className="sr-only" aria-live="polite">{added?item.name+' added to basket':''}</span>
   </div>
  </article>;

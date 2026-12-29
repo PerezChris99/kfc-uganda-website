@@ -33,6 +33,12 @@ test('menu is searchable and renders product actions',async({page})=>{
  await page.getByLabel('Search the menu').fill('Colonel Burger');
  await expect(page.getByRole('heading',{name:'Colonel Burger'})).toBeVisible();
  await expect(page.getByRole('link',{name:/View meal/i})).toBeVisible();
+ await page.getByRole('link',{name:/View meal/i}).click();
+ await expect(page.getByRole('heading',{name:'Colonel Burger'})).toBeVisible();
+ await expect(page.getByRole('heading',{name:'Make it your meal.'})).toBeVisible();
+ await expect(page.getByLabel(/Portion/i)).toHaveCount(0);
+ await expect(page.getByLabel(/Add a side/i)).toHaveCount(0);
+ await expect(page.getByRole('button',{name:/Choose a branch first/i})).toBeVisible();
 });
 
 test.describe('mobile-first navigation',()=>{
