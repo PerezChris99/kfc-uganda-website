@@ -1552,9 +1552,16 @@
         "retrievedAt": "2026-12-29",
         "status": "merchant_marketplace_listing"
       },
-      "imageUrl": null,
+      "imageUrl": "https://images.ctfassets.net/0p42pznmbeec/3kBCqBLpgFjgm4HuqxfoSN/fcb71b7e9fb3882ae024a7946fb8b789/ABC1006-4_dunked_wings.jpg",
       "imageStatus": "No distinct verified product image located in the reviewed sources; withheld from the photo grid.",
-      "description": "Four Zinger wings dunked in honey, ginger and soy sauce."
+      "description": "Four Zinger wings dunked in honey, ginger and soy sauce.",
+      "imageSource": {
+        "name": "KFC South Africa official menu — 4 Dunked Wings",
+        "url": "https://images.ctfassets.net/0p42pznmbeec/3kBCqBLpgFjgm4HuqxfoSN/fcb71b7e9fb3882ae024a7946fb8b789/ABC1006-4_dunked_wings.jpg",
+        "listingUrl": "https://order.kfc.co.za/menu/wings/4-dunked-wings-new",
+        "retrievedAt": "2026-12-29",
+        "status": "official_cross_market_product_reference"
+      }
     },
     {
       "slug": "4-maple-dunked-wings",
@@ -1797,8 +1804,15 @@
           "price": 14000
         }
       ],
-      "imageUrl": null,
-      "imageStatus": "No distinct verified product image located in the reviewed sources; withheld from the photo grid."
+      "imageUrl": "https://cdn.tictuk.com/23514495-7748-b418-9c82-e9a5e32a1971/74f55722-dc43-504b-a027-9c1a775bb367.jpeg?a=ff0639a6-1310-7913-d3bc-8d60d6265557",
+      "imageStatus": "No distinct verified product image located in the reviewed sources; withheld from the photo grid.",
+      "imageSource": {
+        "name": "KFC Tanzania official menu — Crispy Strips",
+        "url": "https://cdn.tictuk.com/23514495-7748-b418-9c82-e9a5e32a1971/74f55722-dc43-504b-a027-9c1a775bb367.jpeg?a=ff0639a6-1310-7913-d3bc-8d60d6265557",
+        "listingUrl": "https://www.kfc.co.tz/en/menu",
+        "retrievedAt": "2026-12-29",
+        "status": "official_cross_market_product_reference"
+      }
     },
     {
       "slug": "crispy-strips-meal",
@@ -2193,8 +2207,15 @@
         "status": "user_supplied_unverified"
       },
       "sourceNotes": "Older listing noted in the brief; not shown in the current Kampala Glovo menu reviewed.",
-      "imageUrl": null,
-      "imageStatus": "No distinct verified product image located in the reviewed sources; withheld from the photo grid."
+      "imageUrl": "https://cdn.tictuk.com/051a03c6-fbab-ee7d-18b0-a92132fba348/951e9d98-a596-a4ae-04f9-15ac623cc321.jpeg?a=0c324a97-3075-1b43-2a5e-899327536d50",
+      "imageStatus": "No distinct verified product image located in the reviewed sources; withheld from the photo grid.",
+      "imageSource": {
+        "name": "KFC Kenya official menu — Mango Krushers",
+        "url": "https://cdn.tictuk.com/051a03c6-fbab-ee7d-18b0-a92132fba348/951e9d98-a596-a4ae-04f9-15ac623cc321.jpeg?a=0c324a97-3075-1b43-2a5e-899327536d50",
+        "listingUrl": "https://www.kfc.ke/en/menu/mango_c321",
+        "retrievedAt": "2026-12-29",
+        "status": "official_cross_market_product_reference"
+      }
     },
     {
       "slug": "coca-cola-330ml",
