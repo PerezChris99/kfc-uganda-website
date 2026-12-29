@@ -18,47 +18,45 @@ export default function Locations(){
  const selectedBranchNeedsPin=Boolean(selectedBranch)&&(!Number.isFinite(selectedBranch.lat)||!Number.isFinite(selectedBranch.lon));
  usePageMeta('A good thing is never far.','Explore KFC locations across Uganda, search the branch directory and get directions to a mapped restaurant.');
 
- return <div className="container section rewards-page locations-page">
-  <section className="reward-hero locator-hero" aria-labelledby="locator-title">
-   <div className="stack">
+ return <main className="container section rewards-page locations-page">
+  <header className="locator-overview" aria-labelledby="locator-title">
+   <div className="locator-overview-copy">
     <p className="story-year">KFC UGANDA · BRANCH LOCATOR</p>
-    <h1 id="locator-title">A good thing is never far.</h1>
-    <p className="reward-hero-copy">Explore KFC locations across Uganda and find a nearby branch. Search the directory, choose a restaurant and check a route before you set off.</p>
-    <div className="reward-actions">
-     <a className="button" href="#branch-map-panel">Find nearby</a>
-     <a className="button button--secondary" href="#branch-directory">Browse branches</a>
-    </div>
+    <h1 id="locator-title">Find a KFC in Uganda.</h1>
+    <p>Search the 28-branch directory or explore the map. Select a mapped branch for its location, contact details and route options.</p>
    </div>
-   <aside className="reward-progress locator-progress" aria-label="Branch directory snapshot">
-    <div className="locator-stats">
-     <div className="locator-stat"><strong>{branchesData.branches.length}</strong><span>Directory records</span></div>
-     <div className="locator-stat"><strong>{mappedBranches.length}</strong><span>Mapped branches</span></div>
-     <div className="locator-stat"><strong>{unpinnedCount}</strong><span>Pins to confirm</span></div>
-    </div>
-    <strong>Find your KFC.</strong>
-   </aside>
-  </section>
+   <div className="locator-overview-facts" aria-label="Directory coverage">
+    <p><strong>{branchesData.branches.length} directory records · {mappedBranches.length} mapped branches.</strong></p>
+    <p>{unpinnedCount} locations still need confirmed coordinates, so routes are available only for branches with mapped pins.</p>
+   </div>
+  </header>
 
   {location.state?.notice&&<p className="notice locator-status" role="status">{location.state.notice}</p>}
-  {selectedBranchNeedsPin&&<p className="notice locator-status" role="status">{selectedBranch.name} is selected for this demo, but its exact map pin is still being confirmed. We cannot calculate a reliable route to this branch yet.</p>}
-
-  <div className="locator-intro story-scene-heading">
-   <p className="story-year">Find us</p>
-   <h2 id="locator-intro-title">Find your nearest KFC.</h2>
-   <p>Explore mapped locations, search a neighbourhood or landmark, or allow location access to compare estimated driving times.</p>
-  </div>
+  {selectedBranchNeedsPin&&<p className="notice locator-status" role="status">{selectedBranch.name} is selected for this demo, but its exact map pin is still being confirmed. A reliable route is not available yet.</p>}
 
   <section id="branch-map-panel" className="locator-workspace" aria-label="KFC Uganda map and branch directory">
    <div className="locator-map-column">
-     <BranchMap branches={mappedBranches} directoryCount={branchesData.branches.length} selectedBranchId={selected} onSelectBranch={setBranch}/>
+    <BranchMap branches={mappedBranches} directoryCount={branchesData.branches.length} selectedBranchId={selected} onSelectBranch={setBranch}/>
    </div>
-   <section id="branch-directory" className="branch-directory locator-directory stack" aria-labelledby="branch-directory-title">
-    <div className="section-heading"><div className="story-scene-heading"><p className="story-year">KFC Uganda directory</p><h2 id="branch-directory-title">Choose your branch.</h2><p>Search the directory and select a branch to review its public location details.</p></div><span className="muted">{branches.length} of {branchesData.branches.length} directory entries</span></div>
-    <div className="branch-directory-tools locator-directory-tools"><div className="field"><label htmlFor="branch-query">Search the store list</label><input id="branch-query" type="search" value={query} onChange={event=>setQuery(event.target.value)} placeholder="Kyanja, Entebbe, Mukono…"/></div><p className="muted" aria-live="polite">Showing {branches.length} matching branches</p></div>
+   <section id="branch-directory" className="branch-directory locator-directory" aria-labelledby="branch-directory-title">
+    <div className="section-heading">
+     <div className="locator-directory-heading">
+      <p className="story-year">KFC UGANDA DIRECTORY</p>
+      <h2 id="branch-directory-title">Choose a branch.</h2>
+      <p>Search by restaurant, neighbourhood or town. Select a branch to see its details below the map.</p>
+     </div>
+     <span className="muted">{branches.length} of {branchesData.branches.length} entries</span>
+    </div>
+    <div className="branch-directory-tools locator-directory-tools">
+     <div className="field">
+      <label htmlFor="branch-query">Search locations</label>
+      <input id="branch-query" type="search" value={query} onChange={event=>setQuery(event.target.value)} placeholder="Kyanja, Entebbe, Mukono…"/>
+     </div>
+     <p className="muted" aria-live="polite">Showing {branches.length} matching branches</p>
+    </div>
     <div className="grid-auto locator-branch-grid">{branches.map(branch=><BranchCard key={branch.id} branch={branch}/>)}</div>
     {!branches.length&&<p className="notice" role="status">No branch matches that search. Try a nearby road or area.</p>}
    </section>
   </section>
-
- </div>;
+ </main>;
 }
