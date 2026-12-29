@@ -23,7 +23,7 @@ for(let page=1;page<=pages;page++){
  if(cards!==expected)throw new Error('Static menu page '+page+' card mismatch: expected '+expected+', found '+cards+'.');
  if(!html.includes('JavaScript is disabled'))throw new Error('Static menu page '+page+' is missing its no-JavaScript notice.');
  if(!html.includes('rel="canonical"'))throw new Error('Static menu page '+page+' is missing canonical metadata.');
- const productImageTags=[...html.matchAll(/<img\\b[^>]*>/g)].map(match=>match[0]);
+ const productImageTags=[...html.matchAll(/<img\b[^>]*>/g)].map(match=>match[0]);
  for(const imageTag of productImageTags.filter(tag=>tag.includes('glovo.dhmedia.io'))){
   if(!imageTag.includes('srcset=')||!imageTag.includes('1280w')||!imageTag.includes('sizes='))throw new Error('Static menu page '+page+' contains a Glovo image without responsive high-resolution candidates.');
  }
@@ -48,7 +48,7 @@ const offersHtml=await readFile(join(dist,'offers','index.html'),'utf8');
 const offerCards=(offersHtml.match(/<article class="card menu-card">/g)||[]).length;
 const offerImages=(offersHtml.match(/<article class="card menu-card">[\s\S]*?<img src=/g)||[]).length;
 if(offerCards!==offers.length)throw new Error('Static offers card mismatch: expected '+offers.length+', found '+offerCards+'.');
-for(const imageTag of [...offersHtml.matchAll(/<img\\b[^>]*>/g)].map(match=>match[0]).filter(tag=>tag.includes('glovo.dhmedia.io'))){
+for(const imageTag of [...offersHtml.matchAll(/<img\b[^>]*>/g)].map(match=>match[0]).filter(tag=>tag.includes('glovo.dhmedia.io'))){
  if(!imageTag.includes('srcset=')||!imageTag.includes('1280w')||!imageTag.includes('sizes='))throw new Error('Static offers page contains a Glovo image without responsive high-resolution candidates.');
 }
 if(offerImages!==offers.length)throw new Error('Static offers image-card mismatch: expected '+offers.length+', found '+offerImages+'.');
