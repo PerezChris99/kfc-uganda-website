@@ -1,13 +1,70 @@
-PROPRIETARY AND CONFIDENTIAL
+PROPRIETARY PROJECT LICENCE
+ALL RIGHTS RESERVED
 
-Copyright (c) 2026. All rights reserved.
+Copyright © 2026 the project rights holder.
 
-This repository and all associated source code, documentation, design assets and
-deliverables are proprietary materials prepared solely as a franchise pitch
-build for KFC Uganda. No permission is granted to copy, modify, distribute,
-sublicense, publish or commercially exploit any part of this work without prior
-written permission from the rights holder.
+This repository contains a proposed, independent KFC Uganda digital experience concept. The source code, original interface implementation, original design work, project documentation, and project-specific compilation and arrangement of materials are proprietary unless a separate written agreement states otherwise.
 
-KFC, the Colonel Sanders likeness, product names, logos, brand marks and
-third-party photography remain the property of their respective owners.
-Their appearance in this demonstration does not grant rights to use them.
+1. NO GENERAL LICENCE
+
+Except for the limited rights necessarily provided by the hosting platform to view and interact with a publicly accessible repository, no licence or other permission is granted to use, reproduce, copy, modify, adapt, distribute, sublicense, publish, sell, commercially exploit, create derivative works from, or otherwise make use of the proprietary project materials.
+
+Access to this public repository is not a grant of an open-source licence. No MIT, Apache, GPL, BSD, Creative Commons, or other general-purpose licence is offered for the project as a whole.
+
+Any additional permission must be explicit, written, and issued by the relevant rights holder. Permission to review this concept does not imply permission to deploy it as a customer service, present it as an official KFC property, or use it in a commercial franchise operation.
+
+2. KFC AND THIRD-PARTY RIGHTS ARE EXCLUDED
+
+This licence does not grant ownership of, or permission to use, any third-party material included or referenced by the project. In particular:
+
+- KFC, Kentucky Fried Chicken, Yum! Brands, the Colonel Sanders likeness, KFC logos, wordmarks, brand marks, trade dress, product names, slogans, and other brand identifiers remain the property of their respective rights holders.
+- KFC Global media-library images and other KFC-owned photography remain subject to the applicable KFC/Yum terms and any approval restrictions. Public availability does not create an unrestricted licence.
+- Tictuk, Sanity CDN, TortoisePath, marketplace, restaurant, editorial, or other third-party photographs, files, and content remain subject to their respective owners' terms and permissions.
+- Third-party fonts, libraries, tools, datasets, map tiles, geocoding results, routing services, and other externally supplied materials remain governed by their own licences, terms, and attribution requirements.
+
+Nothing in this repository transfers, sublicenses, or overrides those rights. A separate written permission from the relevant rights holder may be required for every brand asset, photograph, font, dataset, or third-party resource used in an authorised release.
+
+3. OPEN-SOURCE DEPENDENCIES AND MAP DATA
+
+The project uses third-party software packages, including React, React Router, Zustand, Leaflet, i18next, Vite, and related tooling. Each dependency is governed by its own licence. This project licence does not replace those licences or restrict rights that their authors grant directly.
+
+OpenStreetMap data is made available under the Open Data Commons Open Database License (ODbL), subject to its terms and attribution requirements. OpenStreetMap tiles, Nominatim, and OSRM services also have separate usage policies. Required attribution must remain visible, and service policies must be respected.
+
+Google Fonts and all other third-party fonts or media remain subject to the upstream terms applicable to those assets.
+
+4. NO AFFILIATION OR ENDORSEMENT
+
+This is an independent proposed concept design. Its existence does not establish a commercial relationship, agency, franchise appointment, partnership, sponsorship, commission, approval, or endorsement by KFC, Yum! Brands, Kuku Foods East Africa, or any KFC franchise operator.
+
+The project must not be represented as the official KFC Uganda website, official ordering platform, official rewards programme, or authorised customer-support channel.
+
+5. NO OPERATIONAL OR TRANSACTIONAL RIGHTS
+
+The project is a demonstration only. This licence grants no right to:
+
+- Connect the concept to KFC point-of-sale, inventory, delivery, ordering, payment, account, rewards, or customer systems.
+- Process real orders, accept payment, issue official receipts, or make delivery commitments.
+- Publish unapproved product pricing, promotions, branch details, legal terms, or allergen information as official KFC data.
+- Collect customer or employee data on behalf of KFC or a franchise operator.
+
+Any such use requires written authorisation, rights clearance, operator-approved data and terms, and a separately reviewed production implementation.
+
+6. DISCLAIMER
+
+The proprietary project materials are provided for concept review and evaluation, without warranty of any kind, express or implied, to the maximum extent permitted by applicable law. No warranty is made that the materials are complete, accurate, suitable for a particular purpose, secure, accessible, continuously available, or fit for production use.
+
+The project includes reference data and third-party service dependencies that may be incomplete, approximate, unavailable, or subject to change. The concept must not be relied upon for live prices, product availability, branch entrances, driving times, transactions, or official customer policies.
+
+7. REQUESTING PERMISSION
+
+For permission to use the proprietary project materials, contact the repository rights holder through the repository owner's GitHub profile and obtain written confirmation before copying, modifying, publishing, distributing, or commercially using the materials.
+
+For third-party materials, obtain permission directly from the relevant third-party rights holder. A project-level permission cannot grant rights the project does not own.
+
+8. GOVERNING LAW
+
+No governing law or jurisdiction is specified by this project licence. Any separate written commercial agreement must identify the applicable governing law, jurisdiction, permitted use, term, fees (if any), support obligations, and termination conditions.
+
+---
+
+END OF PROJECT LICENCE
