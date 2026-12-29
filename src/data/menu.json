@@ -1,7 +1,59 @@
 {
   "source": "KFC Uganda price references supplied in the expanded project brief, with the November 2026 Business Daily report used for its observed Colonel Burger and Streetwise 2 prices. This is a curated sample, not a live POS feed.",
-  "priceStatus": "reference_only_confirm_current_branch_price_and_availability",
+  "priceStatus": "Reference-only prices with distinct product records; not a live branch POS feed.",
   "items": [
+    {
+      "slug": "colonel-burger",
+      "name": "Colonel Burger",
+      "category": "Burgers",
+      "price": 20000,
+      "description": "Colonel Burger reference price. A standalone burger; the meal is listed separately.",
+      "photo": "burger",
+      "tags": [
+        "Classic"
+      ],
+      "nutrition": null,
+      "allergens": null
+    },
+    {
+      "slug": "colonel-burger-meal",
+      "name": "Colonel Burger Meal",
+      "category": "Burgers",
+      "price": 27000,
+      "description": "Colonel Burger meal reference price. Confirm contents and availability with the selected branch.",
+      "photo": "loadedBurger",
+      "tags": [
+        "Meal"
+      ],
+      "nutrition": null,
+      "allergens": null
+    },
+    {
+      "slug": "chicken-lunch-box",
+      "name": "Chicken Lunch Box",
+      "category": "Box Meals",
+      "price": 37000,
+      "description": "Chicken Lunch Box reference price. Confirm exact contents and availability with the branch.",
+      "photo": "lunchbox",
+      "tags": [
+        "Meal"
+      ],
+      "nutrition": null,
+      "allergens": null
+    },
+    {
+      "slug": "bucket-for-everyone",
+      "name": "Bucket for Everyone",
+      "category": "Buckets",
+      "price": 89000,
+      "description": "12 pieces, 4 buns, family chips and a 2L drink. Public menu reference; confirm branch availability.",
+      "photo": "bucket",
+      "tags": [
+        "Sharing"
+      ],
+      "nutrition": null,
+      "allergens": null
+    },
     {
       "slug": "streetwise-1",
       "name": "Streetwise 1",
@@ -81,40 +133,14 @@
       "allergens": null
     },
     {
-      "slug": "lunchbox-2pc",
-      "name": "Chicken Lunch Box",
-      "category": "Box meals",
-      "price": 37000,
-      "description": "Chicken Lunch Box reference price. Confirm exact contents and availability with the branch.",
-      "photo": null,
-      "tags": [
-        "Meal"
-      ],
-      "nutrition": null,
-      "allergens": null
-    },
-    {
       "slug": "fully-loaded-box",
       "name": "Fully Loaded Box Meal",
-      "category": "Box meals",
+      "category": "Box Meals",
       "price": 36000,
       "description": "Fully Loaded Box Meal reference price. Confirm exact contents with the branch.",
       "photo": null,
       "tags": [
         "Meal"
-      ],
-      "nutrition": null,
-      "allergens": null
-    },
-    {
-      "slug": "colonel-burger",
-      "name": "Colonel Burger",
-      "category": "Burgers",
-      "price": 27000,
-      "description": "A Colonel Burger and price observed in a November 2026 KFC Kiwatule review. Branch confirmation required.",
-      "photo": "burger",
-      "tags": [
-        "Classic"
       ],
       "nutrition": null,
       "allergens": null
@@ -159,19 +185,6 @@
       "allergens": null
     },
     {
-      "slug": "twelve-piece-bucket",
-      "name": "12 Piece Chicken Bucket",
-      "category": "Buckets",
-      "price": 71000,
-      "description": "Twelve pieces of KFC chicken. Check current sides and customisation with your branch.",
-      "photo": "bucket",
-      "tags": [
-        "Sharing"
-      ],
-      "nutrition": null,
-      "allergens": null
-    },
-    {
       "slug": "twenty-one-piece-bucket",
       "name": "21 Piece Chicken Bucket",
       "category": "Buckets",
@@ -200,7 +213,7 @@
     {
       "slug": "crispy-strips",
       "name": "3 Crispy Strips",
-      "category": "Snacks and sides",
+      "category": "Snacks",
       "price": 15000,
       "description": "Three crispy chicken strips. A snack-sized KFC favourite.",
       "photo": null,
