@@ -263,10 +263,10 @@
       "address": "Kira Road / Shell Kira Road, Kampala, Uganda",
       "phone": "+256 312 532513",
       "mapQuery": "KFC Kira Road Shell Kira Kampala Uganda",
-      "lat": null,
-      "lon": null,
-      "coordinateQuality": "pending-coordinates",
-      "coordinateSource": "Public KFC and Shell listings confirm the branch at Shell Kira Road; a reliable storefront coordinate was not established."
+      "lat": 0.34511,
+      "lon": 32.59651,
+      "coordinateQuality": "osm-mapped-place",
+      "coordinateSource": "OpenStreetMap node 8463994917; Kira Road KFC place reference."
     },
     {
       "id": "ntinda",
@@ -287,10 +287,10 @@
       "address": "Plot 17–19, Kampala Road, Kampala, Uganda",
       "phone": "+256 775 470026",
       "mapQuery": "KFC Boulevard Plot 17 19 Kampala Road Uganda",
-      "lat": null,
-      "lon": null,
-      "coordinateQuality": "pending-coordinates",
-      "coordinateSource": "Public KFC and Waze place listings confirm the address; exact storefront coordinate not established."
+      "lat": 0.31302,
+      "lon": 32.5808,
+      "coordinateQuality": "host-premises-approximation",
+      "coordinateSource": "OpenStreetMap way 317917314 for Kampala Boulevard Mall; host-premises centre, not the exact restaurant entrance."
     },
     {
       "id": "lugogo",
@@ -299,10 +299,10 @@
       "address": "Lugogo By-Pass, Kampala, Uganda",
       "phone": "+256 312 532514",
       "mapQuery": "KFC Lugogo By-Pass Kampala Uganda",
-      "lat": null,
-      "lon": null,
-      "coordinateQuality": "pending-coordinates",
-      "coordinateSource": "Shell official listing indicates a KFC offering at Shell Lugogo; exact restaurant entrance pin not established."
+      "lat": 0.32707,
+      "lon": 32.60578,
+      "coordinateQuality": "osm-mapped-place",
+      "coordinateSource": "OpenStreetMap node 4431831990; KFC Forest Mall on Lugogo By-pass."
     },
     {
       "id": "tula",
@@ -311,10 +311,10 @@
       "address": "9HH8+F39, Kawempe Ttula Road, Kampala, Uganda",
       "phone": "",
       "mapQuery": "KFC Tula Road 9HH8+F39 Kawempe Kampala Uganda",
-      "lat": null,
-      "lon": null,
-      "coordinateQuality": "pending-coordinates",
-      "coordinateSource": "Public business listing identifies KFC at 9HH8+F39, Kawempe Ttula Road; exact coordinates were not independently verified."
+      "lat": 0.378626875,
+      "lon": 32.56513046875,
+      "coordinateQuality": "plus-code",
+      "coordinateSource": "Decoded full Open Location Code 6GGJ9HH8+F39 from the listed 9HH8+F39, Kawempe, Kampala."
     },
     {
       "id": "jinja",
