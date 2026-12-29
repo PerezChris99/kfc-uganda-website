@@ -12,9 +12,14 @@ const indexPath=resolve(out,'index.html');
 await access(indexPath);
 const menu=JSON.parse(await readFile(resolve(process.cwd(),'src/data/menu.json'),'utf8'));
 const offers=JSON.parse(await readFile(resolve(process.cwd(),'src/data/offers.json'),'utf8'));
-const photoItems=(menu.items||[]).filter(item=>item.imageUrl);
+const catalogueItems=Array.isArray(menu.items)?menu.items:[];
+if(catalogueItems.length<=60)throw new Error('Menu catalogue is incomplete: expected more than 60 records, found '+catalogueItems.length+'.');
+if(new Set(catalogueItems.map(item=>item.slug)).size!==catalogueItems.length)throw new Error('Menu catalogue contains duplicate slugs.');
+if(!Array.isArray(offers)||offers.length<5)throw new Error('Offers reference data is missing or incomplete.');
+if(new Set(offers.map(offer=>offer.id)).size!==offers.length)throw new Error('Offers data contains duplicate ids.');
+for(const offer of offers){if(!offer.imageUrl||!offer.source?.url||!offer.retrievedAt||!offer.status)throw new Error('Offer '+(offer.id||'(unknown)')+' is missing its image or source provenance.');}
 const pageCount=n=>{if(!n)return 1;const pages=Math.ceil(n/12),remainder=n%12;return pages>1&&remainder>0&&remainder<3?pages-1:pages;};
-const total=pageCount(photoItems.length);
+const total=pageCount(catalogueItems.length);
 const slicePage=(rows,page)=>{if(rows.length<=12)return rows;const remainder=rows.length%12,lastSize=page===total&&total<Math.ceil(rows.length/12)?12+remainder:12;return rows.slice((page-1)*12,(page-1)*12+lastSize);};
 const esc=value=>String(value??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;");
 const escapeXml=esc;
@@ -65,7 +70,7 @@ function pageLinks(page,localized=false){
 }
 
 function menuPage(page,localized=false){
- const rows=slicePage(photoItems,page);
+ const rows=slicePage(catalogueItems,page);
  const categories=menu.categoryOrder.filter(name=>rows.some(item=>item.category===name));
  const groups=categories.map(name=>{
   const matches=rows.filter(item=>item.category===name);
@@ -75,7 +80,7 @@ function menuPage(page,localized=false){
  }).join('');
  const missing=menu.items.filter(item=>!item.imageUrl);
  const missingList=missing.length?'<details class="catalogue-missing-photos"><summary>'+missing.length+' listed products awaiting distinct verified photography</summary><ul>'+missing.map(item=>'<li><span>'+esc(item.name)+'</span><span>'+range(item.priceRange,item.price)+'</span></li>').join('')+'</ul></details>':'';
- const body=header(localized)+'<main class="page-shell catalogue-page static-menu-page"><header class="section-heading"><p class="eyebrow">The KFC Uganda menu</p><h1>Good things, made to share.</h1><p>Explore a composite KFC Uganda menu reference. Branch availability and prices may change.</p></header><p class="catalogue-price-note">'+esc(menu.priceNotice)+'</p><p class="catalogue-source-note">JavaScript is disabled: category filters and search are unavailable. Numbered pagination and item links below work without JavaScript.</p><div class="catalogue-result-bar"><p>Showing '+rows.length+' of '+photoItems.length+' photo-backed items</p></div><section class="menu-section" aria-labelledby="static-menu-heading"><div class="menu-section-heading"><div><p class="eyebrow">Browse the menu</p><h2 id="static-menu-heading">The menu, category by category.</h2></div><span>'+photoItems.length+' photo-backed items</span></div><div class="menu-grid">'+groups+'</div></section>'+missingList+pageLinks(page,localized)+'</main>'+footer;
+ const body=header(localized)+'<main class="page-shell catalogue-page static-menu-page"><header class="section-heading"><p class="eyebrow">The KFC Uganda menu</p><h1>Good things, made to share.</h1><p>Explore a composite KFC Uganda menu reference. Branch availability and prices may change.</p></header><p class="catalogue-price-note">'+esc(menu.priceNotice)+'</p><p class="catalogue-source-note">JavaScript is disabled: category filters and search are unavailable. Numbered pagination and item links below work without JavaScript.</p><div class="catalogue-result-bar"><p>Showing '+rows.length+' of '+catalogueItems.length+' catalogue items</p></div><section class="menu-section" aria-labelledby="static-menu-heading"><div class="menu-section-heading"><div><p class="eyebrow">Browse the menu</p><h2 id="static-menu-heading">The menu, category by category.</h2></div><span>'+catalogueItems.length+' catalogue items</span></div><div class="menu-grid">'+groups+'</div></section>'+missingList+pageLinks(page,localized)+'</main>'+footer;
  const path=localized?(page===1?'/lg/menu/':'/lg/menu/page/'+page+'/'):(page===1?'/menu/':'/menu/page/'+page+'/');
  const prev=page>1?(localized?(page===2?'/lg/menu/':'/lg/menu/page/'+(page-1)+'/'):(page===2?'/menu/':'/menu/page/'+(page-1)+'/')):null;
  const next=page<total?(localized?'/lg/menu/page/'+(page+1)+'/':'/menu/page/'+(page+1)+'/'):null;
@@ -95,13 +100,13 @@ function itemPage(item,localized=false){
 const generated=[];
 for(let page=1;page<=total;page++)generated.push(menuPage(page,false),menuPage(page,true));
 generated.push(offerPage(false),offerPage(true));
-for(const item of photoItems)generated.push(itemPage(item,false),itemPage(item,true));
+for(const item of catalogueItems)generated.push(itemPage(item,false),itemPage(item,true));
 await Promise.all(generated.map(entry=>writeRoute(entry.path,entry.html)));
 
 const fixed=['/','/menu/','/offers/','/locations/','/story/','/account/','/legal/','/privacy/','/terms/','/cookies/','/delivery/','/refunds/','/allergens/','/accessibility/','/legal-notice/'];
 const menuPages=Array.from({length:total},(_,i)=>i===0?'/menu/':'/menu/page/'+(i+1)+'/');
 const localizedMenuPages=menuPages.map(route=>'/lg'+route);
-const productPages=photoItems.map(item=>'/menu/'+encodeURIComponent(item.slug)+'/');
+const productPages=catalogueItems.map(item=>'/menu/'+encodeURIComponent(item.slug)+'/');
 const localizedProductPages=productPages.map(route=>'/lg'+route);
 const extraRoutes=['/lg/','/lg/offers/','/lg/locations/','/lg/story/'];
 const sitemapRoutes=[...new Set([...fixed,...menuPages,...localizedMenuPages,...productPages,...localizedProductPages,...extraRoutes])];
