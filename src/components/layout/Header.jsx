@@ -3,6 +3,7 @@ import {Link,NavLink,useLocation,useNavigate} from 'react-router-dom';
 import {useTranslation} from 'react-i18next';
 import {useLocaleStore} from '../../store/useLocaleStore.js';
 import KfcLogo from '../brand/KfcLogo.jsx';
+import ThemeControl from './ThemeControl.jsx';
 
 const links=[['menu','/menu'],['offers','/offers'],['locations','/locations'],['ourStory','/story'],['account','/account']];
 
@@ -32,6 +33,7 @@ export default function Header(){
     <button type="button" className={locale==='en'?'is-selected':''} aria-pressed={locale==='en'} onClick={()=>changeLocale('en')}>EN</button>
     <button type="button" className={locale==='lg'?'is-selected':''} aria-pressed={locale==='lg'} onClick={()=>changeLocale('lg')}>LG</button>
    </div>
+   <ThemeControl/>
    <Link className="button button--small" to={locale==='lg'?'/lg/locations':'/locations'}>{t('findKfc')}</Link>
    <button className="icon-button mobile-menu-toggle" type="button" aria-expanded={open} aria-controls="main-navigation" aria-label={open?'Close navigation':'Open navigation'} onClick={()=>setOpen(value=>!value)}>{open?'×':'☰'}</button>
   </div>
