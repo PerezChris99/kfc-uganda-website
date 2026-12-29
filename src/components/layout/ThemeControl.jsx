@@ -16,6 +16,15 @@ function applyPreference(value){
  if(!reduced)root.classList.add('theme-transitioning');
  if(value==='system')root.removeAttribute('data-theme');
  else root.dataset.theme=value;
+ const lightMeta=document.querySelector('meta[name="theme-color"][media*="light"]');
+ const darkMeta=document.querySelector('meta[name="theme-color"][media*="dark"]');
+ if(value==='system'){
+  if(lightMeta)lightMeta.media='(prefers-color-scheme: light)';
+  if(darkMeta)darkMeta.media='(prefers-color-scheme: dark)';
+ }else{
+  if(lightMeta)lightMeta.media=value==='light'?'all':'not all';
+  if(darkMeta)darkMeta.media=value==='dark'?'all':'not all';
+ }
  if(!reduced)window.setTimeout(()=>root.classList.remove('theme-transitioning'),250);
 }
 
