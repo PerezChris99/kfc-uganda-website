@@ -500,3 +500,33 @@ test('footer follows the actual theme control: whitesmoke and cream in light mod
   text:'rgb(32, 33, 36)'
  });
 });
+
+
+test('top navigation keeps a subtle glass surface in light and dark themes',async({page})=>{
+ await page.emulateMedia({colorScheme:'light'});
+ await page.goto('/');
+ const header=page.locator('.site-header');
+ const readSurface=()=>header.evaluate(node=>{
+  const style=getComputedStyle(node);
+  return {
+   background:style.backgroundColor,
+   border:style.borderBottomColor,
+   backdrop:style.backdropFilter
+  };
+ });
+
+ await expect(page.getByRole('button',{name:'Switch to dark theme'})).toBeVisible();
+ const light=await readSurface();
+ expect(light.background).toBe('rgba(250, 250, 250, 0.82)');
+ expect(light.border).toBe('rgba(32, 33, 36, 0.11)');
+ expect(light.backdrop).toContain('blur(16px)');
+
+ await page.getByRole('button',{name:'Switch to dark theme'}).click();
+ await expect(page.getByRole('button',{name:'Switch to light theme'})).toBeVisible();
+ await expect.poll(async()=>readSurface()).toMatchObject({
+  background:'rgba(8, 8, 8, 0.78)',
+  border:'rgba(250, 250, 250, 0.13)'
+ });
+ const dark=await readSurface();
+ expect(dark.backdrop).toContain('blur(16px)');
+});

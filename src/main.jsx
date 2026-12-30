@@ -20,6 +20,7 @@ import './styles/theme-system.css';
 import './styles/mobile-first.css';
 import './styles/refined-surfaces.css';
 import './styles/footer-refinement.css';
+import './styles/navbar-glass.css';
 
 createRoot(document.getElementById('root')).render(
  <React.StrictMode>
