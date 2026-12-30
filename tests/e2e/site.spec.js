@@ -523,8 +523,10 @@ test('top navigation keeps a subtle glass surface in light and dark themes',asyn
 
  await page.getByRole('button',{name:'Switch to dark theme'}).click();
  await expect(page.getByRole('button',{name:'Switch to light theme'})).toBeVisible();
+ await expect.poll(async()=>readSurface()).toMatchObject({
+  background:'rgba(8, 8, 8, 0.78)',
+  border:'rgba(250, 250, 250, 0.13)'
+ });
  const dark=await readSurface();
- expect(dark.background).toBe('rgba(8, 8, 8, 0.78)');
- expect(dark.border).toBe('rgba(250, 250, 250, 0.13)');
  expect(dark.backdrop).toContain('blur(16px)');
 });
